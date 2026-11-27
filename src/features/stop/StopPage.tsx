@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useRootData } from '../../app/useRootData';
 import BackLink from '../../components/BackLink/BackLink';
+import { liftEnterVeil } from '../../components/MapView/useEnterStop';
 import Panel from '../../components/Panel/Panel';
 import { getNextStop, isFinalStop, isUnlocked } from '../../content/selectors';
 import { t } from '../../i18n/t';
@@ -24,6 +26,8 @@ export default function StopPage() {
   const mode = useProgress((s) => s.mode);
   const completed = useProgress((s) => s.completed);
   const stop = stops.find((s) => s.id === stopId);
+  // Opened from the map with the Enter zoom: the white veil fades now that the page is here.
+  useEffect(() => liftEnterVeil(), []);
 
   if (!stop) {
     return (

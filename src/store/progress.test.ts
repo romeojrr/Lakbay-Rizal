@@ -71,7 +71,7 @@ describe('saving (FR-70)', () => {
   it('saves to localStorage and loads it back', async () => {
     useProgress.getState().complete(stop('berlin-1887'));
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
-    expect(saved.version).toBe(3);
+    expect(saved.version).toBe(4);
     expect(saved.state.stamps).toEqual(['berlin-1887']);
     expect(saved.state).not.toHaveProperty('complete');
 
@@ -92,7 +92,7 @@ describe('saving (FR-70)', () => {
   });
 
   it('treats a save with the wrong shape as damaged', async () => {
-    const bad = { state: { ...initialProgress(), stamps: 'berlin' }, version: 3 };
+    const bad = { state: { ...initialProgress(), stamps: 'berlin' }, version: 4 };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(bad));
     await useProgress.persist.rehydrate();
     expect(useProgress.getState().stamps).toEqual([]);
@@ -172,6 +172,37 @@ const V1_SAVE = {
   },
 };
 
+describe('store version 4 (owner, 2026-11-27): Reduce motion Off by default', () => {
+  const v3 = (reduceMotion: string) => ({
+    ...initialProgress(),
+    version: 3,
+    xp: 40,
+    settings: { ...initialProgress().settings, reduceMotion },
+  });
+
+  it('new players start with animations on', () => {
+    expect(initialProgress().settings.reduceMotion).toBe('off');
+  });
+
+  it("a version-3 save on the old default ('system') moves to 'off'", () => {
+    const migrated = sanitizeProgress(migrateProgress(v3('system'), 3), initialProgress());
+    expect(migrated).toMatchObject({ version: 4, xp: 40, settings: { reduceMotion: 'off' } });
+  });
+
+  it("'Same as my device' is gone: a version-4 save that still says 'system' reads as Off", () => {
+    const saved = {
+      ...initialProgress(),
+      settings: { ...initialProgress().settings, reduceMotion: 'system' },
+    };
+    expect(sanitizeProgress(saved, initialProgress())?.settings.reduceMotion).toBe('off');
+  });
+
+  it("a player who chose 'on' keeps it", () => {
+    const migrated = sanitizeProgress(migrateProgress(v3('on'), 3), initialProgress());
+    expect(migrated).toMatchObject({ settings: { reduceMotion: 'on' } });
+  });
+});
+
 describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
   it('a version-2 save gets music switched on, and keeps everything else', () => {
     const v2 = {
@@ -181,7 +212,7 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
       settings: { ...initialProgress().settings, music: false },
     };
     const migrated = sanitizeProgress(migrateProgress(v2, 2), initialProgress());
-    expect(migrated).toMatchObject({ version: 3, xp: 120, settings: { music: true } });
+    expect(migrated).toMatchObject({ version: 4, xp: 120, settings: { music: true } });
   });
 
   it('upgrades a version-1 save, keeping everything the player had', async () => {
@@ -190,7 +221,7 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
     const state = useProgress.getState();
     expect(consumeLoadProblem()).toBe(false);
     expect(state).toMatchObject({
-      version: 3,
+      version: 4,
       mode: 'free',
       visited: ['calamba-1861', 'binan-1869'],
       completed: ['calamba-1861'],
@@ -226,7 +257,7 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
     });
     // The next save is written as version 3.
     useProgress.getState().visit('ateneo-1872');
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').version).toBe(3);
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').version).toBe(4);
   });
 
   it('gives an upgraded save the browser language (§3.10)', () => {
@@ -287,6 +318,6 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
 
   it('cannot migrate from version 0 or skip to an unknown version', () => {
     expect(migrateProgress(V1_SAVE.state, 0)).toBeNull();
-    expect(migrateProgress(V1_SAVE.state, 4)).toBeNull();
+    expect(migrateProgress(V1_SAVE.state, 5)).toBeNull();
   });
 });

@@ -33,11 +33,20 @@ export async function skipIntroOnFreshProfile(page: Page) {
             'rank-up',
             'private-mode',
           ],
-          settings: { textSize: 'normal', reduceMotion: 'system', showVerifyNotes: false },
+          settings: { textSize: 'normal', reduceMotion: 'off', showVerifyNotes: false },
         },
       }),
     );
   });
+}
+
+/**
+ * Reduce motion is Off by default and has no "Same as my device" option (owner, 2026-11-27).
+ * Tests of the reduced-motion behaviour turn it On in Settings first, as a player would.
+ */
+export async function turnOnReduceMotion(page: Page) {
+  await page.goto('/settings');
+  await page.getByRole('radio', { name: 'On' }).check();
 }
 
 /**

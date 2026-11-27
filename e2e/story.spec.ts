@@ -1,7 +1,12 @@
 // U3 / FR-80 (SRS v2.3 §3.6): the chapter story player, played on Calamba in the browser.
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoSeriousA11yIssues } from './a11y';
-import { finishStory, horizontalOverflow, skipIntroOnFreshProfile } from './helpers';
+import {
+  finishStory,
+  turnOnReduceMotion,
+  horizontalOverflow,
+  skipIntroOnFreshProfile,
+} from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await skipIntroOnFreshProfile(page);
@@ -69,7 +74,7 @@ test('Calamba plays 4 chapters: typing text, Recorded tag, no close-ups (FR-80)'
 test('reduced motion: text appears at once and the camera cuts with a fade (§5.6)', async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await turnOnReduceMotion(page);
   await page.goto('/stop/calamba-1861');
   await next(page).click();
   const typed = page.locator('[data-step="narration"] p > span').first();

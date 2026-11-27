@@ -24,9 +24,12 @@ export interface QuizResult {
   hintOpened: boolean;
 }
 
-/** Store version 3 (v2.3 §8.4, with music on by default). Older saves are upgraded in migrations.ts. */
+/**
+ * Store version 4 (v2.3 §8.4; music on and Reduce motion off by default). Older saves are
+ * upgraded in migrations.ts.
+ */
 export interface Progress {
-  version: 3;
+  version: 4;
   mode: JourneyMode;
   visited: string[];
   completed: string[];
@@ -57,7 +60,7 @@ export interface Progress {
   certificateName?: string;
   settings: {
     textSize: 'normal' | 'large';
-    reduceMotion: 'system' | 'on' | 'off';
+    reduceMotion: 'on' | 'off';
     showVerifyNotes: boolean;
     /** v2.3 §5.5: the map's side panel is folded to a rail. */
     panelCollapsed: boolean;
@@ -75,7 +78,9 @@ export const DEFAULT_VOLUME = 0.7;
 export function defaultSettings(): Progress['settings'] {
   return {
     textSize: 'normal',
-    reduceMotion: 'system',
+    // Owner, 2026-11-27: animations on by default; Settings › Reduce motion can turn them off
+    // (On) or follow the device (System).
+    reduceMotion: 'off',
     showVerifyNotes: false,
     panelCollapsed: false,
     lang: browserLanguage(),
@@ -88,7 +93,7 @@ export function defaultSettings(): Progress['settings'] {
 
 export function initialProgress(): Progress {
   return {
-    version: 3,
+    version: 4,
     mode: 'guided',
     visited: [],
     completed: [],

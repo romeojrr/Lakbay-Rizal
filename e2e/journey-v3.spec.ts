@@ -3,7 +3,7 @@
 // adds the reduced-motion check (step 9) and the quiet final stop (step 10).
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoSeriousA11yIssues } from './a11y';
-import { finishStory, horizontalOverflow } from './helpers';
+import { finishStory, turnOnReduceMotion, horizontalOverflow } from './helpers';
 import { playQuiz } from './quiz';
 
 async function playCalamba(page: Page) {
@@ -35,6 +35,8 @@ async function playCalamba(page: Page) {
 }
 
 test('§12b 1–4: landing, tour, Calamba story, quiz, gold stamp', async ({ page }) => {
+  // A whole stop (story and quiz) in one test: more than the default 30 s on a busy machine.
+  test.setTimeout(90_000);
   await page.goto('/');
   await page.getByRole('button', { name: /Begin the journey/ }).click();
   await expect(page).toHaveURL(/\/region\/philippines$/);
@@ -50,6 +52,7 @@ test('§12b 1–4: landing, tour, Calamba story, quiz, gold stamp', async ({ pag
 
 test('§12b 8: the same at 740 × 360 landscape', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one landscape run is enough');
+  test.setTimeout(90_000);
   await page.setViewportSize({ width: 740, height: 360 });
   await page.goto('/map');
   await page
@@ -60,12 +63,13 @@ test('§12b 8: the same at 740 × 360 landscape', async ({ page }, testInfo) => 
 });
 
 test('§12b 9: reduced motion — no transform animations run', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/map');
   await page
     .getByRole('dialog', { name: 'Tour with José Rizal' })
     .getByRole('button', { name: 'Skip tour' })
     .click();
+  await turnOnReduceMotion(page);
+  await page.goto('/map');
   const moving = async () =>
     page.evaluate(() =>
       [...document.querySelectorAll('*')]

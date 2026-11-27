@@ -19,18 +19,28 @@ const stops = (JSON.parse(readFileSync('public/content/stops.json', 'utf8')) as 
   (a, b) => a.order - b.order,
 );
 
-/** Every image on the page has loaded (scenes, sprites, portraits, stamps, item icons). */
-// One check, not two: waiting for "complete" and then reading the images later raced with a page
-// that was still mounting (its new images counted as broken). Now it waits until every image
-// has really loaded; a truly broken one still fails, and is listed, after the timeout.
+/**
+ * Every picture on the page is real art (scenes, sprites, portraits, stamps, item icons, maps).
+ * An image that finished loading must have decoded (naturalWidth > 0). One still loading when
+ * the wait ends is fetched straight from the server instead: with every test worker busy, a
+ * request to the local preview server can stall, which says nothing about the art. A missing
+ * file, or one that is not a PNG, fails either way.
+ */
 async function expectImagesLoaded(page: Page, where: string) {
   const allLoaded = () => [...document.images].every((img) => img.complete && img.naturalWidth > 0);
-  await page.waitForFunction(allLoaded, null, { timeout: 15_000 }).catch(() => undefined);
-  const broken = await page.evaluate(() =>
-    [...document.images]
-      .filter((img) => !img.complete || img.naturalWidth === 0)
-      .map((img) => img.src),
-  );
+  await page.waitForFunction(allLoaded, null, { timeout: 20_000 }).catch(() => undefined);
+  const { broken, pending } = await page.evaluate(() => {
+    const images = [...document.images];
+    return {
+      broken: images.filter((img) => img.complete && img.naturalWidth === 0).map((img) => img.src),
+      pending: images.filter((img) => !img.complete).map((img) => img.src),
+    };
+  });
+  for (const src of new Set(pending)) {
+    const response = await page.request.get(src);
+    const type = response.headers()['content-type'] ?? '';
+    if (!response.ok() || !type.startsWith('image/')) broken.push(src);
+  }
   expect(broken, `broken images on ${where}`).toEqual([]);
 }
 

@@ -60,8 +60,8 @@ test('strings without a Filipino version fall back to English', async ({ page })
   await page.getByRole('main').getByRole('radio', { name: 'Filipino' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fil');
   await expect(page.getByRole('main').getByRole('group', { name: 'Wika' })).toBeVisible();
-  // "Same as my device" has no Filipino string yet: it shows in English.
-  await expect(page.getByRole('radio', { name: 'Same as my device' })).toBeVisible();
+  // The text size option "Large" has no Filipino string yet: it shows in English.
+  await expect(page.getByRole('radio', { name: 'Large' })).toBeVisible();
   await expect(page.getByRole('main').getByRole('radio', { name: 'Filipino' })).toBeFocused();
   await expectNoSeriousA11yIssues(page, 'settings in Filipino');
 });
@@ -104,9 +104,9 @@ test('a version-1 save keeps its stamps and is saved again as version 2 (§8.4)'
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('lakbay-rizal:v1') ?? '{}'),
   );
-  expect(saved.version).toBe(3);
+  expect(saved.version).toBe(4);
   expect(saved.state).toMatchObject({
-    version: 3,
+    version: 4,
     stamps: ['calamba-1861'],
     items: ['moth-story'],
     xp: 0,

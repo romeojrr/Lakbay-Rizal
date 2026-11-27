@@ -145,13 +145,7 @@
   gap: 8px;
 }
 
-/* Reduced motion: no lift or push either. */
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='off']) .ui-btn {
-    transform: none !important;
-  }
-}
-
+/* Reduced motion (Settings › On): no lift or push either. */
 :root[data-motion='on'] .ui-btn {
   transform: none !important;
 }

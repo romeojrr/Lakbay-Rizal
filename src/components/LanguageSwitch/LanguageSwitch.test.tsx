@@ -82,11 +82,11 @@ describe('language switch (FR-86)', () => {
     const user = userEvent.setup();
     renderAt('/settings');
     await user.click(await screen.findByRole('radio', { name: 'Filipino' }));
-    // "Settings" has a Filipino string; the motion option "Same as my device" does not (yet).
+    // "Settings" has a Filipino string; the text size option "Large" does not (yet).
     expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
     const main = screen.getByRole('main');
     expect(within(main).getByRole('group', { name: 'Wika' })).toBeVisible();
-    expect(screen.getByRole('radio', { name: 'Same as my device' })).toBeVisible();
+    expect(screen.getByRole('radio', { name: 'Large' })).toBeVisible();
     expect(screen.getByRole('radio', { name: 'Filipino' })).toBeChecked();
     await waitFor(() => expect(screen.getByRole('radio', { name: 'Filipino' })).toHaveFocus());
   });

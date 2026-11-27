@@ -79,7 +79,8 @@ describe('Settings (FR-71)', () => {
     expect(useProgress.getState().settings.textSize).toBe('large');
     expect(document.documentElement.dataset.textSize).toBe('large');
 
-    expect(screen.getByRole('radio', { name: 'Same as my device' })).toBeChecked();
+    // Owner, 2026-11-27: animations are on by default (Reduce motion: Off).
+    expect(screen.getByRole('radio', { name: 'Off' })).toBeChecked();
     await user.click(screen.getByRole('radio', { name: 'On' }));
     expect(document.documentElement.dataset.motion).toBe('on');
   });

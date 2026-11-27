@@ -171,14 +171,7 @@
   transform: translateX(-1px) scale(0.96);
 }
 
-/* Reduced motion (unless Settings says Off, or says On on any device): the arrow keeps still. */
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='off']) .back:hover,
-  :root:not([data-motion='off']) .back:active {
-    transform: none;
-  }
-}
-
+/* Reduced motion (Settings › On): the arrow keeps still. */
 :root[data-motion='on'] .back:hover,
 :root[data-motion='on'] .back:active {
   transform: none;

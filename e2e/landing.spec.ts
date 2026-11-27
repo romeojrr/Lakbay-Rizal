@@ -2,7 +2,7 @@
 // opens its region's map; Continue for returning players; reduced motion; phones.
 import { expect, test } from '@playwright/test';
 import { expectNoSeriousA11yIssues } from './a11y';
-import { horizontalOverflow, skipIntroOnFreshProfile } from './helpers';
+import { turnOnReduceMotion, horizontalOverflow, skipIntroOnFreshProfile } from './helpers';
 
 test('open "/", press "Begin the journey", land on the map with Calamba as the next stop', async ({
   page,
@@ -47,7 +47,7 @@ test('Skip (or Esc) lands at once', async ({ page }) => {
 
 test('reduced motion: no fly-down, a short fade to the map', async ({ page }) => {
   await skipIntroOnFreshProfile(page);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await turnOnReduceMotion(page);
   await page.goto('/');
   await page.getByRole('button', { name: /Begin the journey/ }).click();
   await expect(page).toHaveURL(/\/region\/philippines$/, { timeout: 1500 });

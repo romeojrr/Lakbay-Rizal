@@ -4,7 +4,7 @@
 import { isLang, type Lang } from '../i18n/language';
 import type { Progress, StampGrade } from './progress';
 
-export const CURRENT_VERSION = 3;
+export const CURRENT_VERSION = 4;
 
 type Migration = (state: unknown) => unknown;
 
@@ -35,8 +35,23 @@ export function migrateV2toV3(state: unknown): unknown {
   return { ...state, version: 3, settings: { ...settings, music: true } };
 }
 
+/**
+ * v3 → v4 (owner, 2026-11-27): Reduce motion is Off by default. A version-3 save that says
+ * 'system' is following the old default, so it moves to 'off'; a player who chose 'on' keeps it.
+ */
+export function migrateV3toV4(state: unknown): unknown {
+  if (!isObject(state)) return state;
+  const settings = isObject(state.settings) ? state.settings : {};
+  const reduceMotion = settings.reduceMotion === 'on' ? 'on' : 'off';
+  return { ...state, version: 4, settings: { ...settings, reduceMotion } };
+}
+
 /** MIGRATIONS[n] upgrades a version-n save to version n + 1. */
-export const MIGRATIONS: Record<number, Migration> = { 1: migrateV1toV2, 2: migrateV2toV3 };
+export const MIGRATIONS: Record<number, Migration> = {
+  1: migrateV1toV2,
+  2: migrateV2toV3,
+  3: migrateV3toV4,
+};
 
 /** Upgrades a saved state to CURRENT_VERSION, or returns null if that is not possible. */
 export function migrateProgress(state: unknown, fromVersion: number): unknown {
@@ -88,9 +103,11 @@ export function sanitizeProgress(raw: unknown, defaults: Progress): Progress | n
     return null;
   }
   const settings = { ...defaults.settings, ...(isObject(raw.settings) ? raw.settings : {}) };
+  // "Same as my device" was removed (owner, 2026-11-27): any 'system' left reads as Off.
+  if ((settings.reduceMotion as string) === 'system') settings.reduceMotion = 'off';
   if (
     (settings.textSize !== 'normal' && settings.textSize !== 'large') ||
-    !['system', 'on', 'off'].includes(settings.reduceMotion) ||
+    !['on', 'off'].includes(settings.reduceMotion) ||
     typeof settings.showVerifyNotes !== 'boolean' ||
     typeof settings.panelCollapsed !== 'boolean' ||
     !isLang(settings.lang) ||

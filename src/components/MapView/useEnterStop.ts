@@ -113,6 +113,37 @@ function whiteVeil(inMs = VEIL_IN_MS, delay = ENTER_MS - VEIL_IN_MS): { lift: ()
   };
 }
 
+/** The longest the white veil waits for the stop page before it lifts anyway. */
+const VEIL_MAX_WAIT_MS = 6000;
+
+/**
+ * The veil over a stop that is opening. It stays fully white, and the map keeps the place's own
+ * pin and name, until the stop page is on screen: on a slow connection the page's code arrives
+ * after the zoom ends, and lifting early showed the zoomed map with its group label ("8 Manila
+ * area") for a moment (owner, 2026-11-27).
+ */
+let pending: { veil: { lift: () => void }; timer: number } | null = null;
+
+function waitForStop(veil: { lift: () => void }) {
+  if (pending) window.clearTimeout(pending.timer);
+  pending = { veil, timer: window.setTimeout(liftEnterVeil, VEIL_MAX_WAIT_MS) };
+}
+
+/** Called by the stop page once it is on screen: the white fades away and reveals it. */
+export function liftEnterVeil() {
+  if (!pending) return;
+  const { veil, timer } = pending;
+  pending = null;
+  window.clearTimeout(timer);
+  useUi.setState({ entering: null });
+  veil.lift();
+}
+
+/** Starts loading the stop page's code at the click, so it is ready when the zoom ends. */
+const preloadStopPage = () => {
+  void import('../../features/stop/StopPage').catch(() => undefined);
+};
+
 /** A click handler for a link to a stop: zoom in on its place, then open it. */
 export function useEnterStop() {
   const navigate = useNavigate();
@@ -126,12 +157,14 @@ export function useEnterStop() {
         event.preventDefault();
         if (zooming) return;
         zooming = true;
+        preloadStopPage();
         const to = `/stop/${stopId}`;
         const veil = whiteVeil(STILL_VEIL_MS, 0);
         window.setTimeout(() => {
           zooming = false;
+          waitForStop(veil);
           if (window.location.pathname !== to) navigate(to);
-          veil.lift();
+          else liftEnterVeil();
         }, STILL_VEIL_MS);
         return;
       }
@@ -139,6 +172,7 @@ export function useEnterStop() {
       event.preventDefault();
       if (zooming) return;
       zooming = true;
+      preloadStopPage();
       play('whoosh'); // the same rush of air as the landing's fly-down
       const to = `/stop/${stopId}`;
       // The map shows this place's own pin (e.g. "Ateneo", not "Manila area") while it zooms.
@@ -146,10 +180,11 @@ export function useEnterStop() {
       const veil = whiteVeil();
       void zoomInto(region, point).then(() => {
         zooming = false;
+        // The veil and the place's pin stay until the stop page is on screen (liftEnterVeil).
+        waitForStop(veil);
         // Something else (the tour) may already have opened it.
         if (window.location.pathname !== to) navigate(to);
-        useUi.setState({ entering: null });
-        veil.lift();
+        else liftEnterVeil();
       });
     },
     [navigate, still],
