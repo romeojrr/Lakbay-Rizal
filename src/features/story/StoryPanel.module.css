@@ -280,23 +280,23 @@
   transform-origin: calc(100% - 22px) 100%;
 }
 
-/* The tail: a small square turned 45°, its point toward the speaker's head. */
-.speech::after {
-  content: '';
+/* The tail, drawn over the scene from the bubble down to the speaker (SpeechBubble.tsx). It sits
+   above the bubble, so its base hides the bubble's border where they meet. */
+.speechTail {
   position: absolute;
-  left: 14px;
-  bottom: -9px;
-  width: 14px;
-  height: 14px;
-  background: #fffdf6;
-  border-right: var(--border);
-  border-bottom: var(--border);
-  transform: rotate(45deg);
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.speechLeft::after {
-  left: auto;
-  right: 14px;
+.speechTail polygon {
+  fill: #fffdf6;
+  stroke: var(--ink);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .speechText {

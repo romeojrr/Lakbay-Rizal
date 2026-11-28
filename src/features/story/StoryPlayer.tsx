@@ -8,7 +8,7 @@ import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useUi } from '../../store/ui';
 import { asset } from '../../lib/asset';
 import SpeechBubble from './SpeechBubble';
-import { headOf, stageAt, walkMs } from './stage';
+import { bubbleBottom, headOf, stageAt, walkMs } from './stage';
 import { buildSteps, placeOf, stepText, types } from './steps';
 import StoryControls from './StoryControls';
 import StoryPanel from './StoryPanel';
@@ -185,6 +185,7 @@ export default function StoryPlayer(props: StoryPlayerProps) {
             <SpeechBubble
               key={stepKey}
               at={speakerHead}
+              bottom={stage && stageState ? bubbleBottom(stage, stageState) : speakerHead.y - 5}
               text={text}
               shown={typer.shown}
               delayMs={bubbleDelay}

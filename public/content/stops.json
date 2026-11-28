@@ -43,6 +43,9 @@
         "actors": {
           "teodora": {
             "sprite": "/assets/scenes/actors/calamba_1861_teodora.png",
+            "poses": {
+              "point": "/assets/scenes/actors/calamba_1861_teodora_point.png"
+            },
             "size": [34, 78],
             "x": 61.2,
             "y": 96.8,
@@ -275,7 +278,8 @@
         ],
         "stage": {
           "jose-child": {
-            "x": 86
+            "x": 40,
+            "face": "right"
           }
         },
         "lines": [
@@ -286,10 +290,12 @@
             "onScene": true,
             "stage": {
               "jose-child": {
-                "x": 69.8
+                "x": 53,
+                "face": "right"
               },
               "teodora": {
-                "face": "left"
+                "face": "right",
+                "pose": "point"
               }
             }
           }

@@ -266,12 +266,18 @@ def woman(skin='teodora', hair='#1C1820', dress='filipina', saya='#7A2E3A', tapi
         torso = c.poly([(9, y(21)), (13, y(20)), (19, y(20)), (23, y(21)), (23, y(33)), (9, y(33))])
         c.solid(torso, cm, 4, hl=1, sh=1)
         la = c.poly([(8, y(22)), (12, y(21)), (12, y(29)), (9, y(33)), (3, y(33)), (5, y(26))])
-        ra = c.poly([(20, y(21)), (24, y(22)), (27, y(26)), (29, y(33)), (23, y(33)), (20, y(29))])
+        if holding == 'point':  # v2.5: the right arm raised, pointing far off to the right
+            ra = c.poly([(20, y(21)), (24, y(20)), (31, y(16)), (32, y(19)), (25, y(25)), (21, y(27))])
+        else:
+            ra = c.poly([(20, y(21)), (24, y(22)), (27, y(26)), (29, y(33)), (23, y(33)), (20, y(29))])
         c.solid(la, cm, 5, hl=1, sh=1)
         c.solid(ra, cm, 4, hl=0, sh=1)
         # sheer sleeves show the arm a little
         c.fill(c.line([(6, y(25)), (8, y(31))]), sk, 4)
-        c.fill(c.line([(25, y(25)), (26, y(31))]), sk, 3)
+        if holding == 'point':
+            c.fill(c.line([(25, y(21)), (30, y(18))]), sk, 3)
+        else:
+            c.fill(c.line([(25, y(25)), (26, y(31))]), sk, 3)
         pm = c.poly([(8, y(21)), (24, y(21)), (16, y(32))])
         c.solid(pm, pn, 4, hl=1, sh=1)
         c.fill(c.line([(9, y(22)), (16, y(31))]) | c.line([(23, y(22)), (16, y(31))]), pn, 2)
@@ -332,6 +338,12 @@ def woman(skin='teodora', hair='#1C1820', dress='filipina', saya='#7A2E3A', tapi
             c.fill(c.rect(18, y(yy), 21, y(yy)), pg, 2)
         c.solid(c.ell(7, y(31), 10, y(35)), sk, 3)
         c.solid(c.ell(22, y(31), 25, y(35)), sk, 2)
+    elif holding == 'point':
+        # the pointing hand, one finger out; the book, closed, in the other hand at her side
+        c.solid(c.ell(30, y(14), 33, y(18)), sk, 3, hl=1)
+        bk = c.R('book', '#5A3A2A')
+        c.solid(c.rect(3, y(30), 7, y(37)), bk, 2, hl=1)
+        c.solid(c.ell(5, y(31), 9, y(35)), sk, 3)
     elif holding == 'bag':
         bg = c.R('bag', '#2A2228')
         c.solid(c.rect(22, y(37), 27, y(42)), bg, 2, hl=1)

@@ -11,6 +11,8 @@ export interface ActorState {
   face: 'left' | 'right';
   /** Seen from behind (turned away). */
   back: boolean;
+  /** A gesture held during this step only. */
+  pose?: string;
 }
 
 export type StageState = Record<string, ActorState>;
@@ -24,6 +26,7 @@ const apply = (state: StageState, moves: Record<string, Move> | undefined) => {
       x: move.x ?? actor.x,
       face: move.face ?? actor.face,
       back: move.back ?? actor.back,
+      ...(move.pose ? { pose: move.pose } : {}),
     };
   }
 };
@@ -40,6 +43,8 @@ export function stageAt(
     state[id] = { x: actor.x, face: actor.face ?? actor.faces, back: false };
   }
   for (const step of steps.slice(0, index + 1)) {
+    // A gesture lasts one step: it is dropped as the next step begins.
+    for (const actor of Object.values(state)) delete actor.pose;
     const chapter = chapters[step.chapter];
     if (step.kind === 'title') apply(state, chapter?.stage);
     else if (step.kind === 'line') apply(state, chapter?.lines[step.line]?.stage);
@@ -59,4 +64,18 @@ export function walkMs(dx: number): number {
 /** The point just above an actor's head, in % of the scene (where a speech bubble points). */
 export function headOf(actor: Actor, state: ActorState): { x: number; y: number } {
   return { x: state.x, y: actor.y - (actor.size[1] / SCENE_H) * 100 };
+}
+
+/**
+ * Where a speech bubble's bottom edge goes (in % of the scene from the top): above the highest
+ * head on the stage, so the bubble never covers anyone (owner, 2026-11-28); its tail reaches
+ * down to the speaker.
+ */
+export function bubbleBottom(stage: Stage, state: StageState): number {
+  let top = 100;
+  for (const [id, actor] of Object.entries(stage.actors)) {
+    const now = state[id];
+    if (now) top = Math.min(top, headOf(actor, now).y);
+  }
+  return top - 5;
 }

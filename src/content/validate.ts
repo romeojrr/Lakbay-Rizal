@@ -299,7 +299,8 @@ class CrossChecker {
         for (const [id, actor] of Object.entries(stage.actors)) {
           const where = `${stop.id} › scene.stage.actors.${id}`;
           const size = { w: actor.size[0], h: actor.size[1] };
-          for (const frame of [actor.sprite, ...(actor.walk ?? []), actor.back ?? null]) {
+          const frames = [actor.sprite, ...(actor.walk ?? []), actor.back ?? null];
+          for (const frame of [...frames, ...Object.values(actor.poses ?? {})]) {
             check('stops.json', where, frame, size);
           }
         }

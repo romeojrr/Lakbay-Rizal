@@ -58,7 +58,9 @@ export const STILL_SCENE_FADE_MS = 500;
 
 /** With the text box over the bottom ~40 % of the scene, the open area is centred here. */
 const COVERED_FOCUS_Y = 35;
-const RATIO = 16 / 9;
+/** The scenes' native size (SRS §7): the picture is always drawn at a whole multiple of it. */
+const SCENE_PX_W = 384;
+const SCENE_PX_H = 216;
 /** How far the scene reaches under the top of the dialogue box, in px. */
 const TUCK = 24;
 
@@ -82,8 +84,11 @@ interface Fit {
  */
 export function fitScene(w: number, h: number, room: number): Fit {
   const open = Math.min(h, h - room + (room > 0 ? TUCK : 0));
-  const width = Math.max(w, open * RATIO);
-  const height = width / RATIO;
+  // A whole-number scale (owner, 2026-11-28): at 3.3× some pixels came out 3 screen pixels and
+  // some 4, which made dithering streaky. The smallest whole scale that still covers the frame.
+  const scale = Math.max(1, Math.ceil(Math.max(w / SCENE_PX_W, open / SCENE_PX_H) - 0.01));
+  const width = SCENE_PX_W * scale;
+  const height = SCENE_PX_H * scale;
   return { width, height, left: (w - width) / 2, top: open - height };
 }
 
@@ -215,7 +220,7 @@ export default function SceneView({
               alt={scene.alt}
             />
             {actors &&
-              Object.entries(actors.stage.actors).map(([id, actor]) => {
+              Object.entries(actors.stage.actors).map(([id, actor], order) => {
                 const state = actors.state[id];
                 return state ? (
                   <Actor
@@ -224,6 +229,7 @@ export default function SceneView({
                     state={state}
                     talking={actors.talking === id}
                     still={Boolean(still)}
+                    order={order}
                   />
                 ) : null;
               })}

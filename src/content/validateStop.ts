@@ -63,8 +63,13 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
     if (chapter.fact) source(`${ch}.fact.sourceId`, chapter.fact.sourceId);
     const actors = stop.scene.stage?.actors;
     const checkMoves = (where: string, moves: Record<string, unknown> | undefined) => {
-      for (const id of Object.keys(moves ?? {})) {
-        if (!actors?.[id]) error(`${where}.stage`, `"${id}" is not in scene.stage.actors`);
+      for (const [id, move] of Object.entries(moves ?? {})) {
+        const actor = actors?.[id];
+        if (!actor) error(`${where}.stage`, `"${id}" is not in scene.stage.actors`);
+        const pose = (move as { pose?: string }).pose;
+        if (actor && pose && !actor.poses?.[pose]) {
+          error(`${where}.stage.${id}.pose`, `"${pose}" is not in that actor's poses`);
+        }
       }
     };
     checkMoves(ch, chapter.stage);

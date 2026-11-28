@@ -85,6 +85,8 @@ export const MoveSchema = z.strictObject({
   x: percent.optional(),
   face: FaceSchema.optional(),
   back: z.boolean().optional(),
+  /** A gesture for this step only (a key of the actor's `poses`), e.g. "point". */
+  pose: z.string().optional(),
 });
 
 /** v2.5: a person standing on the stage, drawn as separate frames over the plate. */
@@ -94,6 +96,8 @@ export const ActorSchema = z.strictObject({
   walk: z.tuple([assetPath, assetPath]).optional(),
   /** Seen from behind, for turning away. */
   back: assetPath.optional(),
+  /** Gestures, by name (e.g. point), each one frame the size of the sprite. */
+  poses: z.record(z.string(), assetPath).optional(),
   /** The frames' size in scene pixels (384 × 216 scene). */
   size: z.tuple([z.number().int().positive(), z.number().int().positive()]),
   /** Where the feet are at the start: centre x and the bottom edge y, in % of the scene. */

@@ -210,6 +210,7 @@ def actors():
     g = grade_fn('#FFE6B8', 0.06, contrast=1.02)
     return {
         'teodora': chars.woman(holding='open_book', grade=g),
+        'teodora_point': chars.woman(holding='point', grade=g),
         'jose': chars.child(scale='small', grade=g, holding='book'),
         'jose_walk1': chars.child(scale='small', grade=g, holding='book', stride=1),
         'jose_walk2': chars.child(scale='small', grade=g, holding='book', stride=2),
