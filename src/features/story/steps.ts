@@ -1,5 +1,6 @@
 // SRS v2.3 §3.6: a stop's story, one step at a time:
-// chapter title card → narration paragraphs → dialogue lines → "Did you know?" fact → next chapter.
+// chapter title card → narration paragraphs → dialogue lines → "Did you know?" fact →
+// "Historians differ" (Phase 2) → next chapter.
 // A long paragraph is shown as a few pages (split between sentences, the words unchanged), so
 // each page fits the dialogue box at the normal reading size.
 import type { ScenePlace } from '../../content/schemas';
@@ -73,7 +74,8 @@ export type Step =
   | { kind: 'title'; chapter: number }
   | { kind: 'narration'; chapter: number; paragraph: number; page: number }
   | { kind: 'line'; chapter: number; line: number }
-  | { kind: 'fact'; chapter: number };
+  | { kind: 'fact'; chapter: number }
+  | { kind: 'differ'; chapter: number };
 
 export function buildSteps(chapters: readonly Chapter[]): Step[] {
   const steps: Step[] = [];
@@ -86,6 +88,7 @@ export function buildSteps(chapters: readonly Chapter[]): Step[] {
     );
     chapter.lines.forEach((_, line) => steps.push({ kind: 'line', chapter: c, line }));
     if (chapter.fact) steps.push({ kind: 'fact', chapter: c });
+    if (chapter.differ) steps.push({ kind: 'differ', chapter: c });
   });
   return steps;
 }
@@ -103,6 +106,8 @@ export function stepText(story: StopV3, step: Step): string {
       return chapter.lines[step.line]?.text ?? '';
     case 'fact':
       return chapter.fact?.text ?? '';
+    case 'differ':
+      return chapter.differ?.text ?? '';
   }
 }
 
@@ -115,8 +120,14 @@ export function placeOf(
   story: StopV3 & { scene: { places?: Record<string, ScenePlace> } },
   step: Step,
 ): ScenePlace | undefined {
-  if (step.kind !== 'narration') return undefined;
-  const id = story.chapters[step.chapter]?.narrationScenes?.[step.paragraph];
+  const chapter = story.chapters[step.chapter];
+  // Phase 2: a line can happen at one of the stop's other places (on the ship, at the palace).
+  const id =
+    step.kind === 'narration'
+      ? chapter?.narrationScenes?.[step.paragraph]
+      : step.kind === 'line'
+        ? chapter?.lines[step.line]?.place
+        : undefined;
   return id ? story.scene.places?.[id] : undefined;
 }
 

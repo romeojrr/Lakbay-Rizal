@@ -144,10 +144,35 @@ describe('placeOf (v2.4: the story moves to another place)', () => {
     }
   });
 
-  it('title cards, lines and facts stay on the stop scene', () => {
+  it('title cards and facts stay on the stop scene; a line only moves if it names a place', () => {
     for (const step of buildSteps(home.chapters)) {
-      if (step.kind !== 'narration') expect(placeOf(home, step)).toBeUndefined();
+      if (step.kind === 'title' || step.kind === 'fact' || step.kind === 'differ') {
+        expect(placeOf(home, step)).toBeUndefined();
+      }
+      if (step.kind === 'line' && !home.chapters[step.chapter]?.lines[step.line]?.place) {
+        expect(placeOf(home, step)).toBeUndefined();
+      }
     }
+  });
+
+  it('Phase 2: a line said somewhere else shows that place (Barcelona: at the Suez Canal)', () => {
+    const barcelona = realContent().stops.find((s) => s.id === 'barcelona-1882');
+    if (!barcelona) throw new Error('barcelona-1882');
+    const suez = buildSteps(barcelona.chapters).find((s) => s.kind === 'line' && s.chapter === 1);
+    if (!suez) throw new Error('no line');
+    expect(placeOf(barcelona, suez)?.label).toBe('Suez Canal');
+  });
+
+  it('Phase 2: "Historians differ" comes after the fact, as its own step', () => {
+    const ust = realContent().stops.find((s) => s.id === 'ust-1877');
+    if (!ust) throw new Error('ust-1877');
+    const kinds = buildSteps(ust.chapters)
+      .filter((s) => s.chapter === 2)
+      .map((s) => s.kind);
+    expect(kinds.slice(-2)).toEqual(['fact', 'differ']);
+    const differ = buildSteps(ust.chapters).find((s) => s.kind === 'differ');
+    if (!differ) throw new Error('no differ step');
+    expect(stepText(ust, differ)).toMatch(/^Biographers disagree/);
   });
 
   it('the final stop: the chapter of his death stays on the empty field (GD-6)', () => {

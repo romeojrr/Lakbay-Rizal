@@ -87,6 +87,8 @@ export const MoveSchema = z.strictObject({
   back: z.boolean().optional(),
   /** A gesture for this step only (a key of the actor's `poses`), e.g. "point". */
   pose: z.string().optional(),
+  /** Phase 2 (2026-11-28): leaves the scene (true) or comes into it (false). */
+  hidden: z.boolean().optional(),
 });
 
 /** v2.5: a person standing on the stage, drawn as separate frames over the plate. */
@@ -106,6 +108,8 @@ export const ActorSchema = z.strictObject({
   /** Which way the frames look as drawn; `face` the other way mirrors them. */
   faces: FaceSchema,
   face: FaceSchema.optional(),
+  /** Not in the scene at the start (comes in later with a `hidden: false` move). */
+  hidden: z.boolean().optional(),
 });
 
 /** v2.5: the background with no people, and the people who stand on it (keyed like speakers). */
@@ -125,6 +129,13 @@ export const LineSchema = z.strictObject({
   recorded: z.strictObject({ sourceId: text }).optional(),
   /** v2.5: stage directions as this line starts. */
   stage: stageMoves,
+  /**
+   * Phase 2 (owner, 2026-11-28): words that are not spoken in the scene: a letter, a poem, or
+   * something said at another time and remembered here. Shown on a paper card, never in a bubble.
+   */
+  kind: z.enum(['letter', 'poem', 'memory']).optional(),
+  /** Phase 2: the line happens at one of `scene.places` (e.g. on the ship), shown with it. */
+  place: z.string().optional(),
 });
 
 /**
@@ -164,6 +175,11 @@ export const ChapterSchema = z.strictObject({
   stage: stageMoves,
   lines: z.array(LineSchema).max(4, 'use at most 4 lines per chapter'),
   fact: z.strictObject({ text, sourceId: text }).optional(),
+  /**
+   * Phase 2 (owner, 2026-11-28): where historians disagree, who says what, on its own card
+   * after the fact, so the narration can simply tell the story.
+   */
+  differ: z.strictObject({ text, sourceIds: z.array(text).min(1) }).optional(),
 });
 
 const choice = z.strictObject({ id: text, text });

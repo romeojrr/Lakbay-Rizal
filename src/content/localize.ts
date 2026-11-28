@@ -110,6 +110,9 @@ export function localizeStopV3(stop: Stop, fil: FilStop | undefined): Stop {
         ...(chapter.fact
           ? { fact: { ...chapter.fact, text: pick(t.fact, chapter.fact.text) } }
           : {}),
+        ...(chapter.differ
+          ? { differ: { ...chapter.differ, text: pick(t.differ, chapter.differ.text) } }
+          : {}),
       };
     }),
     quiz: stop.quiz.map((question, qi) => localizeQuestion(question, fil.quiz?.[qi])),

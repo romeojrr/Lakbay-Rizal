@@ -111,6 +111,11 @@
     "free": "Free explore"
   },
   "stop": {
+    "kindLetter": "Letter",
+    "kindPoem": "Poem",
+    "kindMemory": "Remembered",
+    "historiansDiffer": "Historians differ",
+    "sourcesList": "Sources: {titles}",
     "back": "◀ Back",
     "backToMap": "◀ Back to map",
     "story": "Story",

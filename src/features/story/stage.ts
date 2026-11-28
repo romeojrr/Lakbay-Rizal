@@ -13,6 +13,8 @@ export interface ActorState {
   back: boolean;
   /** A gesture held during this step only. */
   pose?: string;
+  /** Phase 2: not in the scene (yet, or any more). */
+  hidden: boolean;
 }
 
 export type StageState = Record<string, ActorState>;
@@ -26,6 +28,7 @@ const apply = (state: StageState, moves: Record<string, Move> | undefined) => {
       x: move.x ?? actor.x,
       face: move.face ?? actor.face,
       back: move.back ?? actor.back,
+      hidden: move.hidden ?? actor.hidden,
       ...(move.pose ? { pose: move.pose } : {}),
     };
   }
@@ -46,10 +49,11 @@ const setsLook = (move: Move | undefined) =>
  */
 function turnToListener(state: StageState, line: Chapter['lines'][number]) {
   const me = state[line.speaker];
-  if (!line.onScene || !me || me.back || setsLook(line.stage?.[line.speaker])) return;
+  if (!line.onScene || line.place !== undefined || line.kind !== undefined) return;
+  if (!me || me.back || me.hidden || setsLook(line.stage?.[line.speaker])) return;
   let listener: string | undefined;
   for (const [id, other] of Object.entries(state)) {
-    if (id === line.speaker || !isNamed(id)) continue;
+    if (id === line.speaker || !isNamed(id) || other.hidden) continue;
     const best = listener ? state[listener] : undefined;
     if (!best || Math.abs(other.x - me.x) < Math.abs(best.x - me.x)) listener = id;
   }
@@ -70,7 +74,12 @@ export function stageAt(
 ): StageState {
   const state: StageState = {};
   for (const [id, actor] of Object.entries(stage.actors)) {
-    state[id] = { x: actor.x, face: actor.face ?? actor.faces, back: false };
+    state[id] = {
+      x: actor.x,
+      face: actor.face ?? actor.faces,
+      back: false,
+      hidden: actor.hidden ?? false,
+    };
   }
   for (const step of steps.slice(0, index + 1)) {
     // A gesture lasts one step: it is dropped as the next step begins.
@@ -125,7 +134,7 @@ export function bubblePlace(
   const others: { x: number; y: number; half: number }[] = [];
   for (const [id, actor] of Object.entries(stage.actors)) {
     const other = state[id];
-    if (id === speaker || !other) continue;
+    if (id === speaker || !other || other.hidden) continue;
     // A head (with hair or hat) is about 60 % of the figure's frame width.
     others.push({ ...headOf(actor, other), half: (actor.size[0] / SCENE_W) * 50 * 0.6 });
   }

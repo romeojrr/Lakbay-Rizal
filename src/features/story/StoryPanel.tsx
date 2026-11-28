@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Character, Source } from '../../content/schemas';
+import type { Character, Line, Source } from '../../content/schemas';
 import type { StopV3 } from '../../content/schemas.v3';
 import { t } from '../../i18n/t';
 import LineTag from '../../components/LineTag/LineTag';
@@ -7,6 +7,15 @@ import Portrait from '../../components/Portrait/Portrait';
 import FactCard from './FactCard';
 import { stepText, type Step } from './steps';
 import styles from './StoryPanel.module.css';
+import { cx } from '../../lib/cx';
+import type { MessageKey } from '../../i18n/t';
+
+/** Phase 2: the label beside Recorded/Dramatized for words not spoken in the scene. */
+const KIND_LABEL: Record<NonNullable<Line['kind']>, MessageKey> = {
+  letter: 'stop.kindLetter',
+  poem: 'stop.kindPoem',
+  memory: 'stop.kindMemory',
+};
 
 interface StoryPanelProps {
   story: StopV3;
@@ -64,7 +73,9 @@ export default function StoryPanel(props: StoryPanelProps) {
       </div>
     );
   } else if (step.kind === 'fact' && chapter?.fact) {
-    body = <FactCard text={text} source={shortTitle(chapter.fact.sourceId)} />;
+    body = <FactCard text={text} sources={[shortTitle(chapter.fact.sourceId)]} />;
+  } else if (step.kind === 'differ' && chapter?.differ) {
+    body = <FactCard differ text={text} sources={chapter.differ.sourceIds.map(shortTitle)} />;
   } else if (step.kind === 'line') {
     const line = chapter?.lines[step.line];
     const character = line ? characters[line.speaker] : undefined;
@@ -75,14 +86,25 @@ export default function StoryPanel(props: StoryPanelProps) {
         <div className={styles.lineBody}>
           <p className={styles.speaker}>{character?.name ?? line?.speaker}</p>
           {!inBubble && (
-            <p className={styles.text}>
+            // Phase 2: a letter or poem is shown as written words, on paper.
+            <p
+              className={cx(
+                styles.text,
+                (line?.kind === 'letter' || line?.kind === 'poem') && styles.paper,
+              )}
+            >
               <Typed text={text} shown={shown} />
             </p>
           )}
-          {!isNarrator && line && (
-            <LineTag
-              recordedFrom={line.recorded ? shortTitle(line.recorded.sourceId) : undefined}
-            />
+          {line && (!isNarrator || line.kind) && (
+            <span className={styles.tags}>
+              {!isNarrator && (
+                <LineTag
+                  recordedFrom={line.recorded ? shortTitle(line.recorded.sourceId) : undefined}
+                />
+              )}
+              {line.kind && <span className={styles.kindTag}>{t(KIND_LABEL[line.kind])}</span>}
+            </span>
           )}
           {/* Owner, 2026-11-28: name, then the Recorded/Dramatized tag, then "Speaking". */}
           {inBubble && (

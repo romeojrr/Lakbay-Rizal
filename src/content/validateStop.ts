@@ -61,6 +61,7 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
       warn(`${ch}.narration`, `has ${chapter.narration.length} paragraphs; use 1 to 3 (SRS §6.4b)`);
     }
     if (chapter.fact) source(`${ch}.fact.sourceId`, chapter.fact.sourceId);
+    chapter.differ?.sourceIds.forEach((id, i) => source(`${ch}.differ.sourceIds[${i}]`, id));
     const actors = stop.scene.stage?.actors;
     const checkMoves = (where: string, moves: Record<string, unknown> | undefined) => {
       for (const [id, move] of Object.entries(moves ?? {})) {
@@ -91,6 +92,12 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
         error(`${where}.text`, `has ${lineWords} words; use ${MAX_LINE_WORDS} or fewer`);
       }
       if (line.recorded) source(`${where}.recorded.sourceId`, line.recorded.sourceId);
+      if (line.place !== undefined && !stop.scene.places?.[line.place]) {
+        error(`${where}.place`, `"${line.place}" is not in scene.places`);
+      }
+      // A letter, poem or memory is not spoken in the scene, so it has no bubble.
+      if (line.kind && line.onScene)
+        error(`${where}.onScene`, `a ${line.kind} is never on the scene`);
       if (line.speaker === 'narrator') {
         if (line.onScene) error(`${where}.onScene`, 'the narrator is never on the scene');
         return;

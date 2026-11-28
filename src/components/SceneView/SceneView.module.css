@@ -184,8 +184,13 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  transition-property: transform;
-  transition-timing-function: linear;
+  transition-property: transform, opacity;
+  transition-timing-function: linear, ease;
+}
+
+/* Phase 2: someone not in the scene yet, or no longer (fades: opacity only). */
+.actorGone {
+  opacity: 0;
 }
 
 .actor {

@@ -14,15 +14,30 @@ function Lightbulb() {
   );
 }
 
+interface FactCardProps {
+  text: string;
+  /** The short titles of the sources (one for a fact; one or more where historians differ). */
+  sources: string[];
+  /** Phase 2: "Historians differ" (who says what) instead of "Did you know?". */
+  differ?: boolean;
+}
+
 /** SRS v2.3 §3.6: "Did you know?" with a lightbulb, the fact and its source's short title. */
-export default function FactCard({ text, source }: { text: string; source: string }) {
+export default function FactCard({ text, sources, differ = false }: FactCardProps) {
+  const titles = sources.join('; ');
   return (
-    <div className={styles.fact}>
+    <div className={styles.fact} data-card={differ ? 'differ' : 'fact'}>
       <Lightbulb />
       <div className={styles.factBody}>
-        <h3 className={styles.factTitle}>{t('stop.didYouKnow')}</h3>
+        <h3 className={styles.factTitle}>
+          {differ ? t('stop.historiansDiffer') : t('stop.didYouKnow')}
+        </h3>
         <p className={styles.factText}>{text}</p>
-        <p className={styles.source}>{t('stop.source', { title: source })}</p>
+        <p className={styles.source}>
+          {sources.length > 1
+            ? t('stop.sourcesList', { titles })
+            : t('stop.source', { title: titles })}
+        </p>
       </div>
     </div>
   );

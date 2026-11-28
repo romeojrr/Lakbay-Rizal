@@ -123,6 +123,7 @@ export const FilStopSchema = z.strictObject({
         narration: strings,
         lines: strings,
         fact: maybe,
+        differ: maybe,
       }),
     )
     .optional(),

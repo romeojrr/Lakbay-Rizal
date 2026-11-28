@@ -447,15 +447,9 @@
           },
           {
             "speaker": "jose-child",
-            "text": "Then I will not cry when I leave. At least, not where anyone can see.",
+            "text": "Biñan, where Father was born? Is it far, Inay?",
             "mood": "sad",
-            "onScene": true,
-            "stage": {
-              "jose-child": {
-                "x": 76,
-                "back": true
-              }
-            }
+            "onScene": true
           }
         ]
       }
@@ -797,9 +791,10 @@
         "lines": [
           {
             "speaker": "jose-boy",
-            "text": "I will not cry. Not in front of Paciano.",
+            "text": "I did not cry. Not in front of Paciano.",
             "mood": "sad",
-            "onScene": true
+            "onScene": true,
+            "place": "night"
           }
         ]
       },
@@ -907,7 +902,7 @@
           },
           {
             "speaker": "justiniano",
-            "text": "Go well, José. Study hard in Manila.",
+            "text": "Go well, José. Keep up your studies.",
             "mood": "neutral",
             "onScene": true
           }
@@ -1199,13 +1194,15 @@
             "speaker": "jose-boy",
             "text": "Why must I use the name Rizal now?",
             "mood": "thinking",
-            "onScene": true
+            "onScene": false,
+            "kind": "memory"
           },
           {
             "speaker": "paciano",
             "text": "Because the name Mercado is watched. Make the name Rizal a name people respect.",
             "mood": "serious",
-            "onScene": false
+            "onScene": false,
+            "kind": "memory"
           }
         ]
       },
@@ -1225,13 +1222,13 @@
         "lines": [
           {
             "speaker": "jesuit",
-            "text": "You registered late, and you are very small. Can you keep up?",
+            "text": "You came late, and you are small for eleven. We cannot take you.",
             "mood": "serious",
             "onScene": true
           },
           {
             "speaker": "jose-boy",
-            "text": "Give me one month, Father.",
+            "text": "But I passed the examinations at Letran, Father.",
             "mood": "serious",
             "onScene": true
           }
@@ -1263,7 +1260,7 @@
           },
           {
             "speaker": "jose-boy",
-            "text": "One month, Father. Just as I promised.",
+            "text": "Emperor, and only a month ago they would not let me in.",
             "mood": "happy",
             "onScene": true
           }
@@ -1286,13 +1283,15 @@
             "speaker": "jose-boy",
             "text": "You will be free within three months, Inay. I dreamt it.",
             "mood": "happy",
-            "onScene": true
+            "onScene": false,
+            "kind": "memory"
           },
           {
             "speaker": "teodora",
             "text": "Then study, my son. That is how you help me now.",
             "mood": "sad",
-            "onScene": false
+            "onScene": false,
+            "kind": "memory"
           }
         ],
         "fact": {
@@ -1333,14 +1332,6 @@
         "dominican": {
           "x": 56,
           "y": 58
-        }
-      },
-      "places": {
-        "bay": {
-          "image": "/assets/scenes/story_manilabay_1882.png",
-          "label": "Manila Bay",
-          "alt": "Rizal at the rail of the steamer in Manila Bay before dawn, the low city and its church towers dark against the first light",
-          "year": 1882
         }
       },
       "stage": {
@@ -1604,7 +1595,8 @@
             "speaker": "teodora",
             "text": "Do not go back to Manila, José. You know enough already.",
             "mood": "sad",
-            "onScene": false
+            "onScene": false,
+            "kind": "memory"
           },
           {
             "speaker": "rizal-young",
@@ -1651,22 +1643,27 @@
         },
         "narration": [
           "Outside class he shone. In 1879 the Liceo Artístico-Literario of Manila, a society of art and letters, held a poetry contest for native and mestizo writers. Rizal, eighteen, won first prize with \"A la juventud filipina\" (To the Filipino Youth). The poem urged young Filipinos to use their talents and called them the \"fair hope\" of the motherland. It was a bold idea for its time: a native-born writer speaking of the Philippines as the patria, the homeland, of Filipinos. His prize was a silver pen shaped like a feather.",
-          "The next year he entered another Liceo contest, held to honour the Spanish writer Cervantes, with an allegory called \"El consejo de los dioses\" (The Council of the Gods). Biographers agree that it was judged an outstanding entry. They disagree about what happened next. Russell and Rodriguez wrote that the prize was taken from him once the judges learned he was a Filipino; others say he received it, but that Spaniards in Manila resented losing to a native."
+          "The next year he entered another Liceo contest, held to honour the Spanish writer Cervantes, with an allegory called \"El consejo de los dioses\" (The Council of the Gods). It was judged an outstanding entry. What happened to his prize afterwards is told in two different ways by his biographers, but in both of them, a native-born winner was not welcome to everyone in Manila."
         ],
         "lines": [
           {
             "speaker": "rizal-young",
             "text": "Hold high the brow serene, O youth, where now you stand!",
             "mood": "happy",
+            "onScene": false,
+            "kind": "poem",
             "recorded": {
               "sourceId": "craig-1913"
-            },
-            "onScene": true
+            }
           }
         ],
         "fact": {
           "text": "The poem's English lines quoted here are from Charles Derbyshire's translation, printed in Craig's 1913 biography.",
           "sourceId": "craig-1913"
+        },
+        "differ": {
+          "text": "Biographers disagree about the prize for \"El consejo de los dioses\". Russell and Rodriguez wrote that it was taken from him once the judges learned he was a Filipino. Others, among them Zaide, say he received it, but that Spaniards in Manila resented losing to a native.",
+          "sourceIds": ["russell-rodriguez", "zaide"]
         }
       },
       {
@@ -1679,15 +1676,15 @@
         },
         "narration": [
           "On 8 December 1880 a student society at the Ateneo staged his play \"Junto al Pasig\" (Beside the Pasig), on the feast of the Immaculate Conception, a big day in the school's calendar. In it he put criticism of Spain into the mouth of the devil, a joke the authorities did not miss. Around the same time, on vacation in Calamba, he passed a dark figure in the street one night without saluting. It was a lieutenant of the Guardia Civil, who struck him across the back with his sword. Rizal complained to the authorities, and nothing came of it.",
-          "By 1882 he and Paciano had made a secret plan: he would finish his studies in Spain, where he could learn freely and observe how Europe lived. His brother would find the money; a sister gave him a diamond ring to pawn if he needed it. He would not tell his parents; Paciano would explain once he was safely away. On 3 May 1882, before dawn, he sailed."
+          "By 1882 he and Paciano had made a secret plan: he would finish his studies in Spain, where he could learn freely and observe how Europe lived. His brother would find the money; a sister gave him a diamond ring to pawn if he needed it. He would not tell his parents; Paciano would explain to them once he was safely away. On 3 May 1882, before dawn, he sailed."
         ],
-        "narrationScenes": [null, "bay"],
         "lines": [
           {
             "speaker": "paciano",
             "text": "Finish your studies in Spain. I will speak to Father, and I will send money.",
             "mood": "serious",
-            "onScene": false
+            "onScene": false,
+            "kind": "memory"
           },
           {
             "speaker": "rizal-young",
@@ -1704,7 +1701,7 @@
         ]
       }
     ],
-    "wordCount": 611,
+    "wordCount": 600,
     "contentVersion": 3
   },
   {
@@ -2020,7 +2017,8 @@
             "speaker": "rizal",
             "text": "If Father knew, he would worry. Better that he hears it from Paciano.",
             "mood": "thinking",
-            "onScene": true
+            "onScene": true,
+            "place": "bay"
           }
         ]
       },
@@ -2033,8 +2031,8 @@
           "zoom": 1.6
         },
         "narration": [
-          "With a sketchbook in hand, he drew his fellow passengers and kept a diary of everything he saw. At Singapore he changed to the French mail steamer Djemnah. He crossed the Indian Ocean, stopped at Aden, and sailed through the Suez Canal, which had opened only thirteen years before. From Marseille he took the train across the Pyrenees mountains into Spain. At the frontier town of Port Bou, he noted, the Spanish customs officers reminded him of the worst kind of official in Manila. On 16 June 1882 he reached Barcelona.",
-          "In Marseille, before the train, he found time to visit the Château d'If, the island prison made famous by The Count of Monte Cristo, the novel that had thrilled him as a schoolboy. He also noticed how differently he was treated on each side of the border: courteously by French officials, coldly by Spanish ones."
+          "With a sketchbook in hand, he drew his fellow passengers and kept a diary of everything he saw. At Singapore he changed to the French mail steamer Djemnah. He crossed the Indian Ocean, stopped at Aden, and sailed through the Suez Canal, which had opened only thirteen years before, to the French port of Marseille.",
+          "In Marseille, before the train, he found time to visit the Château d'If, the island prison made famous by The Count of Monte Cristo, the novel that had thrilled him as a schoolboy. Then he took the train across the Pyrenees mountains into Spain. At the frontier town of Port Bou, he noted, the Spanish customs officers reminded him of the worst kind of official in Manila. He noticed how differently he was treated on each side of the border: courteously by French officials, coldly by Spanish ones. On 16 June 1882 he reached Barcelona."
         ],
         "narrationScenes": ["suez", "chateau"],
         "lines": [
@@ -2042,7 +2040,8 @@
             "speaker": "rizal",
             "text": "The Suez Canal! One channel joining Asia to Europe.",
             "mood": "surprised",
-            "onScene": true
+            "onScene": true,
+            "place": "suez"
           }
         ],
         "fact": {
@@ -2091,8 +2090,8 @@
         },
         "narration": [
           "In Barcelona he wrote \"Amor Patrio\" (Love of Country), his first essay written abroad. In it he asked Filipinos to love their country above everything, and to work for it. He signed it with a pen name, Laong Laan, meaning \"ever prepared\". It was published in Manila on 20 August 1882 in Diariong Tagalog, a new newspaper printed in both Spanish and Tagalog; the Tagalog version was translated by Marcelo H. del Pilar.",
-          "Soon a letter came from Paciano. Cholera had broken out in Manila, and he advised José to stay in Spain and finish medicine in Madrid, the capital. In the autumn of 1882 Rizal left Barcelona for the Universidad Central. Craig suggests that his short stay in Barcelona also let him put his travel papers in order before he entered a national university.",
-          "\"Amor Patrio\" was followed by a second article for the same paper, \"Los Viajes\" (Travels), on what a young person can learn by seeing other countries. He was already thinking like a reporter for his people: everything he saw abroad, he measured against home."
+          "\"Amor Patrio\" was followed by a second article for the same paper, \"Los Viajes\" (Travels), on what a young person can learn by seeing other countries. He was already thinking like a reporter for his people: everything he saw abroad, he measured against home.",
+          "Soon a letter came from Paciano. Cholera had broken out in Manila, and he advised José to stay in Spain and finish medicine in Madrid, the capital. In the autumn of 1882 Rizal left Barcelona for the Universidad Central."
         ],
         "lines": [
           {
@@ -2105,12 +2104,17 @@
             "speaker": "paciano",
             "text": "Stay in Spain, José. Finish medicine in Madrid.",
             "mood": "serious",
-            "onScene": false
+            "onScene": false,
+            "kind": "letter"
           }
-        ]
+        ],
+        "fact": {
+          "text": "Craig suggests that the short stay in Barcelona also let Rizal put his travel papers in order before he entered a national university.",
+          "sourceId": "craig-1913"
+        }
       }
     ],
-    "wordCount": 630,
+    "wordCount": 611,
     "contentVersion": 3
   },
   {
@@ -2411,7 +2415,7 @@
           "zoom": 1.6
         },
         "narration": [
-          "He had left Manila with about seven hundred pesos and a diamond ring. After that, money came from his father and Paciano each month, sent through a cousin in Manila so that the estate's managers in Calamba would not learn of it. It was never much, and in 1884 and 1885, when times were hard at home, it often came late. He lived simply, ate little, and spent most of what he had on books, many of them second-hand. Among them was a Spanish volume on the lives of the presidents of the United States, which he read until it was nearly worn out: men born poor who rose to lead their country.",
+          "He had left Manila with about seven hundred pesos and a diamond ring. After that, money came from his father and Paciano each month, by the same secret route through a cousin in Manila. It was never much, and in 1884 and 1885, when times were hard at home, it often came late. He lived simply, ate little, and spent most of what he had on books, many of them second-hand. Among them was a Spanish volume on the lives of the presidents of the United States, which he read until it was nearly worn out: men born poor who rose to lead their country.",
           "He allowed himself a few pleasures: the theatre, when his purse allowed, and a lottery ticket now and then, bought in small amounts but regularly. Most Filipino students in Madrid knew him as courteous and brilliant but rarely seen in cafés. When he did join them, they said, he was the life of the table."
         ],
         "lines": [
@@ -2462,8 +2466,8 @@
         },
         "narration": [
           "On 25 June 1884 the Filipino community in Madrid held a banquet to honour two Filipino painters who had just won top prizes at the National Exposition of Fine Arts: Juan Luna, a gold medal for his painting Spoliarium, and Félix Resurrección Hidalgo, a silver medal. Rizal gave the main speech. Its message was that talent is not the property of one race: Luna and Hidalgo proved that Filipinos could stand beside the best artists in Europe.",
-          "That same week, on 21 June 1884, he earned his licentiate in medicine, the degree that allowed him to practise. A year later, on 19 June 1885, his twenty-fourth birthday, he completed his licentiate in philosophy and letters with the rating \"excellent\". He also finished the courses for a doctorate in medicine, but could not afford the fees, so the doctor's diploma was never issued. In Madrid he also became a Freemason, joining a lodge called Acacia. With two degrees in hand, he set out to study the eye.",
-          "Madrid also gave him friends among liberal Spaniards who wanted reform at home. Craig records that in later years he played chess with Francisco Pi y Margall, a former president of Spain's short-lived republic and a champion of education for all."
+          "That same week, on 21 June 1884, he earned his licentiate in medicine, the degree that allowed him to practise. A year later, on 19 June 1885, his twenty-fourth birthday, he completed his licentiate in philosophy and letters with the rating \"excellent\". He also finished the courses for a doctorate in medicine, but could not afford the fees, so the doctor's diploma was never issued. In Madrid he also became a Freemason, joining a lodge called Acacia.",
+          "Madrid also gave him friends among liberal Spaniards who wanted reform at home. In later years he played chess with Francisco Pi y Margall, a former president of Spain's short-lived republic and a champion of education for all. With two degrees in hand, he set out to study the eye."
         ],
         "narrationScenes": ["banquet", null, null],
         "lines": [
@@ -2471,16 +2475,18 @@
             "speaker": "rizal",
             "text": "Genius has no country. It springs up everywhere, like light and air, the inheritance of all.",
             "mood": "happy",
+            "onScene": true,
+            "place": "banquet",
             "recorded": {
               "sourceId": "zaide"
-            },
-            "onScene": true
+            }
           },
           {
             "speaker": "luna",
             "text": "Then here's to the genius of the Filipino!",
             "mood": "happy",
-            "onScene": false
+            "onScene": false,
+            "place": "banquet"
           }
         ],
         "fact": {
@@ -2489,7 +2495,7 @@
         }
       }
     ],
-    "wordCount": 630,
+    "wordCount": 619,
     "contentVersion": 3
   },
   {
@@ -2783,7 +2789,7 @@
         "narration": [
           "With his two degrees, Rizal chose to specialise in ophthalmology, the medicine of the eye. The reason was personal: his mother was going blind, and he wanted to be able to treat her. After a tour of the Spanish countryside, where he studied village life and thought the peasants looked like characters from Don Quixote, he reached Paris in the autumn of 1885.",
           "Paris was the most modern city he had yet seen, and one of the most expensive. He lived carefully, counting every franc, and spent his money on books, lessons and his training.",
-          "He had a plan for his years abroad, which Russell and Rodriguez describe: to visit the leading countries of Europe, study their institutions, learn the secrets of their progress, and carry those lessons home to his people. Medicine would give him a living and a way to serve; the rest of his time would go to that larger study."
+          "He had a plan for his years abroad: to visit the leading countries of Europe, study their institutions, learn the secrets of their progress, and carry those lessons home to his people. Medicine would give him a living and a way to serve; the rest of his time would go to that larger study."
         ],
         "lines": [
           {
@@ -2803,7 +2809,7 @@
           "zoom": 1.6
         },
         "narration": [
-          "From November 1885 to February 1886 he worked as an assistant to Dr. Louis de Wecker, one of the leading eye surgeons in France and the author of a standard textbook on the eye. Patients came to his clinic from across Europe. Rizal watched de Wecker diagnose and operate, examined patients with the ophthalmoscope, a lamp-and-mirror tool for looking inside the eye, and learned to operate himself. Craig writes that he became de Wecker's favourite pupil.",
+          "From November 1885 to February 1886 he worked as an assistant to Dr. Louis de Wecker, one of the leading eye surgeons in France and the author of a standard textbook on the eye. Patients came to his clinic from across Europe. Rizal watched de Wecker diagnose and operate, examined patients with the ophthalmoscope, a lamp-and-mirror tool for looking inside the eye, and learned to operate himself. He became one of de Wecker's favourite pupils.",
           "He wrote home that he could now perform all the operations, though each one needed a great deal of practice. He paid particular attention to the eye diseases that were most common in the Philippines and least understood there.",
           "His mother's illness was a cataract, a clouding of the lens inside the eye that slowly blurs sight until a person can see only light and shadow. The cure was surgery to remove the clouded lens, a delicate operation that a surgeon must practise many times before trying it on a patient, let alone on his own mother."
         ],
@@ -2845,13 +2851,15 @@
             "speaker": "luna",
             "text": "Hold still, José. A chieftain does not fidget.",
             "mood": "happy",
-            "onScene": false
+            "onScene": false,
+            "place": "studio"
           },
           {
             "speaker": "rizal",
             "text": "A chieftain also does not stand for three hours. Neither should a doctor.",
             "mood": "happy",
-            "onScene": true
+            "onScene": true,
+            "place": "studio"
           }
         ],
         "fact": {
@@ -2869,8 +2877,8 @@
         },
         "narration": [
           "At night he wrote. About a quarter of his novel was written in Paris. He also kept up his German lessons, because Germany had some of the best medical schools in Europe, and life there was cheaper than in Paris.",
-          "On 1 February 1886 he left Paris by train. Two days later, on 3 February, he arrived in Heidelberg, an old university town in south-western Germany, to continue his training in the eye.",
-          "Between the clinic and his desk, he also visited the city's great museums and galleries, studying art as carefully as medicine. Paris, he found, rewarded curiosity, but it emptied a student's purse quickly."
+          "Between the clinic and his desk, he also visited the city's great museums and galleries, studying art as carefully as medicine. Paris, he found, rewarded curiosity, but it emptied a student's purse quickly.",
+          "On 1 February 1886 he left Paris by train. Two days later, on 3 February, he arrived in Heidelberg, an old university town in south-western Germany, to continue his training in the eye."
         ],
         "lines": [
           {
@@ -2882,14 +2890,14 @@
         ]
       }
     ],
-    "wordCount": 624,
+    "wordCount": 618,
     "contentVersion": 3
   },
   {
     "id": "heidelberg-1886",
     "order": 8,
     "region": "europe",
-    "dateLabel": "February–August 1886",
+    "dateLabel": "February–April 1886",
     "year": 1886,
     "place": {
       "label": "Heidelberg",
@@ -2901,7 +2909,7 @@
     "theme": "study",
     "title": "Spring in Heidelberg",
     "teaser": "An eye clinic and a poem to flowers",
-    "story": "Rizal arrived in Heidelberg, an old university town on the Neckar River, on 3 February 1886. He worked at the university eye clinic under Professor Otto Becker and attended lectures there. Because he already held a Spanish medical licence, he was allowed to observe and assist even though he was not enrolled. German students liked him, partly because he played chess well. In spring, flowers bloomed along the river, among them his favourite, the light-blue forget-me-not. Homesick, he wrote the poem \"A las flores de Heidelberg\" (To the Flowers of Heidelberg), asking the flowers to carry his love home. On 31 July 1886, from Heidelberg, he wrote his first letter to Ferdinand Blumentritt, an Austrian teacher who studied the Philippines. It began a friendship that lasted the rest of his life.",
+    "story": "Rizal arrived in Heidelberg, an old university town on the Neckar River, on 3 February 1886. He worked at the university eye clinic under Professor Otto Becker and attended lectures there. Because he already held a Spanish medical licence, he was allowed to observe and assist even though he was not enrolled. German students liked him, partly because he played chess well. In spring, flowers bloomed along the river, among them his favourite, the light-blue forget-me-not. Homesick, he wrote the poem \"A las flores de Heidelberg\" (To the Flowers of Heidelberg), asking the flowers to carry his love home. Then he went up into the hills, to the village of Wilhelmsfeld, to write.",
     "scene": {
       "image": "/assets/scenes/heidelberg_1886.png",
       "time": "Spring morning",
@@ -2969,34 +2977,6 @@
         "id": "q1"
       },
       {
-        "type": "mcq",
-        "skill": "cause",
-        "prompt": "Why did Rizal's first letter to Blumentritt matter so much?",
-        "options": [
-          {
-            "id": "a",
-            "text": "It got him a job in Austria"
-          },
-          {
-            "id": "b",
-            "text": "It began a ten-year friendship and exchange of ideas carried on by letter"
-          },
-          {
-            "id": "c",
-            "text": "It was published in a newspaper"
-          },
-          {
-            "id": "d",
-            "text": "It ended a quarrel"
-          }
-        ],
-        "answer": "b",
-        "explain": "Their letters ran from July 1886 until the night before Rizal's death.",
-        "sourceId": "rizal-blumentritt",
-        "hint": "How long did they write to each other?",
-        "id": "q2"
-      },
-      {
         "type": "multi",
         "skill": "recall",
         "prompt": "What did Rizal do in Heidelberg? (Select all that apply.)",
@@ -3026,6 +3006,34 @@
         "explain": "He trained, played chess and wrote poetry; he did not open a clinic there.",
         "sourceId": "craig-1913",
         "hint": "He was a student, not yet a practising doctor in Germany.",
+        "id": "q2"
+      },
+      {
+        "type": "mcq",
+        "skill": "cause",
+        "prompt": "Why did Rizal choose Wilhelmsfeld for these months?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It had a famous eye clinic"
+          },
+          {
+            "id": "b",
+            "text": "It was quiet and cheap, good for finishing his novel"
+          },
+          {
+            "id": "c",
+            "text": "Blumentritt lived there"
+          },
+          {
+            "id": "d",
+            "text": "He was ordered to leave Heidelberg"
+          }
+        ],
+        "answer": "b",
+        "explain": "The village gave him time and quiet to write the last chapters of the Noli.",
+        "sourceId": "inq-wilhelmsfeld",
+        "hint": "What did he need most at that moment?",
         "id": "q3"
       },
       {
@@ -3035,26 +3043,26 @@
         "segments": [
           {
             "id": "a",
-            "text": "Rizal's first letter to Blumentritt,"
+            "text": "In Heidelberg, Rizal worked at the University Eye Hospital"
           },
           {
             "id": "b",
-            "text": "dated 31 July 1886,"
+            "text": "under Professor Otto Becker,"
           },
           {
             "id": "c",
-            "text": "was written in Spanish,"
+            "text": "and joined the town's chess club,"
           },
           {
             "id": "d",
-            "text": "and came with a small arithmetic book."
+            "text": "where he was registered as a medical student."
           }
         ],
-        "answer": "c",
-        "correction": "He wrote it in German, Blumentritt's language.",
-        "explain": "Writing in German showed respect and his new skill in the language.",
-        "sourceId": "rizal-blumentritt",
-        "hint": "Blumentritt was Austrian.",
+        "answer": "d",
+        "correction": "He was registered, by mistake, as a law student like his housemates.",
+        "explain": "His housemates proposed him, and the club wrote him down as a law student like them.",
+        "sourceId": "craig-1913",
+        "hint": "What did his housemates study?",
         "id": "q4"
       },
       {
@@ -3130,11 +3138,9 @@
     "status": "draft",
     "verifyNotes": [
       "Poem date: 22 April 1886 (most sources) vs 12 April — see §14.4",
-      "First letter to Blumentritt dated Heidelberg, 31 July 1886 (Correspondence, letter 1)",
       "Poem date: 22 April vs 12 April 1886",
       "Letter to Trinidad on German women (dated March 1886)",
-      "Arithmetic book sent to Blumentritt (Zaide: Aritmética, Spanish–Tagalog, 1868)",
-      "Left Heidelberg about 9 August 1886"
+      "Dates of the move to Wilhelmsfeld (spring 1886): the stops now split Heidelberg (Feb–Apr) and Wilhelmsfeld (Apr–Aug, with the July letter)"
     ],
     "chapters": [
       {
@@ -3147,13 +3153,13 @@
         },
         "narration": [
           "Rizal arrived in Heidelberg on 3 February 1886. The town lay on the Neckar River, under wooded hills and the ruins of a great red-stone castle. Its university, the oldest in Germany, would celebrate its five-hundredth birthday that summer.",
-          "He took a room in a student boarding house with several German law students. He was not formally enrolled, but he could attend lectures and work in the university's eye clinic. His housemates proposed him for the town's chess club, where he was registered, by mistake, as a law student like them. The club's matches drew large crowds, and he was a strong player; Craig says he left a record among the experts.",
+          "He took a room in a student boarding house with several German law students. He was not formally enrolled, but because he already held a Spanish medical licence, he could attend lectures and work in the university's eye clinic. His housemates proposed him for the town's chess club, where he was registered, by mistake, as a law student like them. The club's matches drew large crowds, and he was a strong player; he made his mark among the experts.",
           "Above the old town stood the red sandstone castle, half ruined since the wars of the late 1600s, one of the most painted and visited sights in Germany."
         ],
         "lines": [
           {
             "speaker": "rizal",
-            "text": "Check. And, I believe, mate.",
+            "text": "My housemates signed me up for the chess club, as a law student!",
             "mood": "happy",
             "onScene": true
           }
@@ -3182,7 +3188,8 @@
             "speaker": "rizal",
             "text": "Here, women study and work like everyone else. Why not at home?",
             "mood": "thinking",
-            "onScene": true
+            "onScene": false,
+            "kind": "letter"
           }
         ]
       },
@@ -3204,10 +3211,11 @@
             "speaker": "rizal",
             "text": "Go to my native land, go, foreign flowers, sown by the traveler on his way.",
             "mood": "sad",
+            "onScene": false,
+            "kind": "poem",
             "recorded": {
               "sourceId": "craig-1913"
-            },
-            "onScene": true
+            }
           }
         ],
         "fact": {
@@ -3217,45 +3225,35 @@
       },
       {
         "id": "c4",
-        "title": "A letter to Leitmeritz",
+        "title": "Into the hills",
         "camera": {
           "x": 50,
           "y": 50,
           "zoom": 1
         },
         "narration": [
-          "On 31 July 1886, from Heidelberg, Rizal wrote in German to Ferdinand Blumentritt, a schoolteacher in Leitmeritz, Bohemia, who had studied the peoples and languages of the Philippines for years without ever going there. With the letter he sent a gift: a small arithmetic book printed in both Spanish and Tagalog.",
-          "Blumentritt replied warmly, sending books in return. It was the start of a friendship carried on almost entirely by letter. The two men wrote to each other for ten years, about science, books, politics and their families, until the night before Rizal died. In early August the university celebrated its five-hundredth anniversary, and soon afterwards Rizal left Heidelberg for Leipzig, arriving on 14 August.",
-          "Blumentritt, born in Prague in 1853, taught at the secondary school in Leitmeritz. He read Spanish and had written widely on the peoples and languages of the Philippines, though he never set foot there. He would become Rizal's most trusted adviser, and later wrote the introduction to Rizal's edition of Morga's history of the Philippines."
+          "In the spring of 1886 Rizal left the town for a while and went up into the Odenwald, the wooded hills above Heidelberg, to the village of Wilhelmsfeld, about ten kilometres away. It was quiet, green and cheap, and the clean air was good for working. Farms, forest paths and a small church were nearly all there was. For a writer with a novel to finish, it was ideal.",
+          "He found lodgings in the vicarage, the pastor's house, and stayed for about three months.",
+          "Rizal had arrived in Germany only that February. His German was still halting, and living with a German family meant speaking it from breakfast to bedtime."
         ],
         "lines": [
           {
             "speaker": "rizal",
-            "text": "Esteemed Professor, I have heard you are a friend of my country.",
-            "mood": "neutral",
-            "onScene": true
-          },
-          {
-            "speaker": "blumentritt",
-            "text": "Your book has arrived, Herr Rizal. Please, write again soon.",
+            "text": "Up in the hills: no cafés, no visitors, only forest. At last, time to write.",
             "mood": "happy",
-            "onScene": false
+            "onScene": true
           }
-        ],
-        "fact": {
-          "text": "The Rizal–Blumentritt letters were published in 1961 as a volume of Rizal's collected writings.",
-          "sourceId": "rizal-blumentritt"
-        }
+        ]
       }
     ],
-    "wordCount": 614,
+    "wordCount": 560,
     "contentVersion": 3
   },
   {
     "id": "wilhelmsfeld-1886",
     "order": 9,
     "region": "europe",
-    "dateLabel": "April–June 1886",
+    "dateLabel": "April–August 1886",
     "year": 1886,
     "place": {
       "label": "Wilhelmsfeld",
@@ -3267,7 +3265,7 @@
     "theme": "travel",
     "title": "A village in the hills",
     "teaser": "Summer with a pastor’s family",
-    "story": "In the spring of 1886 Rizal went to stay in Wilhelmsfeld, a village in the wooded hills above Heidelberg. He lived for about three months in the vicarage of the Protestant pastor Karl Ullmer, with the pastor's wife and their children Etta and Fritz. Rizal was a Catholic, but he and the pastor became close friends. They talked often about religion and found they agreed on many things. The quiet village helped him work. Here he wrote the last chapters of his first novel, Noli Me Tangere. His German also improved. On 25 June 1886 he returned to Heidelberg. Today the village remembers him with a park named after him.",
+    "story": "In the spring of 1886 Rizal went to stay in Wilhelmsfeld, a village in the wooded hills above Heidelberg. He lived for about three months in the vicarage of the Protestant pastor Karl Ullmer, with the pastor's wife and their children Etta and Fritz. Rizal was a Catholic, but he and the pastor became close friends. They talked often about religion and found they agreed on many things. The quiet village helped him work. Here he wrote the last chapters of his first novel, Noli Me Tangere. His German also improved. On 25 June 1886 he returned to Heidelberg. Today the village remembers him with a park named after him. On 31 July 1886, back in Heidelberg, he wrote his first letter to Ferdinand Blumentritt, an Austrian teacher who studied the Philippines. It began a friendship that lasted the rest of his life.",
     "scene": {
       "image": "/assets/scenes/wilhelmsfeld_1886.png",
       "time": "Summer morning",
@@ -3287,6 +3285,12 @@
           "image": "/assets/scenes/story_vicarage_1886.png",
           "label": "Writing in the vicarage",
           "alt": "Rizal in shirtsleeves holds a page of the Noli beside his writing table in the timber-framed vicarage at Wilhelmsfeld, a bookcase on one side and spring hills and woods outside the window"
+        },
+        "heidelberg": {
+          "image": "/assets/scenes/heidelberg_1886.png",
+          "label": "Heidelberg",
+          "alt": "Rizal stands among forget-me-nots on the Neckar riverbank, with the Old Bridge, its twin-towered gate, the old town and the red sandstone castle ruin on the wooded hill behind",
+          "year": 1886
         }
       },
       "stage": {
@@ -3353,29 +3357,29 @@
       {
         "type": "mcq",
         "skill": "cause",
-        "prompt": "Why did Rizal choose Wilhelmsfeld for these months?",
+        "prompt": "Why did Rizal's first letter to Blumentritt matter so much?",
         "options": [
           {
             "id": "a",
-            "text": "It had a famous eye clinic"
+            "text": "It got him a job in Austria"
           },
           {
             "id": "b",
-            "text": "It was quiet and cheap, good for finishing his novel"
+            "text": "It began a ten-year friendship and exchange of ideas carried on by letter"
           },
           {
             "id": "c",
-            "text": "Blumentritt lived there"
+            "text": "It was published in a newspaper"
           },
           {
             "id": "d",
-            "text": "He was ordered to leave Heidelberg"
+            "text": "It ended a quarrel"
           }
         ],
         "answer": "b",
-        "explain": "The village gave him time and quiet to write the last chapters of the Noli.",
-        "sourceId": "inq-wilhelmsfeld",
-        "hint": "What did he need most at that moment?",
+        "explain": "Their letters ran from July 1886 until the night before Rizal's death.",
+        "sourceId": "rizal-blumentritt",
+        "hint": "How long did they write to each other?",
         "id": "q2"
       },
       {
@@ -3499,6 +3503,10 @@
         "sourceId": "craig-1913",
         "pages": "",
         "chapter": "ch. VI, \"The Period of Preparation\""
+      },
+      {
+        "sourceId": "rizal-blumentritt",
+        "pages": ""
       }
     ],
     "status": "draft",
@@ -3507,33 +3515,14 @@
       "Names of Ullmer's children (Etta, Fritz)",
       "Rizal park and memorials in Wilhelmsfeld (municipal flyer)",
       "Names of Ullmer's children (Etta, Fritz) and Fritz's later memory of Rizal",
-      "Rizal park and monument in Wilhelmsfeld (village flyer)"
+      "Rizal park and monument in Wilhelmsfeld (village flyer)",
+      "First letter to Blumentritt dated Heidelberg, 31 July 1886 (Correspondence, letter 1)",
+      "Arithmetic book sent to Blumentritt (Zaide: Aritmética, Spanish–Tagalog, 1868)",
+      "Left Heidelberg about 9 August 1886"
     ],
     "chapters": [
       {
         "id": "c1",
-        "title": "Into the hills",
-        "camera": {
-          "x": 50,
-          "y": 50,
-          "zoom": 1
-        },
-        "narration": [
-          "In the spring of 1886 Rizal left the town for a while and went up into the Odenwald, the wooded hills above Heidelberg, to the village of Wilhelmsfeld, about ten kilometres away. It was quiet, green and cheap, and the clean air was good for working. Farms, forest paths and a small church were nearly all there was. For a writer with a novel to finish, it was ideal.",
-          "He found lodgings in the vicarage, the pastor's house, and stayed for about three months.",
-          "Rizal had arrived in Germany only that February. His German was still halting, and living with a German family meant speaking it from breakfast to bedtime."
-        ],
-        "lines": [
-          {
-            "speaker": "rizal",
-            "text": "No cafés, no visitors, only forest. At last, time to write.",
-            "mood": "happy",
-            "onScene": true
-          }
-        ]
-      },
-      {
-        "id": "c2",
         "title": "The pastor's house",
         "camera": {
           "x": 51.5,
@@ -3565,7 +3554,7 @@
         }
       },
       {
-        "id": "c3",
+        "id": "c2",
         "title": "The last chapters",
         "camera": {
           "x": 41,
@@ -3588,18 +3577,17 @@
         ]
       },
       {
-        "id": "c4",
-        "title": "Remembered in the village",
+        "id": "c3",
+        "title": "Goodbye to the Ullmers",
         "camera": {
           "x": 50,
           "y": 50,
           "zoom": 1
         },
         "narration": [
-          "On 25 June 1886 Rizal said goodbye to the Ullmers and returned to Heidelberg. A few weeks later he wrote his first letter to Ferdinand Blumentritt, and in August he left for Leipzig.",
+          "On 25 June 1886 Rizal said goodbye to the Ullmers and went back down to Heidelberg.",
           "Wilhelmsfeld has not forgotten its guest. The village keeps a park named after him, with a monument, and Filipinos living in Germany come to visit it. For a stay of only three months, it left a long trace: a finished novel, a lasting friendship, and a lesson in tolerance that Rizal carried for the rest of his life.",
-          "His German was now good enough for scholarly work. A year later in Berlin he would read a paper in German on Tagalog poetry before a learned society, something hard to imagine without those months of daily German in a pastor's home.",
-          "Rizal spent much of his life on the move, and many of the places he passed through kept no trace of him. Wilhelmsfeld is one of the few small places that did."
+          "His German was now good enough for scholarly work. A year later in Berlin he would read a paper in German on Tagalog poetry before a learned society, something hard to imagine without those months of daily German in a pastor's home. Rizal spent much of his life on the move, and many of the places he passed through kept no trace of him. Wilhelmsfeld is one of the few small places that did."
         ],
         "lines": [
           {
@@ -3624,9 +3612,46 @@
           "text": "The village's own flyer for visitors describes Rizal's stay and its memorials.",
           "sourceId": "wilhelmsfeld-flyer"
         }
+      },
+      {
+        "id": "c4",
+        "title": "A letter to Leitmeritz",
+        "camera": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1
+        },
+        "narration": [
+          "On 31 July 1886, from Heidelberg, Rizal wrote in German to Ferdinand Blumentritt, a schoolteacher in Leitmeritz, Bohemia, who had studied the peoples and languages of the Philippines for years without ever going there. With the letter he sent a gift: a small arithmetic book printed in both Spanish and Tagalog.",
+          "Blumentritt replied warmly, sending books in return. It was the start of a friendship carried on almost entirely by letter. The two men wrote to each other for ten years, about science, books, politics and their families, until the night before Rizal died. In early August the university celebrated its five-hundredth anniversary, and soon afterwards Rizal left Heidelberg for Leipzig, arriving on 14 August.",
+          "Blumentritt was born in Prague in 1853 and taught at the secondary school in Leitmeritz. He read Spanish, and he would become Rizal's most trusted adviser."
+        ],
+        "lines": [
+          {
+            "speaker": "rizal",
+            "text": "Esteemed Professor, I have heard you are a friend of my country.",
+            "mood": "neutral",
+            "onScene": false,
+            "kind": "letter",
+            "place": "heidelberg"
+          },
+          {
+            "speaker": "blumentritt",
+            "text": "Your book has arrived, Herr Rizal. Please, write again soon.",
+            "mood": "happy",
+            "onScene": false,
+            "kind": "letter",
+            "place": "heidelberg"
+          }
+        ],
+        "fact": {
+          "text": "The Rizal–Blumentritt letters were published in 1961 as a volume of Rizal's collected writings.",
+          "sourceId": "rizal-blumentritt"
+        },
+        "narrationScenes": ["heidelberg", "heidelberg", "heidelberg"]
       }
     ],
-    "wordCount": 606,
+    "wordCount": 620,
     "contentVersion": 3
   },
   {
@@ -3906,7 +3931,7 @@
         "narration": [
           "Rizal arrived in Leipzig, in the Kingdom of Saxony, on 14 August 1886. Leipzig was the capital of the German book trade, full of publishers, printers and bookshops, and home to a famous university. He attended lectures there, especially in history and psychology, a young science that Leipzig was then making famous.",
           "He made friends among the scholars, among them the historian and geographer Friedrich Ratzel and the anthropologist Hans Meyer. They talked about how history, language and surroundings shape a people, questions that mattered to anyone trying to understand his own country.",
-          "It was a short stay of less than three months, but a busy one. Leipzig's university had opened the world's first laboratory of experimental psychology in 1879, and students came from many countries to study the new science of the mind. Craig suggests that what Rizal learned there helped him think about how a people's character is shaped by its history and treatment, not fixed by race."
+          "It was a short stay of less than three months, but a busy one. Leipzig's university had opened the world's first laboratory of experimental psychology in 1879, and students came from many countries to study the new science of the mind. What Rizal learned there may have helped him think about how a people's character is shaped by its history and treatment, not fixed by race."
         ],
         "lines": [
           {
@@ -3927,7 +3952,7 @@
         },
         "narration": [
           "In Germany he took on two translations into Tagalog. The first was Wilhelm Tell, a play by the German poet Friedrich Schiller about a Swiss hero who stood up to a cruel foreign governor and helped his people win their freedom. Rizal wanted Filipinos to read, in their own language, a story about a people resisting tyranny.",
-          "Historians do not fully agree on where the translation was begun and finished. Some textbooks place it in Leipzig; others link it to Heidelberg and Wilhelmsfeld. The scholar Ramon Guillermo, who studied the translation closely, dates it to 1886.",
+          "Exactly where he began and finished it is not certain: some say Leipzig, others Heidelberg and Wilhelmsfeld. What is certain is that he made it in 1886, during his months in Germany, while he was still polishing his own novel.",
           "In the play, the Austrian governor Gessler forces Tell to shoot an apple from his own son's head. Tell succeeds, later frees his people from Gessler, and becomes a symbol of the Swiss struggle for liberty. Rizal also cared about Tagalog itself: he thought it should be written in a spelling suited to its own sounds, not forced into Spanish rules, and translating a classic was a way to show that Tagalog could carry great literature."
         ],
         "lines": [
@@ -3941,6 +3966,10 @@
         "fact": {
           "text": "Schiller's play Wilhelm Tell was first staged in 1804.",
           "sourceId": "guillermo-2009"
+        },
+        "differ": {
+          "text": "Some textbooks, following Zaide, place the Tell translation in Leipzig; others link it to Heidelberg and Wilhelmsfeld. Ramon Guillermo, who studied the translation closely, dates it to 1886.",
+          "sourceIds": ["zaide", "guillermo-2009"]
         }
       },
       {
@@ -4074,7 +4103,8 @@
               "/assets/scenes/actors/berlin-1887_viola_walk1.png",
               "/assets/scenes/actors/berlin-1887_viola_walk2.png"
             ],
-            "face": "right"
+            "face": "right",
+            "hidden": true
           }
         }
       }
@@ -4286,8 +4316,8 @@
         },
         "narration": [
           "Rizal arrived in Berlin, capital of the new German Empire, at the start of November 1886. He came for three reasons: to learn more medicine, to meet the scholars who studied his part of the world, and to finish his novel. He worked in the eye clinic of Dr. Karl Ernst Schweigger and attended lectures at the University of Berlin.",
-          "In Berlin he met Fedor Jagor, a traveller whose book on the Philippines he had read as a student in Manila. Jagor had predicted that Spain would one day lose the islands, and that the United States might take its place. Jagor introduced him to Rudolf Virchow, a famous doctor, anthropologist and democrat, who welcomed Rizal into the Berlin Anthropological Society. In April 1887 Rizal read a paper in German on the art of Tagalog verse before the Ethnographic Society of Berlin. A Filipino was teaching German scholars about Filipino poetry, in their own language.",
-          "Jagor's book had appeared in German in 1873. Virchow, besides being a great scientist, sat in the German parliament, where he opposed the powerful chancellor Bismarck. Rizal admired how such a man could serve both science and his people."
+          "In Berlin he met Fedor Jagor, a traveller whose book on the Philippines, published in German in 1873, he had read as a student in Manila. Jagor had predicted that Spain would one day lose the islands, and that the United States might take its place. Jagor introduced him to Rudolf Virchow, a famous doctor and anthropologist who also sat in the German parliament, where he opposed the powerful chancellor Bismarck. Rizal admired how such a man could serve both science and his people. Virchow welcomed the young Filipino doctor into the Berlin Anthropological Society.",
+          "In April 1887 Rizal read a paper in German on the art of Tagalog verse before the Ethnographic Society of Berlin. A Filipino was teaching German scholars about Filipino poetry, in their own language."
         ],
         "lines": [
           {
@@ -4312,7 +4342,7 @@
         },
         "narration": [
           "He rented a cheap room on the third floor of a lodging house near the university and worked late into the night, rewriting and finishing the last part of the novel. Money from home was late again. That winter he grew so poor that he ate once a day, sometimes only bread, and wore his clothes until they were thin. He washed his own clothes and cleaned his own room.",
-          "The printer's price was low by European standards, but he could not pay even that. Biographers say that in a moment of despair he nearly threw the manuscript into the fire. Five years of work, written in Madrid, Paris, Heidelberg, Wilhelmsfeld and Berlin, almost ended in a Berlin stove."
+          "The printer's price was low by European standards, but he could not pay even that. In a moment of despair, it is said, he nearly threw the manuscript into the fire. Two years of work, written in Madrid, Paris, Heidelberg, Wilhelmsfeld and Berlin, almost ended in a Berlin stove."
         ],
         "narrationScenes": ["room", "room"],
         "lines": [
@@ -4320,7 +4350,8 @@
             "speaker": "rizal",
             "text": "Bread again. At least the novel is nearly finished, if I can ever pay to print it.",
             "mood": "sad",
-            "onScene": true
+            "onScene": true,
+            "place": "room"
           }
         ]
       },
@@ -4364,6 +4395,11 @@
         "fact": {
           "text": "The dropped chapter, about the characters Elías and Salomé, was found among his papers long after his death.",
           "sourceId": "zaide"
+        },
+        "stage": {
+          "viola": {
+            "hidden": false
+          }
         }
       },
       {
@@ -4375,7 +4411,7 @@
           "zoom": 1
         },
         "narration": [
-          "The title, Noli Me Tangere, is Latin for \"Touch me not\", words from the Gospel of John. Rizal dedicated the book \"To My Country\". In the dedication he compares his country's troubles to a cancer so painful that people avoid touching it, and says he will lift the veil to show the disease, so that a cure can be found.",
+          "The title, Noli Me Tangere, means \"Touch me not\", words from the Gospel of John. Rizal dedicated the book \"To My Country\". In the dedication he compares his country's troubles to a cancer so painful that people avoid touching it, and says he will lift the veil to show the disease, so that a cure can be found.",
           "He sent the first copies to friends: to Blumentritt in Leitmeritz, and to Filipino reformers in Spain. Copies were smuggled into the Philippines, where the authorities soon banned the book and the friars condemned it. Yet people read it in secret, sometimes passing one copy around a whole town. The novel made Rizal famous among Filipinos and marked him as a dangerous man in the eyes of the colonial government.",
           "Rizal wrote the novel in Spanish on purpose. Educated Filipinos read Spanish, and so did the officials and lawmakers in Spain whom he hoped would see, at last, what was happening in their colony."
         ],
@@ -4393,7 +4429,7 @@
         }
       }
     ],
-    "wordCount": 610,
+    "wordCount": 602,
     "contentVersion": 3
   },
   {
@@ -4695,7 +4731,7 @@
         },
         "narration": [
           "With the Noli printed, Rizal and Máximo Viola set out in May 1887 on a tour of central Europe. They left Berlin by train, passed through Dresden, and on 13 May 1887 reached Leitmeritz, a small town on the Elbe River in Bohemia, then part of the Austro-Hungarian Empire. It is now Litoměřice, in the Czech Republic.",
-          "Rizal and Ferdinand Blumentritt had written to each other for nearly a year, but had never met. Blumentritt was waiting at the station. Biographers say he recognised his friend from a pencil sketch of himself that Rizal had sent him. The first meeting of two friends who knew each other only from letters was warm from the first moment.",
+          "Rizal and Ferdinand Blumentritt had written to each other for nearly a year, but had never met. Blumentritt was waiting at the station. He recognised his friend from a pencil sketch of himself that Rizal had sent him. The first meeting of two friends who knew each other only from letters was warm from the first moment.",
           "Viola later wrote down his memories of travelling with Rizal, and his account is one of the main sources for these weeks."
         ],
         "lines": [
@@ -4765,7 +4801,7 @@
           "zoom": 1.6
         },
         "narration": [
-          "Blumentritt took Rizal to a meeting of the town's tourist club, a society that promoted the beauty of the region. Rizal was invited to speak, and he addressed the members in fluent German. They were impressed that a visitor from the far side of the world could speak their language so well, and on their own subject. Craig notes that Rizal was always interested in how other countries attracted travellers, an idea he hoped the Philippines would one day use.",
+          "Blumentritt took Rizal to a meeting of the town's tourist club, a society that promoted the beauty of the region. Rizal was invited to speak, and he addressed the members in fluent German. They were impressed that a visitor from the far side of the world could speak their language so well, and on their own subject. Rizal was always interested in how other countries attracted travellers, an idea he hoped the Philippines would one day use.",
           "The visitors also met the mayor. On 16 May 1887 Rizal and Viola signed the town's memorial book, which can still be seen today with their signatures. In just a few days, a stranger had been made welcome by a whole town.",
           "Leitmeritz was a German-speaking town in a mostly Czech land. The Austro-Hungarian Empire was home to many peoples, Germans, Czechs, Hungarians, Poles and others, who often argued about language and rights. Rizal, who came from a colony, followed such questions with great interest."
         ],
@@ -4791,15 +4827,15 @@
           "zoom": 1
         },
         "narration": [
-          "After four days the travellers left for Prague, carrying letters of introduction from Blumentritt. They went on to Vienna, where they met the novelist Norfenfals, then travelled up the Danube, through Munich and Nuremberg, and into Switzerland. In Geneva, in June, Viola turned back toward Barcelona, and Rizal went on to Italy, and Rome.",
-          "Rizal and Blumentritt never met again. But they wrote to each other until the night before Rizal died, and Blumentritt became his most trusted friend: he wrote the introduction to Rizal's edition of Morga's history, defended him in print, and grieved for him all his life. From Marseille, on 3 July 1887, Rizal sailed for home.",
-          "In Rome he toured the ruins of the ancient city, and on 29 June, the feast of Saints Peter and Paul, he visited the Vatican. Then he made his way to Marseille. He had been away from home for five years, and he had a novel to show for it."
+          "After four days the travellers left for Prague, carrying letters of introduction from Blumentritt. They went on to Vienna, where they met the novelist Norfenfals, then travelled up the Danube, through Munich and Nuremberg, and into Switzerland. In Geneva, in June, Viola turned back toward Barcelona, and Rizal went on alone to Italy.",
+          "In Rome he toured the ruins of the ancient city, and on 29 June, the feast of Saints Peter and Paul, he visited the Vatican. Then he made his way to Marseille, and on 3 July 1887 he sailed for home. He had been away for five years, and he had a novel to show for it.",
+          "Rizal and Blumentritt never met again. But they wrote to each other until the night before Rizal died, and Blumentritt became his most trusted friend: he wrote the introduction to Rizal's edition of Morga's history, defended him in print, and grieved for him all his life."
         ],
-        "narrationScenes": [null, null, "rome"],
+        "narrationScenes": [null, "rome", null],
         "lines": [
           {
             "speaker": "blumentritt",
-            "text": "Write to me from Manila. Every week, if they let you.",
+            "text": "Write to me, wherever you are. Every week, if you can.",
             "mood": "sad",
             "onScene": true
           },
@@ -4812,7 +4848,7 @@
         ]
       }
     ],
-    "wordCount": 610,
+    "wordCount": 600,
     "contentVersion": 3
   },
   {
@@ -5088,7 +5124,8 @@
       "Did he operate on his mother in 1887 or only treat her? — SRS §14.4",
       "Earnings (about 5,000 pesos per Craig)",
       "Fr Vicente García's defence (pen name Justo Desiderio Magalang)",
-      "Fili begun in Calamba, October 1887 (Craig)"
+      "Fili begun in Calamba, October 1887 (Craig)",
+      "Earnings \"in seven months\": he was home from 8 Aug 1887 to 3 Feb 1888 (about six months) — check Craig's wording"
     ],
     "chapters": [
       {
@@ -5101,7 +5138,7 @@
         },
         "narration": [
           "Friends warned Rizal not to go home: the Noli had made him powerful enemies. He went anyway. He wanted to treat his mother's eyes, to see his family, and to learn for himself what the novel had done to his people. He sailed from Marseille on 3 July 1887, changed ships at Saigon, and reached Manila on the night of 5 August. On 8 August he was back in Calamba.",
-          "He turned part of the ground floor of the family house into a clinic. His first patient was his mother. Sources disagree about what he did: Craig wrote that he removed her cataracts, but other accounts say they were not yet ready for surgery and he only treated her. Either way, word spread that a doctor trained in Europe had come home, and patients came from all over Luzon. People called him \"Doctor Uliman\", from alemán, Spanish for German, because they thought he was a German doctor. He charged little, but in seven months he earned about five thousand pesos."
+          "He turned part of the ground floor of the family house into a clinic. His first patient was his mother. What exactly he could do for her failing eyes that year is told in different ways, but word spread that a doctor trained in Europe had come home, and patients came from all over Luzon. People called him \"Doctor Uliman\", from alemán, Spanish for German, because they thought he was a German doctor. He charged little, but in seven months he earned about five thousand pesos."
         ],
         "lines": [
           {
@@ -5121,7 +5158,11 @@
               }
             }
           }
-        ]
+        ],
+        "differ": {
+          "text": "Sources disagree about his mother's eyes in 1887. Craig wrote that Rizal removed her cataracts; Zaide and other accounts say they were not yet ready for surgery, and that he only treated her then.",
+          "sourceIds": ["craig-1913", "zaide"]
+        }
       },
       {
         "id": "c2",
@@ -5187,8 +5228,8 @@
         },
         "narration": [
           "Calamba's land belonged to a large Dominican estate, the hacienda, and the town's farmers, the Mercados among them, were its tenants. When the government asked for information about the friar estates and the taxes they paid, Rizal helped the farmers gather careful, honest facts and wrote the town's report. It listed their grievances calmly: rents raised without reason, the estate growing to swallow land that had been the town's, and tenants punished for small delays.",
-          "The report angered the friars, and the danger to Rizal's family grew. He had begun a second novel, El Filibusterismo, in Calamba that October. Terrero advised him to leave the country for his own safety and theirs. On 3 February 1888 he sailed again, this time for Hong Kong.",
-          "He also opened a gymnasium in Calamba for the young men of the town, hoping to draw them away from cockfighting and gambling toward sports and fencing. To the friars and their allies, every new activity he started looked like a plot."
+          "He also opened a gymnasium in Calamba for the young men of the town, hoping to draw them away from cockfighting and gambling toward sports and fencing. To the friars and their allies, every new activity he started looked like a plot.",
+          "The report angered the friars, and the danger to Rizal's family grew. He had begun a second novel, El Filibusterismo, in Calamba that October. Terrero advised him to leave the country for his own safety and theirs. On 3 February 1888 he sailed again, this time for Hong Kong."
         ],
         "lines": [
           {
@@ -5206,7 +5247,7 @@
         ]
       }
     ],
-    "wordCount": 626,
+    "wordCount": 612,
     "contentVersion": 3
   },
   {
@@ -5495,19 +5536,20 @@
           "zoom": 1
         },
         "narration": [
-          "Rizal stopped first in Hong Kong, where he met José María Basa, a Filipino exiled after 1872, and visited nearby Macao. On 28 February 1888 he reached Yokohama, and soon went on to Tokyo. A few moments after he reached his hotel, an official of the Spanish Legation called on him and invited him to live at the Legation. Rizal accepted. It was cheaper than a hotel, and, as he wrote to a friend, if the Spaniards wanted to keep an eye on him, he had nothing to hide.",
-          "He stayed in Japan about six weeks and travelled to nearby provinces, sometimes alone, sometimes with the Spanish official or an interpreter.",
-          "In Hong Kong he was impressed by how the British colony's schools taught their pupils, and he visited the Chinese theatre, comparing its plays with the religious plays of the Philippines."
+          "Rizal stopped first in Hong Kong, where he met José María Basa, a Filipino exiled after 1872, and visited nearby Macao. He was impressed by how the British colony's schools taught their pupils, and he visited the Chinese theatre there, comparing its plays with the religious plays of the Philippines. On 28 February 1888 he reached Yokohama, and soon went on to Tokyo, the capital.",
+          "A few moments after he reached his hotel, an official of the Spanish Legation called on him and invited him to live at the Legation. Rizal accepted. It was cheaper than a hotel, and, as he wrote to a friend, if the Spaniards wanted to keep an eye on him, he had nothing to hide.",
+          "He stayed in Japan about six weeks and travelled to nearby provinces, sometimes alone, sometimes with the Spanish official or an interpreter."
         ],
         "lines": [
           {
             "speaker": "rizal",
             "text": "If, at the bottom, there was a desire to watch me, I was not afraid to let them know all about myself.",
             "mood": "neutral",
+            "onScene": false,
+            "kind": "letter",
             "recorded": {
               "sourceId": "own-story"
-            },
-            "onScene": true
+            }
           }
         ],
         "fact": {
@@ -5586,7 +5628,7 @@
         "narration": [
           "On 13 April 1888 Rizal sailed from Yokohama on the steamer Belgic, bound for San Francisco. On board he met a family whose mother was half Filipino, a daughter of an Englishman named Jackson. Her son asked whether he knew \"Richal\", the author of Noli Me Tangere. Rizal smiled, said he did, and had to admit he was the author when the family began to praise the book.",
           "He also met Tetcho Suehiro, a Japanese journalist and novelist who had been jailed for his writing and was going into exile in Europe. Suehiro spoke only Japanese, so Rizal acted as his interpreter all the way to London. Two writers who had both been in trouble with their governments crossed America together.",
-          "Of all his travels, Craig writes, Rizal counted his month in Japan among the happiest. He sailed away with a full diary, a little Japanese, and a heavy heart."
+          "Of all his travels, Rizal counted his six weeks in Japan among the happiest. He sailed away with a full diary, a little Japanese, and a heavy heart."
         ],
         "narrationScenes": ["deck", null, null],
         "lines": [
@@ -5608,7 +5650,7 @@
         }
       }
     ],
-    "wordCount": 601,
+    "wordCount": 600,
     "contentVersion": 3
   },
   {
@@ -5878,8 +5920,8 @@
         },
         "narration": [
           "The Belgic reached San Francisco on 28 April 1888, but no one was allowed to land. The ship was held in quarantine, in isolation out in the bay, for about a week. The officials spoke of a disease from Asia, though no one on board was sick. Rizal suspected the real reason was politics. More than six hundred Chinese workers were on board, and the United States had recently passed a law to keep Chinese labourers out of the country.",
-          "He noticed something else: the ship's valuable cargo of silk was taken ashore at once, without any delay. Goods could land; people could not. On 4 May the first-class passengers, Rizal among them, were finally allowed ashore. He stayed at the Palace Hotel, one of the grandest in the city.",
-          "Rizal described the quarantine in his letters, and the historian James Sobredo quotes one of them in his account of the episode."
+          "He noticed something else: the ship's valuable cargo of silk was taken ashore at once, without any delay. Goods could land; people could not. On 4 May the first-class passengers, Rizal among them, were finally allowed ashore. He stayed two days at the Palace Hotel, one of the grandest in the city.",
+          "Rizal described the quarantine in his letters, and historians still quote them when they tell the story of the ship."
         ],
         "narrationScenes": ["bay", null, null],
         "lines": [
@@ -5887,7 +5929,8 @@
             "speaker": "rizal",
             "text": "The silk goes ashore at once. The passengers wait. What is the disease, really?",
             "mood": "thinking",
-            "onScene": true
+            "onScene": true,
+            "place": "bay"
           }
         ],
         "fact": {
@@ -5933,7 +5976,7 @@
         "narration": [
           "Rizal admired much of what he saw: the country's size and wealth, its splendid buildings and modern industry, and its energetic people. He wrote that the Americans had magnificent ideals, and that America was a homeland for the poor who were willing to work.",
           "But he also saw the other side. The country that spoke so proudly of freedom did not give it equally to everyone. Chinese immigrants were kept out by law, and Black Americans and other people of colour faced laws and customs that treated them as inferior. He concluded that America offered freedom, but not true equality, and above all for white people. A Filipino under Spanish rule knew what it meant to be judged by race.",
-          "Ten years later this same country would rule the Philippines. His impressions show how he judged nations: not by their wealth or power, but by how they treated ordinary people, and whether their laws applied to everyone."
+          "The country he was judging would one day rule his own. His impressions show how he judged nations: not by their wealth or power, but by how they treated ordinary people, and whether their laws applied to everyone."
         ],
         "lines": [
           {
@@ -5954,7 +5997,7 @@
         },
         "narration": [
           "On 16 May 1888 he sailed from New York on the City of Rome, one of the largest steamers in the world. On board, the passengers even printed their own newspaper. He spent his spare hours rereading Gulliver's Travels in English, and kept interpreting for his Japanese friend. Other passengers were astonished that he could speak to each of them in their own language.",
-          "He landed in Liverpool on 24 May and went on to London. Ten years later, in 1898, the United States would take the Philippines from Spain, just as Jagor had predicted. In an essay written in 1889, Rizal had already wondered whether America might one day look across the Pacific."
+          "He landed in Liverpool on 24 May and went on to London. Ten years later, in 1898, the United States would take the Philippines from Spain, just as Jagor had predicted. A year later, in an essay, Rizal himself would wonder whether America might one day look across the Pacific."
         ],
         "narrationScenes": ["deck", null],
         "lines": [
@@ -5967,7 +6010,7 @@
         ]
       }
     ],
-    "wordCount": 602,
+    "wordCount": 603,
     "contentVersion": 3
   },
   {
@@ -6639,19 +6682,18 @@
           "zoom": 1.6
         },
         "narration": [
-          "Rizal gathered his Filipino friends in Paris into a club. On 19 March 1889 they called it the Kidlat Club, kidlat meaning lightning, because it was meant to last only as long as the fair: a flash, and gone. Then, at the fair, they watched Buffalo Bill's Wild West show, where Native Americans rode and performed with great pride and skill. It gave Rizal an idea.",
-          "Spaniards often used the word indio, Indian, as an insult for Filipinos. Rizal proposed that they take the insult and wear it with pride, as the riders in the show did. The club became the Indios Bravos, the Brave Indians. Its members promised to excel in study and in sports, to prove that Filipinos were the equal of anyone. Biographers add that Rizal also formed a smaller, secret circle with a larger aim: the redemption of the Malay peoples.",
-          "The show was run by William Cody, the famous Buffalo Bill, and was one of the great attractions of the fair."
+          "Rizal gathered his Filipino friends in Paris into a club. On 19 March 1889 they called it the Kidlat Club, kidlat meaning lightning, because it was meant to last only as long as the fair: a flash, and gone. Then, at the fair, they watched one of its great attractions, the Wild West show of William Cody, the famous Buffalo Bill, where Native Americans rode and performed with great pride and skill. It gave Rizal an idea.",
+          "Spaniards often used the word indio, Indian, as an insult for Filipinos. Rizal proposed that they take the insult and wear it with pride, as the riders in the show did. The club became the Indios Bravos, the Brave Indians. Its members promised to excel in study and in sports, to prove that Filipinos were the equal of anyone. He is also said to have formed a smaller, secret circle with a larger aim: the redemption of the Malay peoples."
         ],
         "lines": [
           {
-            "speaker": "luna",
+            "speaker": "rizal",
             "text": "Indios, they call us. Fine. Then let us be the bravest indios in Paris.",
             "mood": "happy",
             "onScene": true
           },
           {
-            "speaker": "rizal",
+            "speaker": "luna",
             "text": "Brave in the library and in the fencing hall. Let them try to call it an insult then.",
             "mood": "happy",
             "onScene": true
@@ -6693,11 +6735,10 @@
           "zoom": 1
         },
         "narration": [
-          "In La Solidaridad he published some of his most famous essays. In \"Filipinas dentro de cien años\" (The Philippines a Century Hence), which appeared from late 1889 into 1890, he looked ahead and argued that Spain could not hold the islands forever unless it granted real reforms. He even wondered whether a power across the Pacific, the United States, might one day take an interest in them. In another piece, \"Por teléfono\", he mocked a friar who had led the attack on his novel.",
-          "On Sundays he fenced at Juan Luna's house; one of his opponents was Nellie Boustead, a skilled fencer whose family he would soon visit. But Paris was expensive and full of distractions, and he had a second novel to write. On 28 January 1890 he left for Brussels.",
-          "La Solidaridad came out twice a month. It was read by liberals in Spain and, smuggled in, by Filipinos at home, and Rizal's essays in it were among its most widely discussed."
+          "In La Solidaridad he published some of his most famous essays. The paper came out twice a month; it was read by liberals in Spain and, smuggled in, by Filipinos at home, and Rizal's essays in it were among its most widely discussed. In \"Filipinas dentro de cien años\" (The Philippines a Century Hence), which appeared from late 1889 into 1890, he looked ahead and argued that Spain could not hold the islands forever unless it granted real reforms. He even wondered whether a power across the Pacific, the United States, might one day take an interest in them. In another piece, \"Por teléfono\", he mocked a friar who had led the attack on his novel.",
+          "On Sundays he fenced at Juan Luna's house; one of his opponents was Nellie Boustead, a skilled fencer whose family he would soon visit. But Paris was expensive and full of distractions, and he had a second novel to write. On 28 January 1890 he left for Brussels."
         ],
-        "narrationScenes": [null, "fencing", null],
+        "narrationScenes": [null, "fencing"],
         "lines": [
           {
             "speaker": "rizal",
@@ -6708,7 +6749,7 @@
         ]
       }
     ],
-    "wordCount": 623,
+    "wordCount": 614,
     "contentVersion": 3
   },
   {
@@ -6744,6 +6785,12 @@
           "year": null,
           "label": "Calamba, after the evictions",
           "alt": "Calamba after the evictions of 1890 and 1891: the posts of houses torn down, a broken stone wall with an empty doorway, heaps of thatch and scattered roof tiles, cane fields and Mount Makiling under a grey sky; no one is left"
+        },
+        "madrid": {
+          "image": "/assets/scenes/madrid_1882.png",
+          "year": 1890,
+          "label": "Madrid",
+          "alt": "Rizal outside the Universidad Central on Calle San Bernardo at dusk"
         }
       },
       "stage": {
@@ -7048,13 +7095,15 @@
             "speaker": "rizal",
             "text": "I did not come to Europe to fight Filipinos. I will step aside.",
             "mood": "sad",
-            "onScene": true
+            "onScene": true,
+            "place": "madrid"
           }
         ],
         "fact": {
           "text": "Craig notes that Rizal was an excellent pistol shot, which may explain why Retana chose to apologise.",
           "sourceId": "craig-1913"
-        }
+        },
+        "narrationScenes": ["madrid", "madrid"]
       }
     ],
     "wordCount": 627,
@@ -7771,11 +7820,10 @@
         },
         "narration": [
           "The Fili was written in the worst years of Rizal's life so far. While he wrote it, his family was driven from their land, his brother and brothers-in-law were deported, and his hopes for reform from Madrid were dashed. The darkness of the book reflects that time.",
-          "Yet it is not a call to blind revolt. It shows where injustice leads, and warns what a revolution without virtue would become. Rizal now believed his place was closer to home. He left Europe for good, sailing from Marseille on 18 October 1891 aboard the Melbourne, bound for Hong Kong, where he could be near his family and his people.",
-          "Like the Noli, the Fili was written in Spanish and was banned in the Philippines; copies were smuggled in and passed from hand to hand. For years afterwards Filipinos who wanted change argued over its meaning. Was Simoun a warning, or a model?",
-          "In Hong Kong he planned to practise as an eye doctor and to bring his family to live with him, away from their persecutors. He also nursed an older dream: a modern Filipino school, and Craig records that a young Pampangan had once offered him a large sum to found one in Hong Kong."
+          "Yet it is not a call to blind revolt. It shows where injustice leads, and warns what a revolution without virtue would become. Like the Noli, the Fili was written in Spanish and was banned in the Philippines; copies were smuggled in and passed from hand to hand. For years afterwards Filipinos who wanted change argued over its meaning. Was Simoun a warning, or a model?",
+          "Rizal now believed his place was closer to home. In Hong Kong he planned to practise as an eye doctor and to bring his family to live with him, away from their persecutors. He also nursed an older dream: a modern Filipino school, and a young Pampangan had once offered him a large sum to found one in Hong Kong. He left Europe for good, sailing from Marseille on 18 October 1891 aboard the Melbourne, bound for Hong Kong."
         ],
-        "narrationScenes": [null, "deck", null, null],
+        "narrationScenes": [null, null, "deck"],
         "lines": [
           {
             "speaker": "rizal",
@@ -7791,7 +7839,7 @@
         ]
       }
     ],
-    "wordCount": 614,
+    "wordCount": 601,
     "contentVersion": 3
   },
   {
@@ -7853,7 +7901,8 @@
             "size": [34, 78],
             "x": 72.14,
             "y": 97.22,
-            "faces": "left"
+            "faces": "left",
+            "hidden": true
           }
         }
       }
@@ -8096,7 +8145,8 @@
             "speaker": "rizal",
             "text": "At last, a clinic of my own, and patients who pay. Paciano, you can stop sending money.",
             "mood": "happy",
-            "onScene": true
+            "onScene": false,
+            "kind": "letter"
           }
         ],
         "fact": {
@@ -8138,6 +8188,11 @@
         "fact": {
           "text": "Rednaxela Terrace is said to have got its backwards name from a clerk's mistake.",
           "sourceId": "scmp-rednaxela"
+        },
+        "stage": {
+          "teodora-older": {
+            "hidden": false
+          }
         }
       },
       {
@@ -8172,33 +8227,34 @@
           "zoom": 1
         },
         "narration": [
-          "In June 1892 the Spanish consul in Hong Kong assured Rizal that he could safely return to Manila. His friends begged him not to go. He went anyway. He wanted to discuss the Borneo plan with Despujol, to found his society, and above all to stop the persecution of his family and friends, which he believed would continue as long as he stayed away.",
-          "Before leaving he wrote two letters and left them with Dr. Márquez, marked \"To be opened after my death\". One was to his family, the other to the Filipino people. In them he wrote that he was going not to atone for any crime, but to complete his work and to set the example he had always preached. On 21 June 1892 he sailed with his sister Lucía. Craig records that on the very day his travel papers were issued, a secret case was opened against him in Manila.",
-          "His friends in Hong Kong, Basa among them, begged him not to go."
+          "In June 1892 the Spanish consul in Hong Kong assured Rizal that he could safely return to Manila. His friends, Basa among them, begged him not to go. He went anyway. He wanted to discuss the Borneo plan with Despujol, to found his society, and above all to stop the persecution of his family and friends, which he believed would continue as long as he stayed away.",
+          "Before leaving he wrote two letters and left them with Dr. Márquez, marked \"To be opened after my death\". One was to his family, the other to the Filipino people. In them he wrote that he was going not to atone for any crime, but to complete his work and to set the example he had always preached. On 21 June 1892 he sailed with his sister Lucía. Government files later showed that on the very day his travel papers were issued, a secret case was opened against him in Manila."
         ],
         "lines": [
           {
             "speaker": "rizal",
             "text": "A man ought to die for duty and his principles.",
             "mood": "serious",
+            "onScene": false,
+            "kind": "letter",
             "recorded": {
               "sourceId": "craig-1913"
-            },
-            "onScene": true
+            }
           },
           {
             "speaker": "rizal",
             "text": "What matters death, if one dies for what one loves, for native land and beings held dear?",
             "mood": "serious",
+            "onScene": false,
+            "kind": "letter",
             "recorded": {
               "sourceId": "craig-1913"
-            },
-            "onScene": true
+            }
           }
         ]
       }
     ],
-    "wordCount": 610,
+    "wordCount": 602,
     "contentVersion": 3
   },
   {
@@ -8257,7 +8313,8 @@
               "/assets/scenes/actors/manila-1892_extra-1_walk1.png",
               "/assets/scenes/actors/manila-1892_extra-1_walk2.png"
             ],
-            "face": "right"
+            "face": "right",
+            "hidden": true
           },
           "extra-2": {
             "sprite": "/assets/scenes/actors/manila-1892_extra-2.png",
@@ -8269,7 +8326,8 @@
               "/assets/scenes/actors/manila-1892_extra-2_walk1.png",
               "/assets/scenes/actors/manila-1892_extra-2_walk2.png"
             ],
-            "face": "right"
+            "face": "right",
+            "hidden": true
           },
           "rizal": {
             "sprite": "/assets/scenes/actors/manila-1892_rizal.png",
@@ -8291,7 +8349,8 @@
             "walk": [
               "/assets/scenes/actors/manila-1892_member_walk1.png",
               "/assets/scenes/actors/manila-1892_member_walk2.png"
-            ]
+            ],
+            "hidden": true
           },
           "extra-5": {
             "sprite": "/assets/scenes/actors/manila-1892_extra-5.png",
@@ -8302,7 +8361,8 @@
             "walk": [
               "/assets/scenes/actors/manila-1892_extra-5_walk1.png",
               "/assets/scenes/actors/manila-1892_extra-5_walk2.png"
-            ]
+            ],
+            "hidden": true
           }
         }
       }
@@ -8510,20 +8570,22 @@
         "narration": [
           "Rizal landed in Manila at noon on Sunday, 26 June 1892. Officers met him at the pier, and his luggage was searched at the custom house. He took Room 22 of the Hotel Oriente, which looked out on the church of Binondo. That afternoon he called on the Governor-General, Eulogio Despujol, who told him to come back at seven in the evening.",
           "In a series of meetings over the next days, Despujol agreed to pardon Rizal's father, and later to let his exiled relatives return. Rizal wrote down every meeting in detail, with dates and times, in an account he later sent secretly to friends.",
-          "Despujol had arrived promising reforms, and at first seemed to keep his word. Rizal believed he meant well. Years later, Craig read the government's confidential files and concluded that the Governor-General had been preparing to deport Rizal from the start."
+          "Despujol had arrived promising reforms, and at first seemed to keep his word. Rizal believed he meant well. The government's confidential files, read years later, suggest that the Governor-General had been preparing to deport Rizal from the start."
         ],
         "lines": [
           {
             "speaker": "rizal",
-            "text": "Room 22, overlooking Binondo church. Seven years of exile, and the same church bells.",
+            "text": "The Governor-General will see me at seven.",
             "mood": "thinking",
-            "onScene": true
+            "onScene": true,
+            "place": "palace"
           }
         ],
         "fact": {
           "text": "Rizal's own account of these weeks was later published as \"My Deportation to Dapitan\".",
           "sourceId": "own-story"
-        }
+        },
+        "narrationScenes": [null, "palace"]
       },
       {
         "id": "c2",
@@ -8535,8 +8597,8 @@
         },
         "narration": [
           "On Monday at six in the morning he took the new railway north. He visited Malolos, San Fernando and Tarlac, stopping at Bacolor on the way back, and returned to Manila on Tuesday afternoon. He met friends and supporters along the way.",
-          "He was followed everywhere. Craig, who later read the secret police files, says that houses Rizal visited were searched soon after he left, and their owners questioned. Warned of this, Rizal's hosts hurried to hide forbidden papers. In one house, Craig writes, so many banned writings were kept that Rizal waited until the family had carried them up into the roof.",
-          "At one house, Craig tells us, the host did not know who his guest was. He began to talk about Rizal, declaring that the author of the Noli had a charmed life and could appear among them at that very moment if he wished. When Rizal told him who he was, the old man hurried off to hide his papers before the search he knew would follow."
+          "He was followed everywhere. The secret police files, read years later, show that houses Rizal visited were searched soon after he left, and their owners questioned. Warned of this, Rizal's hosts hurried to hide forbidden papers. In one house so many banned writings were kept that Rizal waited until the family had carried them up into the roof.",
+          "At another house along the way, the host did not know who his guest was. He began to talk about Rizal, declaring that the author of the Noli had a charmed life and could appear among them at that very moment if he wished. When Rizal told him who he was, the old man hurried off to hide his papers before the search he knew would follow."
         ],
         "narrationScenes": ["railway", null, null],
         "lines": [
@@ -8544,7 +8606,8 @@
             "speaker": "rizal",
             "text": "Every house I enter is searched after I leave. My friendship has become dangerous.",
             "mood": "sad",
-            "onScene": true
+            "onScene": true,
+            "place": "railway"
           }
         ]
       },
@@ -8578,6 +8641,20 @@
         "fact": {
           "text": "Members paid small monthly dues to fund the League's work.",
           "sourceId": "inq-liga"
+        },
+        "stage": {
+          "extra-1": {
+            "hidden": false
+          },
+          "extra-2": {
+            "hidden": false
+          },
+          "member": {
+            "hidden": false
+          },
+          "extra-5": {
+            "hidden": false
+          }
         }
       },
       {
@@ -8589,26 +8666,40 @@
           "zoom": 1
         },
         "narration": [
-          "On Wednesday, 6 July, Rizal went again to Malacañang. This time Despujol showed him a few small printed sheets: handbills called \"Pobres Frailes\" (Poor Friars), which mocked the wealth of the religious orders. He said they had been found in a roll of pillows and mats packed with Rizal's luggage. Rizal said the bedding was his sister's and that he had brought no such papers. It made no difference. Despujol's nephew took him by palace carriage to Fort Santiago.",
-          "On 7 July the government announced that Rizal would be deported. That same night, Bonifacio and others, convinced that peaceful reform was now hopeless, founded a secret society for independence: the Katipunan. On 15 July Rizal sailed south on the steamer Cebu, under guard. On Sunday evening, 17 July 1892, he reached Dapitan, on the northern coast of Mindanao.",
-          "Leaflets like these circulated freely in Hong Kong. Craig concluded that they had been gathered up by accident with waste paper and packed in the bedding, and that the Governor-General used them as an excuse."
+          "On Wednesday, 6 July, Rizal went again to Malacañang. This time Despujol showed him a few small printed sheets: handbills called \"Pobres Frailes\" (Poor Friars), which mocked the wealth of the religious orders. He said they had been found in a roll of pillows and mats packed with Rizal's luggage. Rizal said the bedding was his sister's and that he had brought no such papers. Leaflets like these circulated freely in Hong Kong, and most likely they had been gathered up by accident with waste paper. It made no difference: the Governor-General used them as an excuse. Despujol's nephew took him by palace carriage to Fort Santiago.",
+          "On 7 July the government announced that Rizal would be deported. That same night, Bonifacio and others, convinced that peaceful reform was now hopeless, founded a secret society for independence: the Katipunan. On 15 July Rizal sailed south on the steamer Cebu, under guard. On Sunday evening, 17 July 1892, he reached Dapitan, on the northern coast of Mindanao."
         ],
-        "narrationScenes": ["palace", null, null],
+        "narrationScenes": ["palace"],
         "lines": [
           {
             "speaker": "rizal",
             "text": "The bedding belongs to my sister. Why would anyone pack such papers where they are sure to be found?",
             "mood": "serious",
-            "onScene": true
+            "onScene": true,
+            "place": "palace"
           }
         ],
         "fact": {
           "text": "Rizal described his room in Fort Santiago in detail: a bed, a table, a dozen chairs and three windows.",
           "sourceId": "own-story"
+        },
+        "stage": {
+          "extra-1": {
+            "hidden": true
+          },
+          "extra-2": {
+            "hidden": true
+          },
+          "member": {
+            "hidden": true
+          },
+          "extra-5": {
+            "hidden": true
+          }
         }
       }
     ],
-    "wordCount": 614,
+    "wordCount": 602,
     "contentVersion": 3
   },
   {
@@ -8679,7 +8770,8 @@
             "walk": [
               "/assets/scenes/actors/dapitan-1892_extra-2_walk1.png",
               "/assets/scenes/actors/dapitan-1892_extra-2_walk2.png"
-            ]
+            ],
+            "hidden": true
           },
           "pupil": {
             "sprite": "/assets/scenes/actors/dapitan-1892_pupil.png",
@@ -8690,7 +8782,8 @@
             "walk": [
               "/assets/scenes/actors/dapitan-1892_pupil_walk1.png",
               "/assets/scenes/actors/dapitan-1892_pupil_walk2.png"
-            ]
+            ],
+            "hidden": true
           },
           "extra-4": {
             "sprite": "/assets/scenes/actors/dapitan-1892_extra-4.png",
@@ -8701,7 +8794,8 @@
             "walk": [
               "/assets/scenes/actors/dapitan-1892_extra-4_walk1.png",
               "/assets/scenes/actors/dapitan-1892_extra-4_walk2.png"
-            ]
+            ],
+            "hidden": true
           }
         }
       }
@@ -8917,7 +9011,8 @@
             "speaker": "rizal-dapitan",
             "text": "A quiet town, a good climate. If only my family and my books were here.",
             "mood": "thinking",
-            "onScene": true
+            "onScene": false,
+            "kind": "letter"
           }
         ]
       },
@@ -8937,9 +9032,10 @@
         "lines": [
           {
             "speaker": "rizal-dapitan",
-            "text": "Twenty thousand pesos! Carnicero, put away the band. Bring me a map of Talisay.",
+            "text": "Twenty thousand pesos! Carnicero, put away the band.",
             "mood": "surprised",
-            "onScene": true
+            "onScene": true,
+            "place": "steamer"
           }
         ],
         "fact": {
@@ -8957,7 +9053,7 @@
         },
         "narration": [
           "Rizal opened a school for the boys of Dapitan. It began with three pupils and grew to more than a dozen. There were no fees. Instead, the boys worked in his garden, on the farm and on building projects. In the afternoons he taught from a hammock: reading, writing, Spanish and English, arithmetic and geometry, geography, history and nature study. Each day was set aside for one language, and anyone who spoke another was teased with a mock handcuff of rattan.",
-          "The boys also learned by doing. They helped collect plants, shells, insects and reptiles for European museums, and practised swimming, shooting and fencing. Rizal paid them for their work with clothes, books and other useful gifts. Craig called it the first school of its kind in the islands, mixing English, nature study and practical training."
+          "The boys also learned by doing. They helped collect plants, shells, insects and reptiles for European museums, and practised swimming, shooting and fencing. Rizal paid them for their work with clothes, books and other useful gifts. It may have been the first school of its kind in the islands, mixing English, nature study and practical training."
         ],
         "lines": [
           {
@@ -8985,6 +9081,17 @@
         "fact": {
           "text": "Rizal listed reading, Spanish, English, mathematics and geometry in his own account of the school.",
           "sourceId": "own-story"
+        },
+        "stage": {
+          "extra-2": {
+            "hidden": false
+          },
+          "pupil": {
+            "hidden": false
+          },
+          "extra-4": {
+            "hidden": false
+          }
         }
       },
       {
@@ -9014,7 +9121,7 @@
         }
       }
     ],
-    "wordCount": 600,
+    "wordCount": 601,
     "contentVersion": 3
   },
   {
@@ -9264,7 +9371,9 @@
       "Charges and trial date (26 Dec 1896)",
       "The words to Trinidad and when the family found the poem: confirm in Trinidad's account (Craig says a Dapitan schoolboy brought the stove) — SRS §14.4",
       "Neutral wording on the retraction and marriage questions: teacher to approve",
-      "Singapore habeas corpus attempt (Craig)"
+      "Singapore habeas corpus attempt (Craig)",
+      "Barcelona, October 1896: days kept aboard before Montjuïc (3–6 Oct, Zaide) — the text now says only that he was held at Montjuïc a few hours",
+      "\"Where is the leader who gives no orders…\": if this is from his written defence, mark it Recorded with its source; if not, keep it Dramatized"
     ],
     "chapters": [
       {
@@ -9284,7 +9393,8 @@
             "speaker": "rizal",
             "text": "War has begun at home, and I am sailing away to treat soldiers in Cuba.",
             "mood": "sad",
-            "onScene": true
+            "onScene": false,
+            "kind": "memory"
           }
         ]
       },
@@ -9297,17 +9407,17 @@
           "zoom": 1.6
         },
         "narration": [
-          "On 30 September, at sea, the captain told him he was to be arrested on arrival. On 3 October the ship reached Barcelona, and Rizal was held in the castle of Montjuïc. There he was interviewed by the commander of the region: Despujol, the same man who had exiled him in 1892. He was then shipped back to Manila on the Colón.",
-          "Friends in London tried to save him. When the ship stopped at Singapore, a British colony, they asked the court there to free him, arguing he was being held without any charge. The judge refused, ruling that the ship was Spanish territory. Rizal never knew of the attempt. On 3 November 1896 he reached Manila and was locked in Fort Santiago.",
-          "He was held at Montjuïc only a few hours, until the mail steamer for Manila was ready to sail."
+          "On 30 September, at sea, the captain told him he was to be arrested on arrival. On 3 October the ship reached Barcelona. Rizal was taken to the castle of Montjuïc and held there for a few hours, until the steamer for Manila was ready to sail. There he was interviewed by the commander of the region: Despujol, the same man who had exiled him in 1892. He was then shipped back to Manila on the Colón.",
+          "Friends in London tried to save him. When the ship stopped at Singapore, a British colony, they asked the court there to free him, arguing he was being held without any charge. The judge refused, ruling that the ship was Spanish territory. Rizal never knew of the attempt. On 3 November 1896 he reached Manila and was locked in Fort Santiago."
         ],
-        "narrationScenes": ["montjuic", null, null],
+        "narrationScenes": ["montjuic"],
         "lines": [
           {
             "speaker": "rizal",
             "text": "Barcelona, then back to Manila. They sent me away only to bring me home a prisoner.",
             "mood": "sad",
-            "onScene": true
+            "onScene": true,
+            "place": "montjuic"
           }
         ],
         "fact": {
@@ -9356,7 +9466,7 @@
           "zoom": 1.6
         },
         "narration": [
-          "On the morning of 29 December he was moved to the prison chapel. Jesuit priests who had taught him at the Ateneo visited him, and so did his mother and sisters. He was not allowed close to them. To his sister Trinidad he gave a small alcohol cooking stove, a gift he had once received in Paris, and said quickly in English, so the guard would not understand: \"There is something inside.\"",
+          "On the morning of 29 December he was moved to the prison chapel. Jesuit priests who had taught him at the Ateneo visited him, and so did his mother and sisters. He was not allowed close to them. To his sister Trinidad he gave a small alcohol cooking stove and said quickly in English, so the guard would not understand: \"There is something inside.\"",
           "Inside was a poem of fourteen stanzas, written in Spanish, without a title. It is known today as Mi Último Adiós, My Last Farewell. His family found it at home after he was gone. Accounts written later disagree about some events of that last night, including whether he took back his criticism of the Church and whether he married Josephine Bracken. Historians still debate these questions, and good sources take both sides seriously.",
           "That night he also wrote farewell letters to his family."
         ],
@@ -9366,19 +9476,21 @@
             "speaker": "rizal",
             "text": "There is something inside.",
             "mood": "serious",
+            "onScene": true,
+            "place": "chapel",
             "recorded": {
               "sourceId": "craig-1913"
-            },
-            "onScene": true
+            }
           },
           {
             "speaker": "rizal",
             "text": "Farewell, dear Fatherland, clime of the sun caress'd, Pearl of the Orient seas, our Eden lost!",
             "mood": "sad",
+            "onScene": false,
+            "kind": "poem",
             "recorded": {
               "sourceId": "craig-1913"
-            },
-            "onScene": true
+            }
           }
         ],
         "fact": {
@@ -9387,7 +9499,7 @@
         }
       }
     ],
-    "wordCount": 615,
+    "wordCount": 603,
     "contentVersion": 3
   },
   {
@@ -9541,10 +9653,10 @@
         },
         "narration": [
           "His death did not end the struggle; it strengthened it. The revolution spread. On 12 June 1898 Filipino leaders declared the independence of the Philippines at Kawit, Cavite. Later that year the revolutionary government declared 30 December a national day of mourning for Rizal, and it has been remembered ever since as Rizal Day.",
-          "His remains were buried secretly, without a name on the grave. His family searched until they found the spot. In 1912 his remains were moved to the base of a new monument on the field where he died. Bagumbayan became the Luneta, and later Rizal Park. His monument stands there today, guarded day and night.",
-          "In a last letter he had asked for a simple grave: a stone and a cross, his name and the dates of his birth and death, nothing more. His sister Narcisa searched the cemeteries of Manila until she found the unmarked grave at Paco, and had it marked in secret. Far away in Leitmeritz, Blumentritt mourned his friend and defended his name in print for the rest of his life."
+          "His remains were buried secretly, without a name on the grave. In a last letter he had asked for a simple grave: a stone and a cross, his name and the dates of his birth and death, nothing more. His sister Narcisa searched the cemeteries of Manila until she found the unmarked grave at Paco, and had it marked in secret. Far away in Leitmeritz, Blumentritt mourned his friend and defended his name in print for the rest of his life.",
+          "In 1912 his remains were moved to the base of a new monument on the field where he died. Bagumbayan became the Luneta, and later Rizal Park. His monument stands there today, guarded day and night."
         ],
-        "narrationScenes": [null, null, "paco"],
+        "narrationScenes": [null, "paco"],
         "lines": [
           {
             "speaker": "narrator",
@@ -9588,7 +9700,7 @@
         }
       }
     ],
-    "wordCount": 612,
+    "wordCount": 603,
     "contentVersion": 3
   }
 ]

@@ -23,7 +23,7 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
   });
 
   it('the bubble sits just above the speaker and opens away from the other person', () => {
-    // Chapter 4: José (x 76) speaks with his mother on his left: it opens to the right.
+    // Chapter 4: José (x 69.8) speaks with his mother on his left: it opens to the right.
     const state = stageAt(stage, calamba.chapters, steps, lineStep(3, 1));
     const place = bubblePlace(stage, state, 'jose-child');
     const jose = stage.actors['jose-child'];
@@ -36,9 +36,9 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
     expect(bubblePlace(stage, first, 'teodora').opensLeft).toBe(false);
   });
 
-  it('he turns away at "not where anyone can see" (chapter 4), seen from behind', () => {
-    const state = stageAt(stage, calamba.chapters, steps, lineStep(3, 1));
-    expect(state['jose-child']).toMatchObject({ x: 76, back: true });
+  it('he looks out across the lake (chapter 2), seen from behind', () => {
+    const state = stageAt(stage, calamba.chapters, steps, lineStep(1, 0));
+    expect(state['jose-child']).toMatchObject({ x: 82, back: true });
   });
 
   it('positions carry over, and going Back undoes a move', () => {
@@ -57,7 +57,7 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
         const actor = stage.actors[line.speaker];
         expect(actor, line.speaker).toBeDefined();
         if (!actor) continue;
-        const head = headOf(actor, { x: actor.x, face: actor.faces, back: false });
+        const head = headOf(actor, { x: actor.x, face: actor.faces, back: false, hidden: false });
         expect(head.y).toBeGreaterThan(0);
         expect(head.y).toBeLessThan(actor.y);
       }
@@ -72,8 +72,8 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
     // A line's own direction wins: at "come and look" both look toward Makiling.
     const look = stageAt(stage, calamba.chapters, steps, lineStep(0, 0));
     expect(look.teodora?.face).toBe('right');
-    // Someone turned away stays turned away.
-    const away = stageAt(stage, calamba.chapters, steps, lineStep(3, 1));
+    // "But the light is so beautiful": he turns away, as the line says.
+    const away = stageAt(stage, calamba.chapters, steps, lineStep(2, 3));
     expect(away['jose-child']?.back).toBe(true);
   });
 
@@ -118,6 +118,13 @@ describe('living scenes in every stop', () => {
         const state = stageAt(stopStage, stop.chapters, stopSteps, i);
         for (const [id, actor] of Object.entries(stopStage.actors)) {
           if (id.startsWith('extra-')) expect(state[id]?.face).toBe(actor.face ?? actor.faces);
+          // Phase 2: whoever speaks in the scene is in it (not before they arrive).
+          const step = stopSteps[i];
+          const line =
+            step?.kind === 'line' ? stop.chapters[step.chapter]?.lines[step.line] : undefined;
+          if (line?.onScene && !line.place && line.speaker === id) {
+            expect(state[id]?.hidden, `${id} speaks while not in the scene`).toBe(false);
+          }
           const x = state[id]?.x ?? -1;
           expect(x).toBeGreaterThanOrEqual(0);
           expect(x).toBeLessThanOrEqual(100);
@@ -125,4 +132,28 @@ describe('living scenes in every stop', () => {
       });
     });
   }
+});
+
+describe('Phase 2: people arrive when the story brings them', () => {
+  const berlin = realContent().stops.find((s) => s.id === 'berlin-1887');
+  if (!berlin?.scene.stage) throw new Error('berlin-1887 has no stage');
+  const berlinStage = berlin.scene.stage;
+  const berlinSteps = buildSteps(berlin.chapters);
+  const firstOf = (chapter: number) => berlinSteps.findIndex((s) => s.chapter === chapter);
+
+  it('Viola is not in the print works until he reaches Berlin (chapter 3)', () => {
+    expect(stageAt(berlinStage, berlin.chapters, berlinSteps, firstOf(1)).viola?.hidden).toBe(true);
+    expect(stageAt(berlinStage, berlin.chapters, berlinSteps, firstOf(2)).viola?.hidden).toBe(
+      false,
+    );
+  });
+
+  it('nobody turns to someone who is not there', () => {
+    // Chapter 1: Rizal speaks; Viola (not there yet) does not turn to him.
+    const line = berlinSteps.findIndex((s) => s.kind === 'line' && s.chapter === 0);
+    const state = stageAt(berlinStage, berlin.chapters, berlinSteps, line);
+    expect(state.viola?.face).toBe(
+      berlinStage.actors.viola?.face ?? berlinStage.actors.viola?.faces,
+    );
+  });
 });

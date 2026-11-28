@@ -40,7 +40,7 @@ describe('localizeContent', () => {
     const english = content.stops.find((s) => s.id === 'calamba-1861');
     expect(calamba?.story).toBe(english?.story);
     // Only some characters have a Filipino name.
-    expect(localized.characters.jesuit?.name).toBe('Gurong Heswita');
+    expect(localized.characters.jesuit?.name).toBe('Paring Heswita');
     expect(localized.characters.rizal?.name).toBe('José Rizal');
   });
 

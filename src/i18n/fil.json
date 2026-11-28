@@ -35,6 +35,11 @@
     "comingSoonTitle": "Paparating ang nilalaman"
   },
   "stop": {
+    "kindLetter": "Liham",
+    "kindPoem": "Tula",
+    "kindMemory": "Gunita",
+    "historiansDiffer": "Magkakaiba ang sinasabi ng mga historyador",
+    "sourcesList": "Mga sanggunian: {titles}",
     "inBubble": "Nagsasalita",
     "chapter": "Kabanata {n} ng {total}",
     "next": "Susunod",

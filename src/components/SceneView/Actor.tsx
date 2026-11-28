@@ -18,15 +18,20 @@ interface ActorProps {
  * takes the step's facing, turns away (seen from behind) or makes a gesture (a pose). Nothing
  * bobs up and down (owner, 2026-11-28). With reduced motion it simply appears in its new place.
  */
+/** How long someone takes to come into the scene or leave it. */
+export const ACTOR_FADE_MS = 500;
+
 export default function Actor({ actor, state, still }: ActorProps) {
   // A new x starts a walk; its length sets how long the move takes. Adjusting state while
   // rendering (not in an effect) keeps the walk in step with the move.
   const [walk, setWalk] = useState({ x: state.x, ms: 0, walking: false, toRight: true });
   if (walk.x !== state.x) {
+    // Someone not in the scene is simply moved (no walk), ready to fade in where they stand.
+    const jump = still || state.hidden;
     setWalk({
       x: state.x,
-      ms: still ? 0 : walkMs(state.x - walk.x),
-      walking: !still,
+      ms: jump ? 0 : walkMs(state.x - walk.x),
+      walking: !jump,
       toRight: state.x > walk.x,
     });
   }
@@ -42,9 +47,15 @@ export default function Actor({ actor, state, still }: ActorProps) {
 
   return (
     <div
-      className={styles.actorTrack}
-      style={{ transform: `translateX(${state.x}%)`, transitionDuration: `${walk.ms}ms` }}
-      onTransitionEnd={() => setWalk((value) => ({ ...value, walking: false }))}
+      className={cx(styles.actorTrack, state.hidden && styles.actorGone)}
+      style={{
+        transform: `translateX(${state.x}%)`,
+        // The walk, then coming in or leaving (a fade; at once with reduced motion).
+        transitionDuration: `${walk.ms}ms, ${still ? 0 : ACTOR_FADE_MS}ms`,
+      }}
+      onTransitionEnd={(event) => {
+        if (event.propertyName === 'transform') setWalk((value) => ({ ...value, walking: false }));
+      }}
       aria-hidden="true"
     >
       <span

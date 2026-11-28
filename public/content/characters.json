@@ -30,7 +30,7 @@
     "portrait": "/assets/portraits/viola.png"
   },
   "jesuit": {
-    "name": "Jesuit teacher",
+    "name": "Jesuit priest",
     "sprite": "/assets/sprites/jesuit_teacher.png",
     "portrait": "/assets/portraits/jesuit.png"
   },
@@ -45,7 +45,7 @@
     "portrait": null
   },
   "rizal-young": {
-    "name": "José Rizal (age 18)",
+    "name": "José Rizal (student)",
     "sprite": "/assets/sprites/rizal_young.png",
     "portrait": "/assets/portraits/rizal-young.png"
   },

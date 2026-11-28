@@ -151,6 +151,38 @@
   color: var(--speaker);
 }
 
+/* Phase 2: the Recorded/Dramatized tag, and Letter / Poem / Remembered beside it. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kindTag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-family: var(--font-pixel);
+  font-size: var(--fs-small);
+  color: var(--ink);
+  background: var(--card-warm);
+  border: var(--border);
+  border-style: dashed;
+  border-radius: var(--radius);
+}
+
+/* A letter or poem: written words on a sheet of paper, ruled in faint lines. */
+.paper {
+  align-self: stretch;
+  padding: 8px 14px;
+  background: var(--card-warm);
+  border: var(--border-thin);
+  border-left: 4px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
 /* Did you know? */
 .fact {
   display: flex;
