@@ -1,11 +1,13 @@
-/* Layout from Quiz.dc.html */
+/* Layout from Quiz.dc.html. On wide screens the stage fills the space under the quiz header
+   (owner, 2026-11-28), and the card sits in its middle. */
 .stage {
   position: relative;
+  flex: 1;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 18px;
+  padding: 24px;
   overflow: hidden;
   border: var(--border);
   box-shadow: var(--shadow-panel);
@@ -27,11 +29,21 @@
   background: rgba(31, 26, 36, 0.55);
 }
 
+/* Above the dimming: the card (or the reward), centred. */
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .card {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 860px;
+  max-width: 900px;
   display: flex;
   flex-direction: column;
   gap: 14px;

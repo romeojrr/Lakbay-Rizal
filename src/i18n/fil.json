@@ -157,6 +157,16 @@
     "free": "Malayang paglilibot"
   },
   "reward": {
+    "firstTry": "Unang subok: {n} sa {total}",
+    "stampLabel": "Tatak sa pasaporte",
+    "itemLabel": "Alaala",
+    "stamp": "Tatak ng {place}",
+    "andItem": "Iyo na ang {stamp} at ang {item}.",
+    "onlyStamp": "Iyo na ang {stamp}.",
+    "materials": "Materyales sa pagtatayo",
+    "already": "Nakuha mo na ang mga gantimpalang ito.",
+    "openPassport": "Buksan ang pasaporte ▶",
+    "backToMap": "Bumalik sa mapa",
     "title": "Tapos ang hinto!"
   },
   "credits": {

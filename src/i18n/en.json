@@ -217,6 +217,9 @@
     "errorFound": "the part that was wrong"
   },
   "reward": {
+    "firstTry": "First try: {n} of {total}",
+    "stampLabel": "Passport stamp",
+    "itemLabel": "Keepsake",
     "title": "Stop complete!",
     "stamp": "{place} stamp",
     "andItem": "{stamp} and {item} are yours.",

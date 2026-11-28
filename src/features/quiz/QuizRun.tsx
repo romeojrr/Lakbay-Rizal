@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import BackLink from '../../components/BackLink/BackLink';
-import QuizQuestion from '../../components/QuizQuestion/QuizQuestion';
+import QuizQuestion, { QuizStage } from '../../components/QuizQuestion/QuizQuestion';
 import RewardCard from '../../components/RewardCard/RewardCard';
 import type { Content, PlayableStop, Question } from '../../content/schemas';
 import { t } from '../../i18n/t';
@@ -145,7 +145,7 @@ export default function QuizRun({ stop, content }: QuizRunProps) {
   const source = content.sources.find((s) => s.id === question.sourceId);
   const item = stop.rewards.item ? content.items[stop.rewards.item] : undefined;
 
-  // Rizal pops up just above the quiz stage (owner, 2026-11-26).
+  // Rizal pops up in the stage's top-right corner (owner, 2026-11-26 / 2026-11-28).
   const reactionView = reaction && (status !== 'answering' || reward) && (
     <RizalReaction guide={guide} rizal={content.characters[guide.speaker]} reaction={reaction} />
   );
@@ -165,55 +165,55 @@ export default function QuizRun({ stop, content }: QuizRunProps) {
       </div>
 
       {reward ? (
-        <div className={styles.anchor}>
-          {reactionView}
-          <RewardCard
-            ref={rewardRef}
-            stop={stop}
-            item={item}
-            fresh={reward.fresh}
-            grade={reward.grade}
-          />
+        <div className={styles.card}>
+          <QuizStage sceneImage={stop.scene.image} overlay={reactionView}>
+            <RewardCard
+              ref={rewardRef}
+              stop={stop}
+              item={item}
+              fresh={reward.fresh}
+              grade={reward.grade}
+              score={{ firstTry: results.filter((r) => r.attempts === 1).length, total }}
+            />
+          </QuizStage>
         </div>
       ) : (
         <div className={styles.card}>
-          <div className={styles.anchor}>
-            {reactionView}
-            <QuizQuestion
-              ref={promptRef}
-              prompt={question.prompt}
-              sceneImage={stop.scene.image}
-              stampIcon={stop.rewards.stamp.icon}
-            >
-              <p className={styles.pick}>{t(INSTRUCTION[question.type])}</p>
-              <AnswerInput
-                key={`${question.id}:${attempt}`}
-                question={question}
-                status={status}
-                onAnswer={answer}
+          <QuizQuestion
+            ref={promptRef}
+            prompt={question.prompt}
+            sceneImage={stop.scene.image}
+            stampIcon={stop.rewards.stamp.icon}
+            overlay={reactionView}
+          >
+            <p className={styles.pick}>{t(INSTRUCTION[question.type])}</p>
+            <AnswerInput
+              key={`${question.id}:${attempt}`}
+              question={question}
+              status={status}
+              onAnswer={answer}
+            />
+            {status !== 'answering' && (
+              <Feedback
+                ref={feedbackRef}
+                right={status === 'right'}
+                explain={question.explain}
+                source={source?.short ?? question.sourceId}
+                hint={question.hint}
+                hintOpen={hintOpen}
+                onShowHint={() => setHintOpen(true)}
+                actionLabel={
+                  status === 'wrong'
+                    ? t('quiz.tryAgain')
+                    : isLast
+                      ? t('quiz.finish')
+                      : t('quiz.nextQuestion')
+                }
+                onAction={status === 'wrong' ? tryAgain : next}
+                xp={gained}
               />
-              {status !== 'answering' && (
-                <Feedback
-                  ref={feedbackRef}
-                  right={status === 'right'}
-                  explain={question.explain}
-                  source={source?.short ?? question.sourceId}
-                  hint={question.hint}
-                  hintOpen={hintOpen}
-                  onShowHint={() => setHintOpen(true)}
-                  actionLabel={
-                    status === 'wrong'
-                      ? t('quiz.tryAgain')
-                      : isLast
-                        ? t('quiz.finish')
-                        : t('quiz.nextQuestion')
-                  }
-                  onAction={status === 'wrong' ? tryAgain : next}
-                  xp={gained}
-                />
-              )}
-            </QuizQuestion>
-          </div>
+            )}
+          </QuizQuestion>
         </div>
       )}
     </div>

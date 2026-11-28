@@ -7,10 +7,11 @@
   composes: ui-btn ui-btn-primary from global;
 }
 
-/* Centred column, max 1000 px (Quiz.dc.html) */
+/* Wide screens: exactly the page area, the header row, then the stage filling the rest; nothing
+   scrolls (owner, 2026-11-28). */
 .page {
-  max-width: 980px;
-  min-height: var(--area-h);
+  max-width: 1240px;
+  height: var(--area-h);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -49,16 +50,12 @@
   color: var(--muted);
 }
 
-/* The dimmed scene with the centred quiz card (v2.2 layout); the card itself is 760 px max. */
+/* The dimmed scene with the centred quiz card fills the rest of the page. */
 .card {
-  /* The quiz sits in the middle of the space under the header row. */
   flex: 1;
-  width: 100%;
-  margin: 0 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
 }
 
 .pick {
@@ -103,6 +100,7 @@
 
 .explain p {
   margin: 0;
+  max-width: none;
   font-size: var(--fs-small);
 }
 
@@ -171,40 +169,21 @@
   border-radius: var(--radius);
 }
 
-/* §3.7: Rizal pops up just above the quiz stage, on its right (clear of "Back to story"), with
-   a speech bubble after an answer, then slips away (owner, 2026-11-26). It never covers the
-   answers and never takes clicks. */
-.anchor {
-  position: relative;
-}
-
+/* §3.7: Rizal pops up in the stage's top-right corner, with a speech bubble after an answer,
+   then slips away (owner, 2026-11-26; inside the stage since it fills the screen, 2026-11-28).
+   It never covers the answers and never takes clicks. */
 .reaction {
   position: absolute;
-  bottom: calc(100% + 8px);
-  right: 0;
+  top: 12px;
+  right: 14px;
   z-index: 40;
-  max-width: min(560px, 100%);
+  max-width: min(460px, calc(100% - 28px));
   display: flex;
   flex-direction: row-reverse;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 10px;
   pointer-events: none;
-  transform-origin: bottom right;
-}
-
-/* Not much room above the stage: Rizal stands on the stage's top edge instead, over the
-   picture's border and above the question card. */
-@media (max-height: 900px), (max-width: 640px) {
-  .reaction {
-    bottom: calc(100% - 22px);
-  }
-}
-
-/* Phones: a little lower still, so the bubble stays clear of "Back to story". */
-@media (max-width: 640px) {
-  .reaction {
-    bottom: calc(100% - 36px);
-  }
+  transform-origin: top right;
 }
 
 .reaction > :first-child {
@@ -230,7 +209,7 @@
   content: '';
   position: absolute;
   right: -9px;
-  bottom: 16px;
+  top: 22px;
   width: 14px;
   height: 14px;
   background: var(--card);
@@ -305,10 +284,16 @@
 /* Phones: the quiz simply follows the header (the page area scrolls if it must). */
 @media (max-width: 640px) {
   .page {
-    min-height: 0;
+    height: auto;
   }
 
   .card {
     flex: none;
   }
+}
+
+/* The reward fills the stage too: one larger card in the middle. */
+.rewardStage {
+  flex: 1;
+  min-height: 0;
 }
