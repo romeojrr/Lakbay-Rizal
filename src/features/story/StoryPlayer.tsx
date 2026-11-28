@@ -8,7 +8,7 @@ import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useUi } from '../../store/ui';
 import { asset } from '../../lib/asset';
 import SpeechBubble from './SpeechBubble';
-import { bubbleBottom, headOf, stageAt, walkMs } from './stage';
+import { bubblePlace, headOf, stageAt, walkMs } from './stage';
 import { buildSteps, placeOf, stepText, types } from './steps';
 import StoryControls from './StoryControls';
 import StoryPanel from './StoryPanel';
@@ -175,17 +175,15 @@ export default function StoryPlayer(props: StoryPlayerProps) {
         ambient={quiet || place ? undefined : AMBIENT[story.id]}
         fill={framed}
         back={{ to: `/region/${story.region}`, label: t('map.backToMap') }}
-        actors={
-          stage && stageState
-            ? { stage, state: stageState, talking: !typer.done ? line?.speaker : undefined }
-            : undefined
-        }
+        actors={stage && stageState ? { stage, state: stageState } : undefined}
         speech={
           inBubble && speakerHead ? (
             <SpeechBubble
               key={stepKey}
               at={speakerHead}
-              bottom={stage && stageState ? bubbleBottom(stage, stageState) : speakerHead.y - 5}
+              {...(stage && stageState && line
+                ? bubblePlace(stage, stageState, line.speaker)
+                : { opensLeft: false, bottom: speakerHead.y - 1.5 })}
               text={text}
               shown={typer.shown}
               delayMs={bubbleDelay}

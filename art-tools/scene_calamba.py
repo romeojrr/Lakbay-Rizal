@@ -20,9 +20,10 @@ def build(people=True):
     cloud(c, 20, 18, 70, 16, cl, seed=3)
     cloud(c, 150, 30, 50, 10, cl, seed=8)
     cloud(c, 300, 12, 60, 14, cl, seed=5)
-    # Mt. Makiling (hazy) + nearer hills
+    # Mt. Makiling (hazy) + nearer hills. Owner, 2026-11-28: the nipa house hid it, so its
+    # broad summit now rises well above the house roof, on the right where Teodora points.
     far = c.R('far', '#93B2BC')
-    ridge(c, far, 150, 26, 0.02, 4, peaks=[(270, 34, 36), (318, 26, 22), (352, 14, 26)], tone=4)
+    ridge(c, far, 150, 26, 0.02, 4, peaks=[(332, 78, 50), (372, 54, 22), (262, 30, 34)], tone=4)
     mid = c.R('mid', '#7BA184')
     ridge(c, mid, 156, 12, 0.035, 9, tone=3)
     haze = c.R('treehaze', '#6E9A72')

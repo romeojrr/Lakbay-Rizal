@@ -43,8 +43,8 @@ interface SceneViewProps {
   children?: ReactNode;
   /** Replaces the "Place · year" heading (the Scenes page shows its own badges). */
   badge?: ReactNode;
-  /** v2.5 living scene: the people on the stage, where they stand now, and who is talking. */
-  actors?: { stage: Stage; state: StageState; talking?: string };
+  /** v2.5 living scene: the people on the stage and where they stand now. */
+  actors?: { stage: Stage; state: StageState };
   /** v2.5: the speaker's speech bubble, drawn over the scene. */
   speech?: ReactNode;
   /** An arrow button left of the "Place · year" badge, back to this page (the region map). */
@@ -220,17 +220,10 @@ export default function SceneView({
               alt={scene.alt}
             />
             {actors &&
-              Object.entries(actors.stage.actors).map(([id, actor], order) => {
+              Object.entries(actors.stage.actors).map(([id, actor]) => {
                 const state = actors.state[id];
                 return state ? (
-                  <Actor
-                    key={id}
-                    actor={actor}
-                    state={state}
-                    talking={actors.talking === id}
-                    still={Boolean(still)}
-                    order={order}
-                  />
+                  <Actor key={id} actor={actor} state={state} still={Boolean(still)} />
                 ) : null;
               })}
           </div>

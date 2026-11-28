@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { realContent } from '../../test/content';
-import { bubbleBottom, headOf, stageAt, walkMs } from './stage';
+import { bubblePlace, headOf, stageAt, walkMs } from './stage';
 import { buildSteps } from './steps';
 
 const calamba = realContent().stops.find((s) => s.id === 'calamba-1861');
@@ -22,13 +22,18 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
     expect(later.teodora?.pose).toBeUndefined();
   });
 
-  it('the speech bubble sits above every head on the stage', () => {
+  it('the bubble sits just above the speaker and opens away from the other person', () => {
+    // Chapter 4: José (x 76) speaks with his mother on his left: it opens to the right.
     const state = stageAt(stage, calamba.chapters, steps, lineStep(3, 1));
-    const heads = Object.entries(stage.actors).map(([id, actor]) => {
-      const now = state[id];
-      return now ? headOf(actor, now).y : 100;
-    });
-    expect(bubbleBottom(stage, state)).toBeLessThan(Math.min(...heads));
+    const place = bubblePlace(stage, state, 'jose-child');
+    const jose = stage.actors['jose-child'];
+    const now = state['jose-child'];
+    if (!jose || !now) throw new Error('no José');
+    expect(place.opensLeft).toBe(false);
+    expect(place.bottom).toBeCloseTo(headOf(jose, now).y - 1.5);
+    // Chapter 1: she (x 61.2) speaks with José on her left (x 53): it opens to the right.
+    const first = stageAt(stage, calamba.chapters, steps, lineStep(0, 0));
+    expect(bubblePlace(stage, first, 'teodora').opensLeft).toBe(false);
   });
 
   it('he turns away at "not where anyone can see" (chapter 4), seen from behind', () => {

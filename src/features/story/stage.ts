@@ -67,15 +67,31 @@ export function headOf(actor: Actor, state: ActorState): { x: number; y: number 
 }
 
 /**
- * Where a speech bubble's bottom edge goes (in % of the scene from the top): above the highest
- * head on the stage, so the bubble never covers anyone (owner, 2026-11-28); its tail reaches
- * down to the speaker.
+ * Where a speech bubble goes (owner, 2026-11-28): just above the speaker's head, opening toward
+ * the side away from the nearest other person, so it does not cover them. If that side has no
+ * room (the speaker is near the edge), it opens the other way and sits above the other heads.
+ * `bottom` is the bubble's lower edge in % of the scene from the top.
  */
-export function bubbleBottom(stage: Stage, state: StageState): number {
-  let top = 100;
+export function bubblePlace(
+  stage: Stage,
+  state: StageState,
+  speaker: string,
+): { opensLeft: boolean; bottom: number } {
+  const me = stage.actors[speaker];
+  const now = state[speaker];
+  if (!me || !now) return { opensLeft: false, bottom: 50 };
+  const head = headOf(me, now);
+  let nearest: { x: number; y: number } | null = null;
   for (const [id, actor] of Object.entries(stage.actors)) {
-    const now = state[id];
-    if (now) top = Math.min(top, headOf(actor, now).y);
+    const other = state[id];
+    if (id === speaker || !other) continue;
+    const h = headOf(actor, other);
+    if (!nearest || Math.abs(h.x - head.x) < Math.abs(nearest.x - head.x)) nearest = h;
   }
-  return top - 5;
+  const away = nearest ? nearest.x > head.x : head.x > 55; // open left, away from them
+  const fits = away ? head.x >= 22 : head.x <= 78;
+  const opensLeft = fits ? away : !away;
+  const towardOther = nearest !== null && (opensLeft ? nearest.x < head.x : nearest.x > head.x);
+  const bottom = towardOther && nearest ? Math.min(head.y, nearest.y) - 1.5 : head.y - 1.5;
+  return { opensLeft, bottom };
 }

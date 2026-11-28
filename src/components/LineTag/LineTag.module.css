@@ -24,19 +24,24 @@
   background: var(--line-soft);
 }
 
+/* The explanation opens beside the tag, as a light card in the game's style (owner,
+   2026-11-28: above the tag it covered the speaker's name and was cut off, dark on dark). */
 .tip {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 6px);
+  left: calc(100% + 10px);
+  top: 50%;
   z-index: 3;
   width: max-content;
-  max-width: 240px;
-  padding: 8px 10px;
-  font-size: var(--fs-small);
-  line-height: 1.4;
-  color: var(--card-warm);
-  background: var(--ink);
-  border: 2px solid var(--card-warm);
+  max-width: 300px;
+  padding: 6px 10px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 rgba(31, 26, 36, 0.15);
+  transform: translateY(-50%);
   visibility: hidden;
 }
 

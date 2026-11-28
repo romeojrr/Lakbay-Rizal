@@ -9,20 +9,16 @@ import styles from './SceneView.module.css';
 interface ActorProps {
   actor: ActorData;
   state: ActorState;
-  /** Speaking now: a small talking bob. */
-  talking: boolean;
   still: boolean;
-  /** Spreads the breathing of several figures so they do not move in time. */
-  order: number;
 }
 
 /**
  * v2.5: one person on the stage (owner, 2026-11-28: livelier). The figure walks to a new x
  * (transform only), facing the way it goes, its walking frames taking turns; once there it
- * takes the step's facing, turns away (seen from behind) or makes a gesture (a pose). Standing,
- * it breathes very slightly. With reduced motion it simply appears in its new place.
+ * takes the step's facing, turns away (seen from behind) or makes a gesture (a pose). Nothing
+ * bobs up and down (owner, 2026-11-28). With reduced motion it simply appears in its new place.
  */
-export default function Actor({ actor, state, talking, still, order }: ActorProps) {
+export default function Actor({ actor, state, still }: ActorProps) {
   // A new x starts a walk; its length sets how long the move takes. Adjusting state while
   // rendering (not in an effect) keeps the walk in step with the move.
   const [walk, setWalk] = useState({ x: state.x, ms: 0, walking: false, toRight: true });
@@ -56,17 +52,8 @@ export default function Actor({ actor, state, talking, still, order }: ActorProp
         style={{ left: `${-w * 0.45}%`, width: `${w * 0.9}%`, top: `${actor.y - 1.6}%` }}
       />
       <div
-        className={cx(
-          styles.actor,
-          walking ? styles.walking : talking ? styles.talking : styles.breathing,
-        )}
-        style={{
-          left: `${-w / 2}%`,
-          top: `${actor.y - h}%`,
-          width: `${w}%`,
-          height: `${h}%`,
-          animationDelay: walking || talking ? undefined : `${-order * 1.3}s`,
-        }}
+        className={styles.actor}
+        style={{ left: `${-w / 2}%`, top: `${actor.y - h}%`, width: `${w}%`, height: `${h}%` }}
       >
         <div className={cx(styles.actorFigure, flipped && styles.flipped)}>
           {frames ? (

@@ -217,23 +217,13 @@
   border-radius: 50%;
 }
 
-/* Walking: the two frames take turns, and the figure bobs one pixel at each step. */
-.walking {
-  animation: walk-bob 300ms steps(2, jump-none) infinite;
-}
-
+/* Walking: the two frames take turns (no up-and-down bob: owner, 2026-11-28). */
 .walkA {
   animation: frame-a 300ms steps(1) infinite;
 }
 
 .walkB {
   animation: frame-b 300ms steps(1) infinite;
-}
-
-@keyframes walk-bob {
-  50% {
-    transform: translateY(-1.3%);
-  }
 }
 
 @keyframes frame-a {
@@ -248,28 +238,6 @@
   }
   50% {
     opacity: 1;
-  }
-}
-
-/* Standing: a very slight breath, one pixel every few seconds. */
-.breathing {
-  animation: breathe 3.6s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  50% {
-    transform: translateY(-0.9%);
-  }
-}
-
-/* Talking: a gentle bob while the line is being said. */
-.talking {
-  animation: talk-bob 560ms ease-in-out infinite;
-}
-
-@keyframes talk-bob {
-  50% {
-    transform: translateY(-1.3%);
   }
 }
 
