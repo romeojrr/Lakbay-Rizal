@@ -66,7 +66,7 @@
   --layout-max: 1680px;
   --layout-split: minmax(0, 7fr) minmax(280px, 3fr);
   --layout-gap: 24px;
-  --area-h: calc(100dvh - var(--topbar-h) - 4px - 48px);
+  --area-h: calc(100dvh / var(--zoom) - var(--topbar-h) - 4px - 48px);
 
   /* Type — SRS v2.3 §5.3: VT323 for all text, one weight, never below 18 px */
   --font-pixel: 'VT323', monospace;

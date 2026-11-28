@@ -4,6 +4,7 @@ import { useRootData } from '../../app/useRootData';
 import LanguageSwitch from '../../components/LanguageSwitch/LanguageSwitch';
 import { getNextStop } from '../../content/selectors';
 import { t } from '../../i18n/t';
+import { cssRect, viewportCss } from '../../lib/pageZoom';
 import { play } from '../../lib/sound';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useProgress } from '../../store/progress';
@@ -65,8 +66,8 @@ export default function LandingPage() {
     if (still || !camera || typeof camera.animate !== 'function')
       return fadeThenLand(STILL_FADE_MS);
     setPhase('flying');
-    const box = camera.getBoundingClientRect();
-    const view = { width: window.innerWidth, height: window.innerHeight };
+    const box = cssRect(camera);
+    const view = viewportCss();
     const point = worldPoint(target.place.lat, target.place.lon);
     const fly = flyFrames(box, point, view, ZOOM);
     camera.style.transformOrigin = fly.origin;

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { RegionId } from '../../content/schemas';
 import type { PinGroup } from '../../features/map/mapModel';
 import { asset } from '../../lib/asset';
+import { cssRect } from '../../lib/pageZoom';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useUi } from '../../store/ui';
 import styles from './MapView.module.css';
@@ -39,7 +40,7 @@ export default function TravelSprite({ region, groups }: { region: RegionId; gro
       useUi.setState({ travel: null });
       return;
     }
-    const { width, height } = layer.getBoundingClientRect();
+    const { width, height } = cssRect(layer);
     const dx = ((to.point.x - from.point.x) / 100) * width;
     const dy = ((to.point.y - from.point.y) / 100) * height;
     const animation = img.animate(

@@ -1,3 +1,4 @@
+import { viewportCss } from '../../lib/pageZoom';
 import { useCallback, useEffect, useRef, type CSSProperties } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useRootData } from '../../app/useRootData';
@@ -107,16 +108,18 @@ export default function Tour() {
   const clickStep = step.next === 'click-target' && element;
   const cardStyle: CSSProperties = {};
   if (box) {
-    const big = box.height > window.innerHeight * 0.6;
-    const below = box.top + box.height / 2 < window.innerHeight * 0.55;
-    cardStyle.left = Math.max(12, Math.min(box.left + (big ? 24 : 0), window.innerWidth - 352));
+    // The page may be drawn at 90 % (pageZoom.ts): sizes here are in CSS pixels.
+    const { width: screenW, height: screenH } = viewportCss();
+    const big = box.height > screenH * 0.6;
+    const below = box.top + box.height / 2 < screenH * 0.55;
+    cardStyle.left = Math.max(12, Math.min(box.left + (big ? 24 : 0), screenW - 352));
     if (big) {
       // A target taller than most of the screen (the map): the card sits inside it, bottom left.
-      cardStyle.bottom = Math.max(12, window.innerHeight - (box.top + box.height) + 24);
+      cardStyle.bottom = Math.max(12, screenH - (box.top + box.height) + 24);
     } else if (below) {
-      cardStyle.top = Math.min(box.top + box.height + CARD_GAP, window.innerHeight - 260);
+      cardStyle.top = Math.min(box.top + box.height + CARD_GAP, screenH - 260);
     } else {
-      cardStyle.bottom = Math.max(12, window.innerHeight - box.top + CARD_GAP);
+      cardStyle.bottom = Math.max(12, screenH - box.top + CARD_GAP);
     }
   }
 

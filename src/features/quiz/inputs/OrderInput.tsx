@@ -1,3 +1,4 @@
+import { cssRect, pageZoom } from '../../../lib/pageZoom';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Question } from '../../../content/schemas';
 import { t } from '../../../i18n/t';
@@ -88,8 +89,9 @@ export default function OrderInput({ question, status, onAnswer }: InputProps<Or
   const onPointerDown = (event: PointerEvent<HTMLLIElement>, index: number) => {
     if (locked || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const list = rows();
-    const first = list[0]?.getBoundingClientRect();
-    const second = list[1]?.getBoundingClientRect();
+    // CSS pixels (the page may be drawn at 90 %: pageZoom.ts).
+    const first = list[0] ? cssRect(list[0]) : undefined;
+    const second = list[1] ? cssRect(list[1]) : undefined;
     const pitch = first && second ? second.top - first.top : 60;
     drag.current = {
       pointerId: event.pointerId,
@@ -104,7 +106,7 @@ export default function OrderInput({ question, status, onAnswer }: InputProps<Or
   const onPointerMove = (event: PointerEvent<HTMLLIElement>) => {
     const d = drag.current;
     if (!d || event.pointerId !== d.pointerId) return;
-    const dy = event.clientY - d.startY;
+    const dy = (event.clientY - d.startY) / pageZoom();
     const list = rows();
     if (!d.active) {
       if (Math.abs(dy) < DRAG_START) return;
@@ -131,7 +133,7 @@ export default function OrderInput({ question, status, onAnswer }: InputProps<Or
     if (!d.active) return; // a plain press: the click (tap) handles it
     suppressTap.current = true;
     setTimeout(() => (suppressTap.current = false), 0);
-    const dy = event.clientY - d.startY;
+    const dy = (event.clientY - d.startY) / pageZoom();
     rows().forEach((row) => {
       row.style.transition = 'none';
       row.style.transform = '';

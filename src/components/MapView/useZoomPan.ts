@@ -5,6 +5,7 @@
 // starts centred on `focus` (the current stop). The map layer grows inside
 // a scrolling viewport, so pins (positioned in %) stay on their towns and keep their size.
 // Touch uses native scrolling; mouse drag scrolls by hand.
+import { pageZoom } from '../../lib/pageZoom';
 import { useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 
 export const ZOOM_LEVELS = [1, 1.5, 2.25, 3] as const;
@@ -141,8 +142,10 @@ export function useZoomPan(
       const el = viewportRef.current;
       const d = drag.current;
       if (!el || !d || d.pointerId !== event.pointerId) return;
-      const dx = event.clientX - d.x;
-      const dy = event.clientY - d.y;
+      // Screen pixels → CSS pixels (the page may be drawn at 90 %: pageZoom.ts).
+      const zoom = pageZoom();
+      const dx = (event.clientX - d.x) / zoom;
+      const dy = (event.clientY - d.y) / zoom;
       if (!d.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
         d.moved = true;
         el.setPointerCapture(event.pointerId);

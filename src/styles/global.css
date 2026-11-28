@@ -11,9 +11,23 @@ html {
   font-synthesis: none;
 }
 
+/* Owner, 2026-11-28: on wide screens the whole app is drawn at 90 %, as it looked at 90 %
+   browser zoom. Phones and small laptops stay at 100 %. Anything sized to the screen divides by
+   --zoom, and scripts convert their measurements with src/lib/pageZoom.ts. */
+:root {
+  --zoom: 1;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --zoom: 0.9;
+    zoom: var(--zoom);
+  }
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   background: var(--paper);
   color: var(--ink);
   /* Reading text (stories, dialogue, passages) is Nunito; the interface is VT323 (below). */

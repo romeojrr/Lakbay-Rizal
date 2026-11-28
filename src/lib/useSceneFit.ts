@@ -1,6 +1,7 @@
 // SRS v2.3 §5.5: show a pixel scene at the largest whole-number scale that fits the content
 // area (width) and the screen (height). If that would waste much of the space (e.g. 1× on a
 // tablet), fill the width instead; `image-rendering: pixelated` keeps the pixels square.
+import { cssRect, pageZoom, viewportCss } from './pageZoom';
 import { useLayoutEffect, useState, type RefObject } from 'react';
 
 export interface SceneFit {
@@ -57,11 +58,13 @@ export function useSceneFit(
     if (!el) return;
     const measure = () => {
       const landscapePhone = window.innerHeight <= 500 && window.innerWidth > window.innerHeight;
-      const top = el.getBoundingClientRect().top + window.scrollY;
+      // CSS pixels (the page may be drawn at 90 %: pageZoom.ts).
+      const screen = viewportCss();
+      const top = cssRect(el).top + window.scrollY / pageZoom();
       // Landscape phones: the scene may fill the whole screen height (§5.5).
       const availableHeight = landscapePhone
-        ? window.innerHeight - 28
-        : window.innerHeight - top - 16 - reserveBelow;
+        ? screen.height - 28
+        : screen.height - top - 16 - reserveBelow;
       const picture = computeSceneFit(
         el.clientWidth - chrome,
         availableHeight - chrome,

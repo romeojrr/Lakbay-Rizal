@@ -1,4 +1,5 @@
 // Finds the element a tour step points at (its data-guide id) and keeps its position.
+import { cssRect } from '../../lib/pageZoom';
 import { useEffect, useState } from 'react';
 
 export interface Box {
@@ -62,7 +63,7 @@ export function useTourTarget(
   useEffect(() => {
     if (!element) return;
     const measure = () => {
-      const r = element.getBoundingClientRect();
+      const r = cssRect(element);
       setBox({ top: r.top, left: r.left, width: r.width, height: r.height });
     };
     measure();

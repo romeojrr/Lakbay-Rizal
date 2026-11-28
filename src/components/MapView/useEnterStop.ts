@@ -4,6 +4,7 @@
 // With reduced motion, or if the map is not on screen, the stop opens at once.
 import { useCallback, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { cssRect, viewportCss } from '../../lib/pageZoom';
 import { play } from '../../lib/sound';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useUi } from '../../store/ui';
@@ -58,10 +59,11 @@ function zoomInto(region: string, point: { x: number; y: number }): Promise<void
   if (!layer || !viewport || typeof layer.animate !== 'function') return Promise.resolve();
   layer.style.transformOrigin = `${point.x}% ${point.y}%`;
   layer.style.willChange = 'transform, opacity';
-  const animation = layer.animate(
-    enterFrames(layer.getBoundingClientRect(), viewport.getBoundingClientRect(), point),
-    { duration: ENTER_MS, easing: 'linear', fill: 'forwards' },
-  );
+  const animation = layer.animate(enterFrames(cssRect(layer), cssRect(viewport), point), {
+    duration: ENTER_MS,
+    easing: 'linear',
+    fill: 'forwards',
+  });
   return animation.finished.then(
     () => undefined,
     () => undefined,
@@ -73,15 +75,17 @@ function zoomInto(region: string, point: { x: number; y: number }): Promise<void
  * It lives on <body>, so it stays while the stop page replaces the map, then fades away.
  */
 function whiteVeil(inMs = VEIL_IN_MS, delay = ENTER_MS - VEIL_IN_MS): { lift: () => void } {
-  const area = document.querySelector('main')?.getBoundingClientRect();
+  const main = document.querySelector('main');
+  const area = main ? cssRect(main) : undefined;
+  const screen = viewportCss();
   const veil = document.createElement('div');
   veil.setAttribute('aria-hidden', 'true');
   Object.assign(veil.style, {
     position: 'fixed',
     left: `${area?.left ?? 0}px`,
     top: `${area?.top ?? 0}px`,
-    width: `${area?.width ?? window.innerWidth}px`,
-    height: `${area?.height ?? window.innerHeight}px`,
+    width: `${area?.width ?? screen.width}px`,
+    height: `${area?.height ?? screen.height}px`,
     zIndex: '60',
     background: WHITE,
     opacity: '0',

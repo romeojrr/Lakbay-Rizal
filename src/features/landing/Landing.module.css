@@ -14,7 +14,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: max(100vw, 100vh * 16 / 9);
+  width: max(100vw / var(--zoom), 100vh / var(--zoom) * 16 / 9);
   aspect-ratio: 16 / 9;
   transform: translate(calc(-1 * var(--fx)), -50%);
 }

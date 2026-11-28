@@ -1,8 +1,8 @@
 /* The shell is exactly one screen: the top bar, then the page area, which scrolls on its own
    when a page is longer than the screen. The body itself never scrolls (owner, 2026-11-26). */
 .shell {
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh / var(--zoom));
+  height: calc(100dvh / var(--zoom));
   display: flex;
   flex-direction: column;
   overflow: hidden;
