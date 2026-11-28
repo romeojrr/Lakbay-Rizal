@@ -11,7 +11,10 @@ test('Dapitan: finish dialogue → builder → clinic + water system in Free exp
   await page.goto('/');
   await page.getByRole('button', { name: 'Free explore' }).click();
   await page.goto('/region/philippines');
-  await page.getByRole('link', { name: 'Dapitan, 1892, open' }).click();
+  await page
+    .getByRole('complementary', { name: 'Stops in this region' })
+    .getByRole('link', { name: 'Dapitan', exact: true })
+    .click();
   await expect(page.getByRole('heading', { level: 1, name: 'Dapitan · 1892' })).toBeVisible();
 
   await playStory(page);

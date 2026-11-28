@@ -319,7 +319,9 @@ function useAudioLoop<Name extends string>(
     };
   }, [name, on, ready, start]);
 
-  useEffect(() => active.current?.setVolume(volume), [volume]);
+  useEffect(() => {
+    active.current?.setVolume(volume);
+  }, [volume]);
 }
 
 export function useMusic(name: string | undefined): void {
