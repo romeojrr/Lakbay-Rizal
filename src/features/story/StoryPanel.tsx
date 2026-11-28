@@ -74,12 +74,7 @@ export default function StoryPanel(props: StoryPanelProps) {
         <Portrait character={character} />
         <div className={styles.lineBody}>
           <p className={styles.speaker}>{character?.name ?? line?.speaker}</p>
-          {inBubble ? (
-            <p className={styles.speakingNote}>
-              <span aria-hidden="true">{t('stop.inBubble')}</span>
-              <span className="visually-hidden">{text}</span>
-            </p>
-          ) : (
+          {!inBubble && (
             <p className={styles.text}>
               <Typed text={text} shown={shown} />
             </p>
@@ -88,6 +83,13 @@ export default function StoryPanel(props: StoryPanelProps) {
             <LineTag
               recordedFrom={line.recorded ? shortTitle(line.recorded.sourceId) : undefined}
             />
+          )}
+          {/* Owner, 2026-11-28: name, then the Recorded/Dramatized tag, then "Speaking". */}
+          {inBubble && (
+            <p className={styles.speakingNote}>
+              <span aria-hidden="true">{t('stop.inBubble')}</span>
+              <span className="visually-hidden">{text}</span>
+            </p>
           )}
         </div>
       </div>
