@@ -8,7 +8,11 @@ from common import W, H, grade_fn, sky, cloud, ridge, canopy, trunk, capiz_windo
 import chars
 
 
-def build():
+GRADE = ('#FFE6B8', 0.06)
+
+
+def build(people=True):
+    """people=False: the background plate for the v2.5 living scene (no figures, no shadows)."""
     g = grade_fn('#FFE6B8', 0.06, contrast=1.02)
     c = Canvas(W, H, grade=g)
     sky(c, '#5FA3D6', '#F3EBD8', 150)
@@ -187,6 +191,8 @@ def build():
         c.fill(c.rect(cx_ - 1, cy_ - 3, cx_, cy_ - 3), c.R('comb', '#C23A2E'), 3)
         c.fill(c.rect(cx_ - 3, cy_, cx_ - 3, cy_), c.R('beak', '#E0A640'), 4)
         c.fill(c.rect(cx_ + 3, cy_ + 6, cx_ + 3, cy_ + 7), c.R('beak', '#E0A640'), 3)
+    if not people:
+        return c.render()
     # character shadows (cast to the right by morning sun)
     shadow(c, 222, 202, 256, 208, -1)
     shadow(c, 262, 203, 284, 208, -1)
@@ -198,8 +204,26 @@ def build():
     return img.convert('RGB')
 
 
+def actors():
+    """v2.5 living scene: Teodora and José as separate images in the scene's own light.
+    José has two walking frames and a back view (turning away)."""
+    g = grade_fn('#FFE6B8', 0.06, contrast=1.02)
+    return {
+        'teodora': chars.woman(holding='open_book', grade=g),
+        'jose': chars.child(scale='small', grade=g, holding='book'),
+        'jose_walk1': chars.child(scale='small', grade=g, holding='book', stride=1),
+        'jose_walk2': chars.child(scale='small', grade=g, holding='book', stride=2),
+        'jose_back': chars.child(scale='small', grade=g, back=True),
+    }
+
+
 if __name__ == '__main__':
+    import os
     im = build()
     im.save('out/scene_calamba.png')
     im.resize((W * 3, H * 3), Image.NEAREST).save('out/prev_calamba.png')
+    build(people=False).save('out/scene_calamba_plate.png')
+    os.makedirs('out/actors', exist_ok=True)
+    for name, sprite in actors().items():
+        sprite.save(f'out/actors/calamba_1861_{name}.png')
     print('ok')

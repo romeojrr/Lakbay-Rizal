@@ -20,6 +20,8 @@ interface StoryPanelProps {
   quiet: boolean;
   characters: Record<string, Character>;
   sources: Source[];
+  /** v2.5: this line is shown in the speech bubble; the box keeps it for screen readers. */
+  inBubble?: boolean;
 }
 
 /** Typed text: the part not shown yet keeps its space, so the box does not grow as it types. */
@@ -37,7 +39,7 @@ function Typed({ text, shown }: { text: string; shown: number }) {
 
 /** SRS v2.3 §3.6: the parchment box with the current step: title card, narration, line or fact. */
 export default function StoryPanel(props: StoryPanelProps) {
-  const { story, step, stepKey, shown, still, characters, sources } = props;
+  const { story, step, stepKey, shown, still, characters, sources, inBubble } = props;
   const textRef = useRef<HTMLDivElement>(null);
   const previousKey = useRef(stepKey);
   const chapter = story.chapters[step.chapter];
@@ -72,9 +74,16 @@ export default function StoryPanel(props: StoryPanelProps) {
         <Portrait character={character} />
         <div className={styles.lineBody}>
           <p className={styles.speaker}>{character?.name ?? line?.speaker}</p>
-          <p className={styles.text}>
-            <Typed text={text} shown={shown} />
-          </p>
+          {inBubble ? (
+            <p className={styles.speakingNote}>
+              <span aria-hidden="true">{t('stop.inBubble')}</span>
+              <span className="visually-hidden">{text}</span>
+            </p>
+          ) : (
+            <p className={styles.text}>
+              <Typed text={text} shown={shown} />
+            </p>
+          )}
           {!isNarrator && line && (
             <LineTag
               recordedFrom={line.recorded ? shortTitle(line.recorded.sourceId) : undefined}

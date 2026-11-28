@@ -293,6 +293,17 @@ class CrossChecker {
           `${stop.scene.image} is ${Math.round(bytes / 1024)} KB; scenes must be 60 KB or less (NFR-1)`,
         );
       }
+      const stage = stop.scene.stage;
+      if (stage) {
+        check('stops.json', `${stop.id} › scene.stage.plate`, stage.plate, SIZES.scene);
+        for (const [id, actor] of Object.entries(stage.actors)) {
+          const where = `${stop.id} › scene.stage.actors.${id}`;
+          const size = { w: actor.size[0], h: actor.size[1] };
+          for (const frame of [actor.sprite, ...(actor.walk ?? []), actor.back ?? null]) {
+            check('stops.json', where, frame, size);
+          }
+        }
+      }
       for (const [id, place] of Object.entries(stop.scene.places ?? {})) {
         const where = `${stop.id} › scene.places.${id}.image`;
         check('stops.json', where, place.image, SIZES.scene);

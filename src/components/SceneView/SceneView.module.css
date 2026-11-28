@@ -177,6 +177,91 @@
   transform: none;
 }
 
+/* v2.5 living scene: each figure rides a track as wide as the picture, so translateX(x%) puts
+   its feet at x % of the scene (transform only). The walk is linear, like footsteps. */
+.actorTrack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition-property: transform;
+  transition-timing-function: linear;
+}
+
+.actor {
+  position: absolute;
+}
+
+.actorFigure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.actorFigure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flipped {
+  transform: scaleX(-1);
+}
+
+/* A soft shadow under the feet, moving with the figure. */
+.actorShadow {
+  position: absolute;
+  height: 3%;
+  background: rgba(31, 26, 36, 0.2);
+  border-radius: 50%;
+}
+
+/* Walking: the two frames take turns, and the figure bobs one pixel at each step. */
+.walking {
+  animation: walk-bob 300ms steps(2, jump-none) infinite;
+}
+
+.walkA {
+  animation: frame-a 300ms steps(1) infinite;
+}
+
+.walkB {
+  animation: frame-b 300ms steps(1) infinite;
+}
+
+@keyframes walk-bob {
+  50% {
+    transform: translateY(-1.3%);
+  }
+}
+
+@keyframes frame-a {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes frame-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Talking: a gentle bob while the line is being said. */
+.talking {
+  animation: talk-bob 560ms ease-in-out infinite;
+}
+
+@keyframes talk-bob {
+  50% {
+    transform: translateY(-1.3%);
+  }
+}
+
 /* "…" above the speaker; its bottom centre sits on the anchor. */
 .bubble {
   position: absolute;

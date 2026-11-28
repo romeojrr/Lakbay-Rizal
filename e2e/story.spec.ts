@@ -53,7 +53,10 @@ test('Calamba plays 4 chapters: typing text, Recorded tag, no close-ups (FR-80)'
   await expect(
     page.getByRole('tooltip', { name: /Real words, from a published source\./ }),
   ).toBeVisible();
-  await expect(page.getByText('…')).toBeVisible();
+  // v2.5: on wide screens her line is in a speech bubble over the scene; on phones a "…" sits
+  // above her and the line stays in the box.
+  const bubble = page.locator('[aria-hidden="true"] > p', { hasText: 'I am going to read you' });
+  await expect(page.getByText('…').or(bubble).first()).toBeVisible();
   expect(await horizontalOverflow(page)).toBe(0);
   await expectNoSeriousA11yIssues(page, 'story player, a Recorded line');
 

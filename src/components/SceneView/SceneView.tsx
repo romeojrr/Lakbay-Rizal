@@ -11,6 +11,9 @@ import { t } from '../../i18n/t';
 import { asset } from '../../lib/asset';
 import { cx } from '../../lib/cx';
 import WoodFrame from '../WoodFrame/WoodFrame';
+import type { Stage } from '../../content/schemas';
+import type { StageState } from '../../features/story/stage';
+import Actor from './Actor';
 import Ambient, { type AmbientKind } from './Ambient';
 import { cameraView, onScreen, type Camera } from './camera';
 import styles from './SceneView.module.css';
@@ -40,6 +43,10 @@ interface SceneViewProps {
   children?: ReactNode;
   /** Replaces the "Place · year" heading (the Scenes page shows its own badges). */
   badge?: ReactNode;
+  /** v2.5 living scene: the people on the stage, where they stand now, and who is talking. */
+  actors?: { stage: Stage; state: StageState; talking?: string };
+  /** v2.5: the speaker's speech bubble, drawn over the scene. */
+  speech?: ReactNode;
   /** An arrow button left of the "Place · year" badge, back to this page (the region map). */
   back?: { to: string; label: string };
 }
@@ -95,6 +102,8 @@ export default function SceneView({
   children,
   badge,
   back,
+  actors,
+  speech,
 }: SceneViewProps) {
   const view = cameraView(camera, covered ? COVERED_FOCUS_Y : 50);
   const bubble = bubbleAt ? onScreen(view, bubbleAt) : undefined;
@@ -205,8 +214,22 @@ export default function SceneView({
               src={asset(scene.image)}
               alt={scene.alt}
             />
+            {actors &&
+              Object.entries(actors.stage.actors).map(([id, actor]) => {
+                const state = actors.state[id];
+                return state ? (
+                  <Actor
+                    key={id}
+                    actor={actor}
+                    state={state}
+                    talking={actors.talking === id}
+                    still={Boolean(still)}
+                  />
+                ) : null;
+              })}
           </div>
           <Ambient kind={ambient} />
+          {speech}
           {bubble && bubble.x >= 0 && bubble.x <= 100 && bubble.y >= 0 && bubble.y <= 100 && (
             <span
               key={bubbleKey}

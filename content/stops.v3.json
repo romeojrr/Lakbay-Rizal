@@ -409,6 +409,36 @@
       "alt": "Seven-year-old José and his father stand at the bow of a casco, a heavy cargo boat with a curved roof of matting, going up the Pasig River past nipa houses on stilts, bamboo and palms, with the hills of Antipolo beyond",
       "year": 1868
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/calamba_1864_plate.png",
+     "actors": {
+      "teodora": {
+       "sprite": "/assets/scenes/actors/calamba_1861_teodora.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 61.2,
+       "y": 96.8,
+       "faces": "right"
+      },
+      "jose-child": {
+       "sprite": "/assets/scenes/actors/calamba_1861_jose.png",
+       "walk": [
+        "/assets/scenes/actors/calamba_1861_jose_walk1.png",
+        "/assets/scenes/actors/calamba_1861_jose_walk2.png"
+       ],
+       "back": "/assets/scenes/actors/calamba_1861_jose_back.png",
+       "size": [
+        24,
+        48
+       ],
+       "x": 69.8,
+       "y": 96.8,
+       "faces": "right"
+      }
+     }
     }
    },
    "dialogue": {
@@ -626,12 +656,25 @@
       "José Protasio Rizal Mercado y Alonso Realonda was born in Calamba, Laguna, on Wednesday, 19 June 1861. Years later he noted that it was a few days before the full moon. Calamba was a farming town on the southern shore of Laguna de Bay, the great lake south-east of Manila. Behind it rose Mount Makiling, the mountain that watches over the town.",
       "He was the seventh of eleven children of Francisco Mercado and Teodora Alonso: nine girls and two boys. His only brother, Paciano, was ten years older and would later pay for much of his schooling. Like most families in Calamba, the Mercados farmed land rented from the Dominican estate that owned most of the town, growing rice and sugarcane. Rizal described his family as \"neither rich nor poor\". By careful saving, his father built a stone house, a bahay na bato, with stone walls below and hardwood and capiz windows above. Capiz is a flat, see-through shell that was used as window glass."
      ],
+     "stage": {
+      "jose-child": {
+       "x": 86
+      }
+     },
      "lines": [
       {
        "speaker": "teodora",
        "text": "José, come and look. You can see all of Makiling from here.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "jose-child": {
+         "x": 69.8
+        },
+        "teodora": {
+         "face": "left"
+        }
+       }
       }
      ],
      "fact": {
@@ -651,12 +694,27 @@
       "Some of his first memories were of the azotea, the open stone terrace of the house. On moonlit nights he ate supper there. His nurse, who was very fond of him, told stories in which dead people, gold and plants that grew diamonds were all mixed together, and when he would not eat, she threatened to call a bogeyman. At nightfall his mother gathered the children to pray, and then they went out to the azotea or a window to watch the moon.",
       "When he was four, his little sister Concha died. He later wrote that it was the first time he cried out of love and sorrow; until then he had cried only over his own mistakes. He also remembered seeing the Guardia Civil, the colonial police, beat villagers who had failed to take off their hats and bow from a distance. Standing on the lakeshore, he wondered whether people on the far side lived the same way, or whether there, too, one had to bribe the powerful to live in peace."
      ],
+     "stage": {
+      "jose-child": {
+       "x": 69.8,
+       "back": false
+      },
+      "teodora": {
+       "face": "right"
+      }
+     },
      "lines": [
       {
        "speaker": "jose-child",
        "text": "Do the people across the lake live like this too?",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "jose-child": {
+         "x": 82,
+         "back": true
+        }
+       }
       }
      ],
      "fact": {
@@ -676,6 +734,15 @@
       "His mother, Doña Teodora, was his first teacher. She was well read, understood verse-making, and in later years corrected the poems he brought home at Christmas. One night, with the rest of the family asleep and the room lit by a single coconut-oil lamp, she was teaching him to read from an old Spanish book called The Children's Friend. He read badly, because he did not yet understand Spanish, and his eyes kept drifting to the little moths circling the flame.",
       "So she put the lesson aside and read him a fable instead: an old moth warns a young one not to fly too close to the light. She translated it into Tagalog as she went. As she read, a real moth was singed and fell into the oil. Her warning to her son was clear: do not be disobedient like the young moth. But the boy found that he admired the insect. It had, he wrote, \"died a martyr to its illusions\". The story never left him. As a grown man he wrote that light is the most beautiful thing in creation, and that it is worth giving one's life for."
      ],
+     "stage": {
+      "jose-child": {
+       "x": 69.8,
+       "back": false
+      },
+      "teodora": {
+       "face": "right"
+      }
+     },
      "lines": [
       {
        "speaker": "teodora",
@@ -690,7 +757,12 @@
        "speaker": "jose-child",
        "text": "A story? Inside this old book?",
        "mood": "surprised",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "jose-child": {
+         "x": 66.5
+        }
+       }
       },
       {
        "speaker": "teodora",
@@ -705,7 +777,12 @@
        "speaker": "jose-child",
        "text": "But the light is so beautiful, Inay.",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "jose-child": {
+         "back": true
+        }
+       }
       }
      ],
      "fact": {
@@ -729,6 +806,15 @@
       null,
       "pasig"
      ],
+     "stage": {
+      "jose-child": {
+       "x": 69.8,
+       "back": false
+      },
+      "teodora": {
+       "face": "right"
+      }
+     },
      "lines": [
       {
        "speaker": "teodora",
@@ -740,7 +826,13 @@
        "speaker": "jose-child",
        "text": "Then I will not cry when I leave. At least, not where anyone can see.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "jose-child": {
+         "x": 76,
+         "back": true
+        }
+       }
       }
      ]
     }

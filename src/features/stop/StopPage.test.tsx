@@ -107,10 +107,10 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
     expect(recorded).toHaveAccessibleDescription(
       "Real words, from a published source. Source: Rizal's Own Story of His Life",
     );
-    // Her anchor (60.5 %, 58 %), on the whole scene.
+    // v2.5 living scene: the "…" sits just above her figure's head (61.2 %, 96.8 % − 78/216).
     const bubble = screen.getByText('…').parentElement as HTMLElement;
-    expect(parseFloat(bubble.style.left)).toBeCloseTo(60.5, 1);
-    expect(parseFloat(bubble.style.top)).toBeCloseTo(58, 1);
+    expect(parseFloat(bubble.style.left)).toBeCloseTo(61.2, 1);
+    expect(parseFloat(bubble.style.top)).toBeCloseTo(96.8 - (78 / 216) * 100, 1);
 
     await next();
     expect(within(player()).getByText('José')).toBeVisible();

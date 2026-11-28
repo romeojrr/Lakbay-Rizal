@@ -7,6 +7,8 @@ import { cx } from '../../lib/cx';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useUi } from '../../store/ui';
 import { asset } from '../../lib/asset';
+import SpeechBubble from './SpeechBubble';
+import { headOf, stageAt, walkMs } from './stage';
 import { buildSteps, placeOf, stepText, types } from './steps';
 import StoryControls from './StoryControls';
 import StoryPanel from './StoryPanel';
@@ -101,6 +103,27 @@ export default function StoryPlayer(props: StoryPlayerProps) {
   }, [story.scene.places]);
   const framed = props.framed ?? false;
 
+  // v2.5 living scene: the people stand and move as the story says; on wide screens the line
+  // they speak appears in a speech bubble above them (owner, 2026-11-28, option B).
+  const stage = place ? undefined : story.scene.stage;
+  const stageState = useMemo(
+    () => (stage ? stageAt(stage, story.chapters, steps, index) : undefined),
+    [stage, story.chapters, steps, index],
+  );
+  const speakerActor = line?.onScene && stage ? stage.actors[line.speaker] : undefined;
+  const speakerState = line && stageState ? stageState[line.speaker] : undefined;
+  const speakerHead = speakerActor && speakerState ? headOf(speakerActor, speakerState) : undefined;
+  const inBubble = Boolean(framed && speakerHead && !quiet);
+  // The bubble waits while the speaker walks over to where they say their line.
+  const walkedFrom =
+    stage && line && index > 0
+      ? stageAt(stage, story.chapters, steps, index - 1)[line.speaker]
+      : undefined;
+  const bubbleDelay =
+    !still && walkedFrom && speakerState && walkedFrom.x !== speakerState.x
+      ? walkMs(speakerState.x - walkedFrom.x)
+      : 0;
+
   const boxRef = useRef<HTMLDivElement>(null);
   useFitText(boxRef, framed, stepKey);
 
@@ -116,6 +139,7 @@ export default function StoryPlayer(props: StoryPlayerProps) {
         quiet={quiet}
         characters={characters}
         sources={sources}
+        inBubble={inBubble}
       />
       <StoryControls
         chapter={step.chapter + 1}
@@ -141,16 +165,33 @@ export default function StoryPlayer(props: StoryPlayerProps) {
       aria-label={t('stop.story')}
     >
       <SceneView
-        scene={place ?? story.scene}
+        scene={place ?? (stage ? { image: stage.plate, alt: story.scene.alt } : story.scene)}
         place={place?.label ?? story.place.label}
         year={place && place.year !== undefined ? place.year : story.year}
-        bubbleAt={place ? undefined : bubbleAt}
+        bubbleAt={place || inBubble ? undefined : stage ? speakerHead : bubbleAt}
         bubbleKey={stepKey}
         still={still}
         covered={framed || props.overlay}
         ambient={quiet || place ? undefined : AMBIENT[story.id]}
         fill={framed}
         back={{ to: `/region/${story.region}`, label: t('map.backToMap') }}
+        actors={
+          stage && stageState
+            ? { stage, state: stageState, talking: !typer.done ? line?.speaker : undefined }
+            : undefined
+        }
+        speech={
+          inBubble && speakerHead ? (
+            <SpeechBubble
+              key={stepKey}
+              at={speakerHead}
+              text={text}
+              shown={typer.shown}
+              delayMs={bubbleDelay}
+              still={still}
+            />
+          ) : undefined
+        }
       >
         {framed ? textBox : null}
       </SceneView>

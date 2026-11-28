@@ -339,14 +339,25 @@ def woman(skin='teodora', hair='#1C1820', dress='filipina', saya='#7A2E3A', tapi
     return selout(c.render(alpha=True))
 
 
-def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade=None, barefoot=True, scale='small', holding=None):
-    """scale 'small' ~ 3-4 years old; 'boy' ~ 10-12 years old"""
+def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade=None, barefoot=True, scale='small', holding=None,
+          stride=0, back=False):
+    """scale 'small' ~ 3-4 years old; 'boy' ~ 10-12 years old.
+    v2.5 (scale 'small' only): stride 1 / 2 = the two walking frames (legs apart, legs passing);
+    back=True = seen from behind (the head all hair, no face), for a child turning away."""
     if scale == 'small':
         W, H = 24, 48
         c = Canvas(W, H, grade=grade)
         sk = skin_ramp(c, skin); hr = c.R('hair', hair); sh = c.R('shirt', shirt); so = c.R('shorts', shorts)
-        c.solid(c.rect(8, 36, 10, 44), sk, 3, hl=1); c.solid(c.rect(13, 36, 15, 44), sk, 2)
-        c.fill(c.rect(7, 44, 10, 45), sk, 2); c.fill(c.rect(13, 44, 16, 45), sk, 1)
+        if stride == 1:  # mid-step: front leg forward, back leg behind
+            c.solid(c.poly([(8, 36), (10, 36), (8, 44), (6, 44)]), sk, 3, hl=1)
+            c.solid(c.poly([(13, 36), (15, 36), (17, 43), (15, 43)]), sk, 2)
+            c.fill(c.rect(5, 44, 8, 45), sk, 2); c.fill(c.rect(15, 43, 18, 44), sk, 1)
+        elif stride == 2:  # legs passing each other
+            c.solid(c.rect(9, 36, 11, 44), sk, 3, hl=1); c.solid(c.rect(12, 36, 14, 43), sk, 2)
+            c.fill(c.rect(8, 44, 11, 45), sk, 2); c.fill(c.rect(12, 43, 15, 44), sk, 1)
+        else:
+            c.solid(c.rect(8, 36, 10, 44), sk, 3, hl=1); c.solid(c.rect(13, 36, 15, 44), sk, 2)
+            c.fill(c.rect(7, 44, 10, 45), sk, 2); c.fill(c.rect(13, 44, 16, 45), sk, 1)
         c.solid(c.poly([(7, 30), (16, 30), (17, 37), (6, 37)]), so, 3, hl=1)
         c.solid(c.poly([(6, 20), (9, 18), (14, 18), (17, 20), (17, 31), (6, 31)]), sh, 4, hl=1, sh=1)
         c.fill(c.line([(11.5, 19), (11.5, 30)]), sh, 3)
@@ -360,11 +371,17 @@ def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade
         hm = (c.ell(4, 1, 19, 12) & ~c.poly([(6, 8), (17, 7), (18, 14), (6, 14)])) | c.rect(5, 7, 6, 10)
         c.solid(hm, hr, 2, hl=1, sh=1)
         c.fill(c.line([(8, 3), (11, 5)]), hr, 4)
-        eye = c.R('eye', colors=[(24, 18, 30)] * 7)
-        c.fill(c.rect(8, 10, 8, 11) | c.rect(13, 10, 13, 11), eye, 0)
-        c.fill(c.rect(10, 12, 10, 12), sk, 1)
-        c.fill(c.rect(9, 14, 11, 14), sk, 1)
-        if holding == 'book':
+        if back:
+            # seen from behind: the whole head is hair, down to the nape; no face
+            c.solid(c.ell(4, 1, 19, 16), hr, 2, hl=1, sh=1)
+            c.fill(c.line([(9, 4), (12, 8)]) | c.line([(14, 5), (15, 9)]), hr, 4)
+            c.fill(c.rect(10, 16, 13, 17), sk, 1)
+        else:
+            eye = c.R('eye', colors=[(24, 18, 30)] * 7)
+            c.fill(c.rect(8, 10, 8, 11) | c.rect(13, 10, 13, 11), eye, 0)
+            c.fill(c.rect(10, 12, 10, 12), sk, 1)
+            c.fill(c.rect(9, 14, 11, 14), sk, 1)
+        if holding == 'book' and not back:
             bk = c.R('book', '#3A5A8A')
             c.solid(c.rect(1, 25, 6, 31), bk, 3, hl=1)
         return selout(c.render(alpha=True))

@@ -260,3 +260,65 @@
     height: 36px;
   }
 }
+
+/* v2.5 speech bubble (option B): the spoken line over the scene, its tail on the speaker. */
+.speech {
+  position: absolute;
+  z-index: 4;
+  max-width: min(360px, 46%);
+  padding: 10px 14px;
+  color: var(--ink);
+  background: #fffdf6;
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 0 rgba(31, 26, 36, 0.18);
+  pointer-events: none;
+  transform-origin: 22px 100%;
+}
+
+.speechLeft {
+  transform-origin: calc(100% - 22px) 100%;
+}
+
+/* The tail: a small square turned 45°, its point toward the speaker's head. */
+.speech::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #fffdf6;
+  border-right: var(--border);
+  border-bottom: var(--border);
+  transform: rotate(45deg);
+}
+
+.speechLeft::after {
+  left: auto;
+  right: 14px;
+}
+
+.speechText {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.speechPop {
+  animation: speech-pop 260ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes speech-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+}
+
+/* While the line is in the bubble, the box shows who speaks (and keeps the text for readers). */
+.speakingNote {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}

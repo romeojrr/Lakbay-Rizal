@@ -74,6 +74,44 @@ export const stopBase = {
 export const MoodSchema = z.enum(MOODS);
 export const SkillSchema = z.enum(SKILLS);
 
+/** v2.5 living scenes: which way a figure looks. */
+const FaceSchema = z.enum(['left', 'right']);
+
+/**
+ * v2.5 stage direction for one person, taken from the narration or the line: walk to `x`
+ * (% of the scene width), face left or right, or turn away (`back`, seen from behind).
+ */
+export const MoveSchema = z.strictObject({
+  x: percent.optional(),
+  face: FaceSchema.optional(),
+  back: z.boolean().optional(),
+});
+
+/** v2.5: a person standing on the stage, drawn as separate frames over the plate. */
+export const ActorSchema = z.strictObject({
+  sprite: assetPath,
+  /** Two walking frames, shown in turn while the figure walks. */
+  walk: z.tuple([assetPath, assetPath]).optional(),
+  /** Seen from behind, for turning away. */
+  back: assetPath.optional(),
+  /** The frames' size in scene pixels (384 × 216 scene). */
+  size: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+  /** Where the feet are at the start: centre x and the bottom edge y, in % of the scene. */
+  x: percent,
+  y: percent,
+  /** Which way the frames look as drawn; `face` the other way mirrors them. */
+  faces: FaceSchema,
+  face: FaceSchema.optional(),
+});
+
+/** v2.5: the background with no people, and the people who stand on it (keyed like speakers). */
+export const StageSchema = z.strictObject({
+  plate: assetPath,
+  actors: z.record(z.string(), ActorSchema),
+});
+
+const stageMoves = z.record(z.string(), MoveSchema).optional();
+
 export const LineSchema = z.strictObject({
   speaker: text,
   text,
@@ -81,6 +119,8 @@ export const LineSchema = z.strictObject({
   onScene: z.boolean(),
   /** Present only when the words are quoted from a published source. */
   recorded: z.strictObject({ sourceId: text }).optional(),
+  /** v2.5: stage directions as this line starts. */
+  stage: stageMoves,
 });
 
 /**
@@ -116,6 +156,8 @@ export const ChapterSchema = z.strictObject({
    * stop's own scene. Only for a paragraph that names the place it moves to.
    */
   narrationScenes: z.array(z.string().nullable()).optional(),
+  /** v2.5: stage directions as the chapter starts (who stands where). */
+  stage: stageMoves,
   lines: z.array(LineSchema).max(4, 'use at most 4 lines per chapter'),
   fact: z.strictObject({ text, sourceId: text }).optional(),
 });
@@ -191,6 +233,8 @@ export const PlayableStopSchema = z.strictObject({
     notes: z.array(text).max(3, 'use at most 3 notes').optional(),
     speakerAnchors: z.record(z.string(), AnchorSchema).optional(),
     places: scenePlaces,
+    /** v2.5 living scene: the people as separate figures who move with the story. */
+    stage: StageSchema.optional(),
   }),
   rewards: z.strictObject({
     stamp: z.strictObject({ icon: assetPath }),
@@ -212,6 +256,7 @@ export const OutlineStopSchema = z.strictObject({
     notes: z.array(z.string()).optional(),
     speakerAnchors: z.record(z.string(), AnchorSchema).optional(),
     places: scenePlaces,
+    stage: StageSchema.optional(),
   }),
   rewards: z.strictObject({
     stamp: z.strictObject({ icon: assetPath.nullable() }),
@@ -313,6 +358,9 @@ export type Skill = z.infer<typeof SkillSchema>;
 export type Line = z.infer<typeof LineSchema>;
 export type Chapter = z.infer<typeof ChapterSchema>;
 export type ScenePlace = z.infer<typeof ScenePlaceSchema>;
+export type Stage = z.infer<typeof StageSchema>;
+export type Actor = z.infer<typeof ActorSchema>;
+export type Move = z.infer<typeof MoveSchema>;
 export type Question = z.infer<typeof QuestionSchema>;
 export type QuestionType = Question['type'];
 export type Region = z.infer<typeof RegionSchema>;

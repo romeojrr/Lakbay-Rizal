@@ -35,6 +35,7 @@
     "comingSoonTitle": "Paparating ang nilalaman"
   },
   "stop": {
+    "inBubble": "▲ nagsasalita sa eksena",
     "chapter": "Kabanata {n} ng {total}",
     "next": "Susunod",
     "prev": "Bumalik",

@@ -61,6 +61,14 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
       warn(`${ch}.narration`, `has ${chapter.narration.length} paragraphs; use 1 to 3 (SRS §6.4b)`);
     }
     if (chapter.fact) source(`${ch}.fact.sourceId`, chapter.fact.sourceId);
+    const actors = stop.scene.stage?.actors;
+    const checkMoves = (where: string, moves: Record<string, unknown> | undefined) => {
+      for (const id of Object.keys(moves ?? {})) {
+        if (!actors?.[id]) error(`${where}.stage`, `"${id}" is not in scene.stage.actors`);
+      }
+    };
+    checkMoves(ch, chapter.stage);
+    chapter.lines.forEach((line, li) => checkMoves(`${ch}.lines[${li}]`, line.stage));
     if (chapter.narrationScenes) {
       if (chapter.narrationScenes.length > chapter.narration.length) {
         error(`${ch}.narrationScenes`, 'has more entries than narration paragraphs');
