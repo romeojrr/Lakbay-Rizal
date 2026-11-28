@@ -59,9 +59,7 @@ export default function ClusterPin({
         {allLocked && <LockIcon width={12} height={12} />}
       </span>{' '}
       {/* The space keeps the visible text "2 Paris" matching the name "2 Paris stops". */}
-      <span className={`pixel ${styles.label}`}>
-        {hidePlace ? t('status.locked') : place}
-      </span>
+      <span className={`pixel ${styles.label}`}>{hidePlace ? t('status.locked') : place}</span>
     </button>
   );
 }

@@ -85,7 +85,9 @@ export default function PassportPage() {
         >
           <div className={styles.fill} style={{ width: `${percent}%` }} />
         </div>
-        <h2 id="passport-themes" className={styles.subtitle}>{t('passport.themeBadges')}</h2>
+        <h2 id="passport-themes" className={styles.subtitle}>
+          {t('passport.themeBadges')}
+        </h2>
         <ul className={styles.badges} aria-labelledby="passport-themes">
           {THEMES.map((theme) => (
             <ThemeBadge key={theme} theme={theme} {...themes[theme]} />

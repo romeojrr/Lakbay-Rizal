@@ -102,7 +102,11 @@ test('returning players can continue or confirm a Story restart', async ({ page 
   await restart.click();
   await dialog.getByRole('button', { name: 'Restart', exact: true }).click();
   await expect(page).toHaveURL(/\/region\/philippines$/);
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('lakbay-rizal:v1')!));
+  const saved = await page.evaluate(() => {
+    const stored = localStorage.getItem('lakbay-rizal:v1');
+    if (stored === null) throw new Error('Story progress was not saved after restarting.');
+    return JSON.parse(stored);
+  });
   expect(saved.state.story).toEqual({ visited: [], completed: [] });
   expect(saved.state.stamps).toEqual([]);
   expect(saved.state.completed).toContain('ust-1877');
