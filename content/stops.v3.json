@@ -424,7 +424,7 @@
        ],
        "x": 61.2,
        "y": 96.8,
-       "faces": "right"
+       "faces": "left"
       },
       "jose-child": {
        "sprite": "/assets/scenes/actors/calamba_1861_jose.png",
@@ -439,7 +439,7 @@
        ],
        "x": 69.8,
        "y": 96.8,
-       "faces": "right"
+       "faces": "left"
       }
      }
     }
@@ -703,7 +703,8 @@
      "stage": {
       "jose-child": {
        "x": 69.8,
-       "back": false
+       "back": false,
+       "face": "left"
       },
       "teodora": {
        "face": "right"
@@ -743,7 +744,8 @@
      "stage": {
       "jose-child": {
        "x": 69.8,
-       "back": false
+       "back": false,
+       "face": "left"
       },
       "teodora": {
        "face": "right"
@@ -815,7 +817,8 @@
      "stage": {
       "jose-child": {
        "x": 69.8,
-       "back": false
+       "back": false,
+       "face": "left"
       },
       "teodora": {
        "face": "right"
@@ -887,6 +890,68 @@
       "label": "Laguna de Bay",
       "alt": "José at the steamer's rail beside Arturo Camps, his father's friend, as Calamba's shore and Mount Makiling come into view across Laguna de Bay, a boat rowing out to meet them",
       "year": 1870
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/binan_1869_plate.png",
+     "actors": {
+      "justiniano": {
+       "sprite": "/assets/scenes/actors/binan-1869_justiniano.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 17.97,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/binan-1869_justiniano_walk1.png",
+        "/assets/scenes/actors/binan-1869_justiniano_walk2.png"
+       ],
+       "face": "right"
+      },
+      "extra-2": {
+       "sprite": "/assets/scenes/actors/binan-1869_extra-2.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 29.95,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/binan-1869_extra-2_walk1.png",
+        "/assets/scenes/actors/binan-1869_extra-2_walk2.png"
+       ]
+      },
+      "jose-boy": {
+       "sprite": "/assets/scenes/actors/binan-1869_jose-boy.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 38.28,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/binan-1869_jose-boy_walk1.png",
+        "/assets/scenes/actors/binan-1869_jose-boy_walk2.png"
+       ]
+      },
+      "extra-4": {
+       "sprite": "/assets/scenes/actors/binan-1869_extra-4.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 46.09,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/binan-1869_extra-4_walk1.png",
+        "/assets/scenes/actors/binan-1869_extra-4_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -1300,6 +1365,35 @@
       "label": "His first class",
       "alt": "Father José Bech, a Jesuit in a black cassock, with young José and his classmates in their white coats in an Ateneo classroom: a blackboard, a crucifix, two banners for the class's rival \"empires\", benches and capiz windows"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/intramuros_1872_plate.png",
+     "actors": {
+      "jesuit": {
+       "sprite": "/assets/scenes/actors/ateneo-1872_jesuit.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 37.24,
+       "y": 97.22,
+       "faces": "left"
+      },
+      "jose-boy": {
+       "sprite": "/assets/scenes/actors/ateneo-1872_jose-boy.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 45.57,
+       "y": 97.69,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/ateneo-1872_jose-boy_walk1.png",
+        "/assets/scenes/actors/ateneo-1872_jose-boy_walk2.png"
+       ]
+      }
+     }
     }
    },
    "dialogue": {
@@ -1675,6 +1769,36 @@
       "alt": "Rizal at the rail of the steamer in Manila Bay before dawn, the low city and its church towers dark against the first light",
       "year": 1882
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/ust_1879_plate.png",
+     "actors": {
+      "rizal-young": {
+       "sprite": "/assets/scenes/actors/ust-1877_rizal-young.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 43.49,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/ust-1877_rizal-young_walk1.png",
+        "/assets/scenes/actors/ust-1877_rizal-young_walk2.png"
+       ],
+       "face": "right"
+      },
+      "dominican": {
+       "sprite": "/assets/scenes/actors/ust-1877_dominican.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 55.99,
+       "y": 97.22,
+       "faces": "left"
+      }
+     }
     }
    },
    "dialogue": {
@@ -2011,7 +2135,13 @@
        "speaker": "rizal-young",
        "text": "Then I leave quietly, and I come back useful.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "rizal-young": {
+         "x": 30,
+         "face": "left"
+        }
+       }
       }
      ]
     }
@@ -2064,6 +2194,40 @@
       "image": "/assets/scenes/story_chateaudif_1882.png",
       "label": "Château d'If",
       "alt": "Rizal on the rocks of the Château d'If, the island prison off Marseille: a square stone castle with round towers inside ramparts, with the hills of Marseille and Notre-Dame de la Garde behind"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/barcelona_1882_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/barcelona-1882_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 33.59,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/barcelona-1882_rizal_walk1.png",
+        "/assets/scenes/actors/barcelona-1882_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "gentleman": {
+       "sprite": "/assets/scenes/actors/barcelona-1882_gentleman.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 42.97,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/barcelona-1882_gentleman_walk1.png",
+        "/assets/scenes/actors/barcelona-1882_gentleman_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -2440,6 +2604,49 @@
       "label": "The banquet for Luna and Hidalgo",
       "alt": "Rizal, a page in his hand, gives the main speech at the banquet for the painters Juan Luna and Félix Resurrección Hidalgo, in a red dining room with gilt mirrors, a chandelier and a long table laid with glasses and candelabra"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/madrid_1882_plate.png",
+     "actors": {
+      "extra-1": {
+       "sprite": "/assets/scenes/actors/madrid-1882_extra-1.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 32.55,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/madrid-1882_extra-1_walk1.png",
+        "/assets/scenes/actors/madrid-1882_extra-1_walk2.png"
+       ]
+      },
+      "rizal": {
+       "sprite": "/assets/scenes/actors/madrid-1882_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 52.86,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/madrid-1882_rizal_walk1.png",
+        "/assets/scenes/actors/madrid-1882_rizal_walk2.png"
+       ]
+      },
+      "extra-3": {
+       "sprite": "/assets/scenes/actors/madrid-1882_extra-3.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 67.97,
+       "y": 97.22,
+       "faces": "left"
+      }
+     }
     }
    },
    "dialogue": {
@@ -2798,6 +3005,40 @@
       "image": "/assets/scenes/story_lunastudio_1885.png",
       "label": "Juan Luna's studio",
       "alt": "Juan Luna stands by his great canvas while Rizal poses for him on the model's platform, in Luna's Paris studio with its slanted north window and fencing foils and masks on the wall"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/paris_1885_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/paris-1885_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 37.24,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/paris-1885_rizal_walk1.png",
+        "/assets/scenes/actors/paris-1885_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "de-wecker": {
+       "sprite": "/assets/scenes/actors/paris-1885_de-wecker.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 46.61,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/paris-1885_de-wecker_walk1.png",
+        "/assets/scenes/actors/paris-1885_de-wecker_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -3168,6 +3409,25 @@
       "label": "University Eye Hospital",
       "alt": "Rizal in a ward of the University Eye Hospital in Heidelberg: iron beds with white sheets under tall windows on the wooded hills"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/heidelberg_1886_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/heidelberg-1886_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 43.49,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/heidelberg-1886_rizal_walk1.png",
+        "/assets/scenes/actors/heidelberg-1886_rizal_walk2.png"
+       ]
+      }
+     }
     }
    },
    "dialogue": {
@@ -3529,6 +3789,40 @@
       "label": "Writing in the vicarage",
       "alt": "Rizal in shirtsleeves holds a page of the Noli beside his writing table in the timber-framed vicarage at Wilhelmsfeld, a bookcase on one side and spring hills and woods outside the window"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/wilhelmsfeld_1886_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/wilhelmsfeld-1886_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 40.89,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/wilhelmsfeld-1886_rizal_walk1.png",
+        "/assets/scenes/actors/wilhelmsfeld-1886_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "ullmer": {
+       "sprite": "/assets/scenes/actors/wilhelmsfeld-1886_ullmer.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 51.3,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/wilhelmsfeld-1886_ullmer_walk1.png",
+        "/assets/scenes/actors/wilhelmsfeld-1886_ullmer_walk2.png"
+       ]
+      }
+     }
     }
    },
    "dialogue": {
@@ -3834,7 +4128,12 @@
        "speaker": "rizal",
        "text": "I will remember these hills whenever I need quiet.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "rizal": {
+         "x": 28
+        }
+       }
       }
      ],
      "fact": {
@@ -3877,6 +4176,25 @@
       "image": "/assets/scenes/story_dresden_1886.png",
       "label": "Dresden",
       "alt": "Rizal in an overcoat on the bank of the Elbe facing Dresden: the long stone Augustus Bridge, the tower of the Catholic court church, the great dome of the Frauenkirche and the old town"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/leipzig_1886_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/leipzig-1886_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 69.53,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/leipzig-1886_rizal_walk1.png",
+        "/assets/scenes/actors/leipzig-1886_rizal_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -4246,6 +4564,54 @@
       "alt": "Rizal in shirtsleeves with a page of his manuscript in his cheap Berlin room in winter: a tall tiled stove, a small table with piles of manuscript, an inkwell and a candle stub, a narrow iron bed, and snow on the roofs outside",
       "year": null
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/berlin_1887_plate.png",
+     "actors": {
+      "extra-1": {
+       "sprite": "/assets/scenes/actors/berlin-1887_extra-1.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 62.76,
+       "y": 94.44,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/berlin-1887_extra-1_walk1.png",
+        "/assets/scenes/actors/berlin-1887_extra-1_walk2.png"
+       ]
+      },
+      "rizal": {
+       "sprite": "/assets/scenes/actors/berlin-1887_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 26.82,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/berlin-1887_rizal_walk1.png",
+        "/assets/scenes/actors/berlin-1887_rizal_walk2.png"
+       ]
+      },
+      "viola": {
+       "sprite": "/assets/scenes/actors/berlin-1887_viola.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 36.72,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/berlin-1887_viola_walk1.png",
+        "/assets/scenes/actors/berlin-1887_viola_walk2.png"
+       ],
+       "face": "right"
+      }
+     }
     }
    },
    "dialogue": {
@@ -4530,7 +4896,12 @@
        "speaker": "viola",
        "text": "Then I will lend it to you. Print it.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "viola": {
+         "x": 34
+        }
+       }
       }
      ],
      "fact": {
@@ -4612,6 +4983,55 @@
       "image": "/assets/scenes/story_rome_1887.png",
       "label": "Rome",
       "alt": "Rizal before the Colosseum in Rome, its outer wall standing four storeys high on one side and broken away on the other, with umbrella pines around it"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/leitmeritz_1887_plate.png",
+     "actors": {
+      "viola": {
+       "sprite": "/assets/scenes/actors/leitmeritz-1887_viola.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 29.43,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/leitmeritz-1887_viola_walk1.png",
+        "/assets/scenes/actors/leitmeritz-1887_viola_walk2.png"
+       ],
+       "face": "right"
+      },
+      "rizal": {
+       "sprite": "/assets/scenes/actors/leitmeritz-1887_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 40.36,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/leitmeritz-1887_rizal_walk1.png",
+        "/assets/scenes/actors/leitmeritz-1887_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "blumentritt": {
+       "sprite": "/assets/scenes/actors/leitmeritz-1887_blumentritt.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 51.3,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/leitmeritz-1887_blumentritt_walk1.png",
+        "/assets/scenes/actors/leitmeritz-1887_blumentritt_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -4844,7 +5264,12 @@
        "speaker": "blumentritt",
        "text": "Herr Doktor Rizal! At last. You look just like your drawing.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "blumentritt": {
+         "x": 49
+        }
+       }
       },
       {
        "speaker": "rizal",
@@ -4852,7 +5277,12 @@
        "mood": "happy",
        "onScene": true
       }
-     ]
+     ],
+     "stage": {
+      "blumentritt": {
+       "x": 60
+      }
+     }
     },
     {
      "id": "c2",
@@ -4994,6 +5424,50 @@
       "image": "/assets/scenes/makiling_1887.png",
       "label": "Mount Makiling",
       "alt": "Rizal and his bodyguard, Lieutenant José Taviel de Andrade, on the forested summit of Mount Makiling above a sea of clouds, with Laguna de Bay far below"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/calamba_1887_plate.png",
+     "actors": {
+      "extra-1": {
+       "sprite": "/assets/scenes/actors/calamba-1887_extra-1.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 81.51,
+       "y": 95.83,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/calamba-1887_extra-1_walk1.png",
+        "/assets/scenes/actors/calamba-1887_extra-1_walk2.png"
+       ]
+      },
+      "teodora-older": {
+       "sprite": "/assets/scenes/actors/calamba-1887_teodora-older.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 35.16,
+       "y": 97.22,
+       "faces": "left",
+       "face": "right"
+      },
+      "rizal": {
+       "sprite": "/assets/scenes/actors/calamba-1887_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 44.01,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/calamba-1887_rizal_walk1.png",
+        "/assets/scenes/actors/calamba-1887_rizal_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -5222,7 +5696,12 @@
        "speaker": "rizal",
        "text": "Sit by the window, Inay. Let me look at your eyes in the light.",
        "mood": "neutral",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "rizal": {
+         "x": 42
+        }
+       }
       }
      ]
     },
@@ -5351,6 +5830,36 @@
       "image": "/assets/scenes/story_deck_1888.png",
       "label": "Aboard the Belgic",
       "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open Pacific beyond"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/tokyo_1888_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/japan-1888_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 45.05,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/japan-1888_rizal_walk1.png",
+        "/assets/scenes/actors/japan-1888_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "seiko": {
+       "sprite": "/assets/scenes/actors/japan-1888_seiko.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 54.95,
+       "y": 97.22,
+       "faces": "left"
+      }
      }
     }
    },
@@ -5684,7 +6193,12 @@
        "speaker": "rizal",
        "text": "Sayonara, Japan. I leave you with sadness.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "rizal": {
+         "x": 30
+        }
+       }
       }
      ],
      "fact": {
@@ -5737,6 +6251,25 @@
       "image": "/assets/scenes/story_deck_1888.png",
       "label": "Aboard the City of Rome",
       "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open Atlantic beyond"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/usa_1888_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/usa-1888_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 51.82,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/usa-1888_rizal_walk1.png",
+        "/assets/scenes/actors/usa-1888_rizal_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -6085,6 +6618,26 @@
       "image": "/assets/scenes/story_chalcot_1888.png",
       "label": "Chalcot Crescent",
       "alt": "Rizal in an overcoat on Chalcot Crescent in Primrose Hill, London: a terrace of tall stucco houses with sash windows, chimney pots, iron railings and a gas lamp under a grey sky"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/london_1888_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/london-1888_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 51.3,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/london-1888_rizal_walk1.png",
+        "/assets/scenes/actors/london-1888_rizal_walk2.png"
+       ],
+       "face": "right"
+      }
      }
     }
    },
@@ -6449,6 +7002,40 @@
       "label": "Fencing at Juan Luna's",
       "alt": "Rizal and Nellie Boustead cross foils in Juan Luna's house in Paris, Luna looking on, with paintings on the walls and a rack of foils by the window"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/paris_1889_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/paris-1889_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 43.49,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/paris-1889_rizal_walk1.png",
+        "/assets/scenes/actors/paris-1889_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "luna": {
+       "sprite": "/assets/scenes/actors/paris-1889_luna.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 53.39,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/paris-1889_luna_walk1.png",
+        "/assets/scenes/actors/paris-1889_luna_walk2.png"
+       ]
+      }
+     }
     }
    },
    "dialogue": {
@@ -6793,6 +7380,26 @@
       "year": null,
       "label": "Calamba, after the evictions",
       "alt": "Calamba after the evictions of 1890 and 1891: the posts of houses torn down, a broken stone wall with an empty doorway, heaps of thatch and scattered roof tiles, cane fields and Mount Makiling under a grey sky; no one is left"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/brussels_1890_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/brussels-1890_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 40.36,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/brussels-1890_rizal_walk1.png",
+        "/assets/scenes/actors/brussels-1890_rizal_walk2.png"
+       ],
+       "face": "right"
+      }
      }
     }
    },
@@ -7141,6 +7748,36 @@
       "label": "The Villa Eliada",
       "alt": "Rizal holds the last page of El Filibusterismo in a quiet room of the Villa Eliada, his manuscript and a lamp on the desk, the grey Atlantic breaking outside the tall window"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/biarritz_1891_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/biarritz-1891_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 37.76,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/biarritz-1891_rizal_walk1.png",
+        "/assets/scenes/actors/biarritz-1891_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "nellie": {
+       "sprite": "/assets/scenes/actors/biarritz-1891_nellie.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 47.66,
+       "y": 97.22,
+       "faces": "left"
+      }
+     }
     }
    },
    "dialogue": {
@@ -7481,6 +8118,40 @@
       "label": "Aboard the Melbourne",
       "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open sea beyond"
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/ghent_1891_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/ghent-1891_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 55.47,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/ghent-1891_rizal_walk1.png",
+        "/assets/scenes/actors/ghent-1891_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "printer": {
+       "sprite": "/assets/scenes/actors/ghent-1891_printer.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 65.36,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/ghent-1891_printer_walk1.png",
+        "/assets/scenes/actors/ghent-1891_printer_walk2.png"
+       ]
+      }
+     }
     }
    },
    "dialogue": {
@@ -7790,7 +8461,12 @@
        "speaker": "rizal",
        "text": "Europe has given me all it can. My work now is closer to home.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "rizal": {
+         "x": 44
+        }
+       }
       }
      ]
     }
@@ -7834,6 +8510,36 @@
       "label": "Sandakan, Borneo",
       "alt": "Rizal in a light suit and straw hat on a plank jetty at Sandakan, British North Borneo: houses on stilts over the bay, white buildings on the slope and steep forested hills behind",
       "year": 1892
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/hongkong_1891_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/hongkong-1891_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 62.24,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/hongkong-1891_rizal_walk1.png",
+        "/assets/scenes/actors/hongkong-1891_rizal_walk2.png"
+       ],
+       "face": "right"
+      },
+      "teodora-older": {
+       "sprite": "/assets/scenes/actors/hongkong-1891_teodora-older.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 72.14,
+       "y": 97.22,
+       "faces": "left"
+      }
      }
     }
    },
@@ -8111,7 +8817,12 @@
        "speaker": "rizal",
        "text": "That is all I studied for, Inay. All of it.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "stage": {
+        "rizal": {
+         "x": 65
+        }
+       }
       }
      ],
      "fact": {
@@ -8224,6 +8935,83 @@
       "image": "/assets/scenes/malacanang_1887.png",
       "label": "Malacañang Palace",
       "alt": "Rizal in front of Malacañang Palace, the Governor-General's residence on the bank of the Pasig River: a long two-storey house with a stone arcade below, capiz windows above, a tiled roof and the Spanish flag"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/tondo_1892_plate.png",
+     "actors": {
+      "extra-1": {
+       "sprite": "/assets/scenes/actors/manila-1892_extra-1.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 21.09,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/manila-1892_extra-1_walk1.png",
+        "/assets/scenes/actors/manila-1892_extra-1_walk2.png"
+       ],
+       "face": "right"
+      },
+      "extra-2": {
+       "sprite": "/assets/scenes/actors/manila-1892_extra-2.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 32.55,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/manila-1892_extra-2_walk1.png",
+        "/assets/scenes/actors/manila-1892_extra-2_walk2.png"
+       ],
+       "face": "right"
+      },
+      "rizal": {
+       "sprite": "/assets/scenes/actors/manila-1892_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 49.22,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/manila-1892_rizal_walk1.png",
+        "/assets/scenes/actors/manila-1892_rizal_walk2.png"
+       ]
+      },
+      "member": {
+       "sprite": "/assets/scenes/actors/manila-1892_member.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 70.05,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/manila-1892_member_walk1.png",
+        "/assets/scenes/actors/manila-1892_member_walk2.png"
+       ]
+      },
+      "extra-5": {
+       "sprite": "/assets/scenes/actors/manila-1892_extra-5.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 81.51,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/manila-1892_extra-5_walk1.png",
+        "/assets/scenes/actors/manila-1892_extra-5_walk2.png"
+       ]
+      }
      }
     }
    },
@@ -8590,6 +9378,68 @@
       "alt": "Rizal and Father Sánchez beside the raised map of Mindanao they built in the town plaza of Dapitan",
       "year": null
      }
+    },
+    "stage": {
+     "plate": "/assets/scenes/dapitan_1893_plate.png",
+     "actors": {
+      "rizal-dapitan": {
+       "sprite": "/assets/scenes/actors/dapitan-1892_rizal-dapitan.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 31.51,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/dapitan-1892_rizal-dapitan_walk1.png",
+        "/assets/scenes/actors/dapitan-1892_rizal-dapitan_walk2.png"
+       ],
+       "face": "right"
+      },
+      "extra-2": {
+       "sprite": "/assets/scenes/actors/dapitan-1892_extra-2.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 45.57,
+       "y": 97.69,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/dapitan-1892_extra-2_walk1.png",
+        "/assets/scenes/actors/dapitan-1892_extra-2_walk2.png"
+       ]
+      },
+      "pupil": {
+       "sprite": "/assets/scenes/actors/dapitan-1892_pupil.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 52.34,
+       "y": 97.69,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/dapitan-1892_pupil_walk1.png",
+        "/assets/scenes/actors/dapitan-1892_pupil_walk2.png"
+       ]
+      },
+      "extra-4": {
+       "sprite": "/assets/scenes/actors/dapitan-1892_extra-4.png",
+       "size": [
+        30,
+        64
+       ],
+       "x": 59.11,
+       "y": 97.69,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/dapitan-1892_extra-4_walk1.png",
+        "/assets/scenes/actors/dapitan-1892_extra-4_walk2.png"
+       ]
+      }
+     }
     }
    },
    "dialogue": {
@@ -8954,6 +9804,26 @@
       "image": "/assets/scenes/story_chapel_1896.png",
       "label": "The prison chapel",
       "alt": "Rizal in the chapel of Fort Santiago on his last night: a stone room lit by two candles on the altar under a crucifix, a barred window on the night, and a small table with papers and a little cooking stove"
+     }
+    },
+    "stage": {
+     "plate": "/assets/scenes/fortsantiago_1896_plate.png",
+     "actors": {
+      "rizal": {
+       "sprite": "/assets/scenes/actors/fortsantiago-1896_rizal.png",
+       "size": [
+        34,
+        78
+       ],
+       "x": 46.09,
+       "y": 97.22,
+       "faces": "left",
+       "walk": [
+        "/assets/scenes/actors/fortsantiago-1896_rizal_walk1.png",
+        "/assets/scenes/actors/fortsantiago-1896_rizal_walk2.png"
+       ],
+       "face": "right"
+      }
      }
     }
    },

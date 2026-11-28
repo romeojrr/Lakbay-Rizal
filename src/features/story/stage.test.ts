@@ -64,9 +64,65 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
     }
   });
 
+  it('the speaker turns to the person they talk to, and that person turns back', () => {
+    // Chapter 3: she (x 61.2) reads to José (x 69.8, on her right).
+    const reading = stageAt(stage, calamba.chapters, steps, lineStep(2, 0));
+    expect(reading.teodora?.face).toBe('right');
+    expect(reading['jose-child']?.face).toBe('left');
+    // A line's own direction wins: at "come and look" both look toward Makiling.
+    const look = stageAt(stage, calamba.chapters, steps, lineStep(0, 0));
+    expect(look.teodora?.face).toBe('right');
+    // Someone turned away stays turned away.
+    const away = stageAt(stage, calamba.chapters, steps, lineStep(3, 1));
+    expect(away['jose-child']?.back).toBe(true);
+  });
+
+  it('a bubble beside a taller person does not rise when it does not cover them', () => {
+    // Chapter 3: José (x 66.5) speaks beside his mother (x 61.2): it opens right, over nobody.
+    const state = stageAt(stage, calamba.chapters, steps, lineStep(2, 1));
+    const jose = stage.actors['jose-child'];
+    const now = state['jose-child'];
+    if (!jose || !now) throw new Error('no José');
+    expect(bubblePlace(stage, state, 'jose-child')).toEqual({
+      opensLeft: false,
+      bottom: headOf(jose, now).y - 1.5,
+    });
+  });
+
   it("a walk takes about a child's pace, never too fast or too slow", () => {
     expect(walkMs(1)).toBe(400);
     expect(walkMs(16)).toBe(1760);
     expect(walkMs(-50)).toBe(2200);
   });
+});
+
+describe('living scenes in every stop', () => {
+  const staged = realContent().stops.filter((s) => s.scene.stage);
+
+  it('every stop but the last has a stage', () => {
+    expect(staged.length).toBe(realContent().stops.length - 1);
+  });
+
+  for (const stop of staged) {
+    const stopStage = stop.scene.stage;
+    if (!stopStage) continue;
+    const stopSteps = buildSteps(stop.chapters);
+
+    it(`${stop.id}: every speaker on the scene stands on the stage, and extras never turn`, () => {
+      for (const chapter of stop.chapters) {
+        for (const line of chapter.lines) {
+          if (line.onScene) expect(stopStage.actors[line.speaker], line.speaker).toBeDefined();
+        }
+      }
+      stopSteps.forEach((_, i) => {
+        const state = stageAt(stopStage, stop.chapters, stopSteps, i);
+        for (const [id, actor] of Object.entries(stopStage.actors)) {
+          if (id.startsWith('extra-')) expect(state[id]?.face).toBe(actor.face ?? actor.faces);
+          const x = state[id]?.x ?? -1;
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(100);
+        }
+      });
+    });
+  }
 });

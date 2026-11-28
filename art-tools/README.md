@@ -38,6 +38,14 @@ Each writes `out/scene_<name>.png` (ship it as `assets/scenes/story_<name>.png`)
 ```
 Each writes `out/scene_<name>.png` (ship this) and `out/prev_<name>.png` (3× preview to look at). The v2.1 scripts also print each speaker's anchor (`{'rizal': {'x': 43.5, 'y': 58}}`); copy it into the stop's `scene.speakerAnchors`. Shipped file names are listed in SRS §7.8 (for example `scene_binan.py` → `assets/scenes/binan_1869.png`).
 
+### Living scenes (v2.5)
+`python3 export_stage.py` (or `python3 export_stage.py ust-1877` for one stop) splits each stop's scene into a background plate and its people. It runs the scene script twice, once as usual and once with the people and their feet shadows left out. Then it checks that plate + people gives back the shipped picture pixel for pixel (except under those shadows), and that each figure draws again exactly from its `chars.*` call. Only then does it write:
+- `out/stage/<scene>_plate.png` (ship to `assets/scenes/`);
+- `out/stage/actors/<stop>_<speaker>.png`, plus `_walk1` / `_walk2` leg frames for figures in trousers (ship to `assets/scenes/actors/`);
+- `out/stage/manifest.json`: each stop's `scene.stage` (plate, positions, sizes, facing).
+
+Figures are matched to speakers through `scene.speakerAnchors`; the others become `extra-1`, `extra-2`, … (nobody turns to them). Every `chars.*` figure looks a little to the left as drawn, so actors have `faces: "left"`, and a figure the scene mirrored gets `face: "right"`. `chars.man(stride=1|2)` and `chars.child(stride=1|2, back=True)` draw the walking frames and the back view. Stage directions (walk to x, face, turn away, a pose) go in the content (`chapters[].stage`, `lines[].stage`), taken only from what the line says.
+
 `kit2.py` holds the shared v2.1 parts: `place()` (paste a sprite by its feet, return its anchor), bookshelf, table, chair, oil lamp, water with reflections, rain, falling petals or snow, European windows.
 
 ## Characters

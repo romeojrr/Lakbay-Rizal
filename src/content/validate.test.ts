@@ -199,11 +199,34 @@ describe('validateContent — cross-file rules (SRS §6.2)', () => {
 });
 
 describe('validateContent — assets', () => {
-  const realSize = (path: string): AssetInfo => {
-    // v2.5 living scene figures: Teodora 34 × 78, the young José 24 × 48.
-    if (path.includes('/scenes/actors/')) {
-      return path.includes('teodora') ? { width: 34, height: 78 } : { width: 24, height: 48 };
+  // v2.5 living scene figures: each frame is the size its actor says (the build's own check,
+  // scripts/validate-content.ts, reads the real files).
+  const actorSizes = new Map<string, AssetInfo>();
+  interface RawActor {
+    sprite: string;
+    back?: string;
+    walk?: string[];
+    poses?: Record<string, string>;
+    size: [number, number];
+  }
+  for (const stop of rawContent().stops as {
+    scene?: { stage?: { actors: Record<string, RawActor> } };
+  }[]) {
+    for (const actor of Object.values(stop.scene?.stage?.actors ?? {})) {
+      const [width, height] = actor.size;
+      const frames = [
+        actor.sprite,
+        actor.back,
+        ...(actor.walk ?? []),
+        ...Object.values(actor.poses ?? {}),
+      ];
+      for (const frame of frames)
+        if (typeof frame === 'string') actorSizes.set(frame, { width, height });
     }
+  }
+  const realSize = (path: string): AssetInfo => {
+    const actorSize = actorSizes.get(path);
+    if (actorSize) return actorSize;
     if (path.includes('/scenes/')) return { width: 384, height: 216 };
     if (path.includes('/icons/')) return { width: 26, height: 26 };
     if (path.endsWith('manila_laguna_inset.png')) return { width: 176, height: 176 };

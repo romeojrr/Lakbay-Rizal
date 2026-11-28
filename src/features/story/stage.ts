@@ -31,6 +31,36 @@ const apply = (state: StageState, moves: Record<string, Move> | undefined) => {
   }
 };
 
+/** Passers-by, pupils and other figures with no lines are `extra-…`: nobody turns to them. */
+const isNamed = (id: string) => !id.startsWith('extra-');
+
+/** A direction that decides which way someone looks. */
+const setsLook = (move: Move | undefined) =>
+  move !== undefined &&
+  (move.face !== undefined || move.back !== undefined || move.pose !== undefined);
+
+/**
+ * Owner, 2026-11-28: whoever speaks turns to the nearest other named person, and that person
+ * turns back to them. A line's own direction (face, turn away, gesture) wins, and someone turned
+ * away stays turned away. A speaker alone in the scene keeps facing the way they were drawn.
+ */
+function turnToListener(state: StageState, line: Chapter['lines'][number]) {
+  const me = state[line.speaker];
+  if (!line.onScene || !me || me.back || setsLook(line.stage?.[line.speaker])) return;
+  let listener: string | undefined;
+  for (const [id, other] of Object.entries(state)) {
+    if (id === line.speaker || !isNamed(id)) continue;
+    const best = listener ? state[listener] : undefined;
+    if (!best || Math.abs(other.x - me.x) < Math.abs(best.x - me.x)) listener = id;
+  }
+  const other = listener ? state[listener] : undefined;
+  if (!listener || !other || other.x === me.x) return;
+  me.face = other.x > me.x ? 'right' : 'left';
+  if (!other.back && !setsLook(line.stage?.[listener])) {
+    other.face = other.x > me.x ? 'left' : 'right';
+  }
+}
+
 /** Where everyone stands at step `index` (the moves of every step up to it, in order). */
 export function stageAt(
   stage: Stage,
@@ -47,7 +77,12 @@ export function stageAt(
     for (const actor of Object.values(state)) delete actor.pose;
     const chapter = chapters[step.chapter];
     if (step.kind === 'title') apply(state, chapter?.stage);
-    else if (step.kind === 'line') apply(state, chapter?.lines[step.line]?.stage);
+    else if (step.kind === 'line') {
+      const line = chapter?.lines[step.line];
+      if (!line) continue;
+      apply(state, line.stage);
+      turnToListener(state, line);
+    }
   }
   return state;
 }
@@ -66,10 +101,16 @@ export function headOf(actor: Actor, state: ActorState): { x: number; y: number 
   return { x: state.x, y: actor.y - (actor.size[1] / SCENE_H) * 100 };
 }
 
+/** About how wide a bubble is, and how far its tail sits from its edge, in % of the scene. */
+const BUBBLE_SPAN = 24;
+const BUBBLE_NIB = 1.7;
+const GAP = 1.5;
+
 /**
- * Where a speech bubble goes (owner, 2026-11-28): just above the speaker's head, opening toward
- * the side away from the nearest other person, so it does not cover them. If that side has no
- * room (the speaker is near the edge), it opens the other way and sits above the other heads.
+ * Where a speech bubble goes (owner, 2026-11-28): just above the speaker's head, on the side
+ * where it covers nobody (preferring the side away from the nearest person). If both sides
+ * would cover someone, it takes the side with fewer and rises above their heads. A side with no
+ * room (the speaker is near the edge) is used only if neither side has room.
  * `bottom` is the bubble's lower edge in % of the scene from the top.
  */
 export function bubblePlace(
@@ -81,17 +122,36 @@ export function bubblePlace(
   const now = state[speaker];
   if (!me || !now) return { opensLeft: false, bottom: 50 };
   const head = headOf(me, now);
-  let nearest: { x: number; y: number } | null = null;
+  const others: { x: number; y: number; half: number }[] = [];
   for (const [id, actor] of Object.entries(stage.actors)) {
     const other = state[id];
     if (id === speaker || !other) continue;
-    const h = headOf(actor, other);
-    if (!nearest || Math.abs(h.x - head.x) < Math.abs(nearest.x - head.x)) nearest = h;
+    // A head (with hair or hat) is about 60 % of the figure's frame width.
+    others.push({ ...headOf(actor, other), half: (actor.size[0] / SCENE_W) * 50 * 0.6 });
   }
-  const away = nearest ? nearest.x > head.x : head.x > 55; // open left, away from them
-  const fits = away ? head.x >= 22 : head.x <= 78;
-  const opensLeft = fits ? away : !away;
-  const towardOther = nearest !== null && (opensLeft ? nearest.x < head.x : nearest.x > head.x);
-  const bottom = towardOther && nearest ? Math.min(head.y, nearest.y) - 1.5 : head.y - 1.5;
+  const nearest = others.reduce<(typeof others)[number] | undefined>(
+    (best, o) => (!best || Math.abs(o.x - head.x) < Math.abs(best.x - head.x) ? o : best),
+    undefined,
+  );
+  const preferLeft = nearest ? nearest.x > head.x : head.x > 55;
+  const fits = (left: boolean) => (left ? head.x >= 22 : head.x <= 78);
+  // The heads a bubble on that side would cover: inside its span and taller than its bottom.
+  const covered = (left: boolean) => {
+    const from = left ? head.x + BUBBLE_NIB - BUBBLE_SPAN : head.x - BUBBLE_NIB;
+    const to = from + BUBBLE_SPAN;
+    return others.filter((o) => o.x + o.half > from && o.x - o.half < to && o.y < head.y - GAP);
+  };
+  let sides = [preferLeft, !preferLeft].filter(fits);
+  if (sides.length === 0) sides = [preferLeft, !preferLeft];
+  let opensLeft = sides[0] ?? preferLeft;
+  let under = covered(opensLeft);
+  for (const side of sides.slice(1)) {
+    const c = covered(side);
+    if (c.length < under.length) {
+      opensLeft = side;
+      under = c;
+    }
+  }
+  const bottom = Math.min(head.y, ...under.map((o) => o.y)) - GAP;
   return { opensLeft, bottom };
 }

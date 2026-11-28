@@ -52,7 +52,9 @@ def _face(c, sk, hr, x, y, mustache=False, female=False, beard=False):
 
 def man(skin='rizal', hair='#1E1A22', hair_style='side', mustache=True, coat='sack', coat_col='#2E3346',
         vest_col='#3B3E50', trousers='#3A3A44', shirt='#ECE6D8', tie='bow', hat=None, hat_col='#2A2228',
-        apron=None, holding=None, shoes='#241C1C', beard=False, grade=None, cassock=False, cape=None, glasses=False):
+        apron=None, holding=None, shoes='#241C1C', beard=False, grade=None, cassock=False, cape=None, glasses=False,
+        stride=0):
+    """v2.5: stride 1 / 2 = the two walking frames (one leg forward, then the legs passing)."""
     W, H, oy = 34, 78, 8
     c = Canvas(W, H, grade=grade)
     y = lambda v: v + oy
@@ -65,7 +67,21 @@ def man(skin='rizal', hair='#1E1A22', hair_style='side', mustache=True, coat='sa
     ve = c.R('vest', vest_col)
 
     # legs + shoes
-    if not cassock:
+    if not cassock and stride == 1:  # mid-step: the near leg forward, the far leg behind
+        L = c.poly([(10, y(44)), (16, y(44)), (12, y(64)), (7, y(64))])
+        Rr = c.poly([(16, y(44)), (22, y(44)), (25, y(63)), (20, y(63))])
+        c.solid(L, tr, 3, sh=1)
+        c.solid(Rr, tr, 2, sh=1)
+        c.solid(c.poly([(4, y(64)), (12, y(64)), (12, y(67)), (4, y(67))]) | c.ell(3, y(64), 7, y(67)), sho, 2, hl=2)
+        c.solid(c.poly([(20, y(63)), (27, y(63)), (28, y(66)), (20, y(66))]), sho, 1, hl=1)
+    elif not cassock and stride == 2:  # the legs passing each other
+        L = c.poly([(11, y(44)), (16, y(44)), (15.5, y(64)), (11.5, y(64))])
+        Rr = c.poly([(16, y(44)), (21, y(44)), (20.5, y(63)), (16.5, y(63))])
+        c.solid(L, tr, 3, sh=1)
+        c.solid(Rr, tr, 2, sh=1)
+        c.solid(c.poly([(8, y(64)), (15.5, y(64)), (15.5, y(67)), (8, y(67))]) | c.ell(7, y(64), 11, y(67)), sho, 2, hl=2)
+        c.solid(c.poly([(16.5, y(63)), (22, y(63)), (23, y(66)), (16.5, y(66))]), sho, 1, hl=1)
+    elif not cassock:
         L = c.poly([(10, y(44)), (16, y(44)), (15.5, y(64)), (10.5, y(64))])
         Rr = c.poly([(16, y(44)), (22, y(44)), (21.5, y(64)), (16.5, y(64))])
         c.solid(L, tr, 3, sh=1)
@@ -402,12 +418,33 @@ def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade
     y = lambda v: v + oy
     sk = skin_ramp(c, skin); hr = c.R('hair', hair); sh = c.R('shirt', shirt); so = c.R('shorts', shorts)
     long_trousers = not barefoot
-    if long_trousers:
+    if long_trousers and stride == 1:
+        c.solid(c.poly([(9, y(36)), (14, y(36)), (11, y(53)), (6, y(53))]), so, 3, hl=1)
+        c.solid(c.poly([(15, y(36)), (20, y(36)), (23, y(52)), (18, y(52))]), so, 2)
+        shoe = c.R('shoes', '#261E1E')
+        c.solid(c.rect(4, y(53), 11, y(56)), shoe, 2, hl=1); c.solid(c.rect(18, y(52), 24, y(55)), shoe, 1)
+    elif long_trousers and stride == 2:
+        c.solid(c.poly([(10, y(36)), (14, y(36)), (14, y(53)), (10.5, y(53))]), so, 3, hl=1)
+        c.solid(c.poly([(15, y(36)), (19, y(36)), (18.5, y(52)), (15, y(52))]), so, 2)
+        shoe = c.R('shoes', '#261E1E')
+        c.solid(c.rect(8, y(53), 14, y(56)), shoe, 2, hl=1); c.solid(c.rect(15, y(52), 20, y(55)), shoe, 1)
+    elif long_trousers:
         c.solid(c.poly([(9, y(36)), (14, y(36)), (14, y(53)), (9.5, y(53))]), so, 3, hl=1)
         c.solid(c.poly([(15, y(36)), (20, y(36)), (19.5, y(53)), (15, y(53))]), so, 2)
         c.fill(c.rect(15, y(38), 15, y(52)), so, 1)
         shoe = c.R('shoes', '#261E1E')
         c.solid(c.rect(7, y(53), 14, y(56)), shoe, 2, hl=1); c.solid(c.rect(15, y(53), 21, y(56)), shoe, 1)
+    elif stride == 1:
+        c.solid(c.poly([(9, y(36)), (14, y(36)), (14, y(44)), (9, y(44))]), so, 3, hl=1)
+        c.solid(c.poly([(15, y(36)), (20, y(36)), (20, y(44)), (15, y(44))]), so, 2)
+        c.solid(c.poly([(10, y(44)), (13, y(44)), (10, y(54)), (7, y(54))]), sk, 3, hl=1)
+        c.solid(c.poly([(16, y(44)), (19, y(44)), (22, y(53)), (19, y(53))]), sk, 2)
+        c.fill(c.rect(5, y(54), 10, y(55)), sk, 2); c.fill(c.rect(19, y(53), 23, y(54)), sk, 1)
+    elif stride == 2:
+        c.solid(c.poly([(9, y(36)), (14, y(36)), (14, y(44)), (9, y(44))]), so, 3, hl=1)
+        c.solid(c.poly([(15, y(36)), (20, y(36)), (20, y(44)), (15, y(44))]), so, 2)
+        c.solid(c.rect(11, y(44), 14, y(54)), sk, 3, hl=1); c.solid(c.rect(15, y(44), 18, y(53)), sk, 2)
+        c.fill(c.rect(9, y(54), 14, y(55)), sk, 2); c.fill(c.rect(15, y(53), 19, y(54)), sk, 1)
     else:
         c.solid(c.poly([(9, y(36)), (14, y(36)), (14, y(44)), (9, y(44))]), so, 3, hl=1)
         c.solid(c.poly([(15, y(36)), (20, y(36)), (20, y(44)), (15, y(44))]), so, 2)
