@@ -66,6 +66,13 @@ export default function Portrait({ character }: { character: Character | undefin
           }
           style={crop ?? { visibility: 'hidden' }}
         />
+      ) : character?.portrait ? (
+        // Someone seen only in a story picture (no sprite): the first frame of their close-up
+        // sheet (64 × 64, neutral), at 1× in the 72 px box.
+        <span
+          className={`pix ${styles.face}`}
+          style={{ backgroundImage: `url(${asset(character.portrait)})` }}
+        />
       ) : (
         <BookIcon />
       )}

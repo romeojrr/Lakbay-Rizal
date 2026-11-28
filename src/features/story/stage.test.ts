@@ -157,3 +157,30 @@ describe('Phase 2: people arrive when the story brings them', () => {
     );
   });
 });
+
+describe('Story as conversation (Biñan trial)', () => {
+  const binan = realContent().stops.find((s) => s.id === 'binan-1869');
+  if (!binan?.scene.stage) throw new Error('binan-1869 has no stage');
+  const binanStage = binan.scene.stage;
+  const binanSteps = buildSteps(binan.chapters);
+  const at = (chapter: number, line: number) =>
+    binanSteps.findIndex((s) => s.kind === 'line' && s.chapter === chapter && s.line === line);
+
+  it('narration and dialogue take turns: a line comes right after its paragraph', () => {
+    const first = binanSteps.findIndex((s) => s.chapter === 1 && s.kind === 'line');
+    const before = binanSteps[first - 1];
+    expect(before).toMatchObject({ kind: 'narration', chapter: 1, paragraph: 0 });
+  });
+
+  it('Paciano walks in with him in chapter 2 and is gone in chapter 3', () => {
+    expect(stageAt(binanStage, binan.chapters, binanSteps, at(1, 0)).paciano?.hidden).toBe(false);
+    expect(stageAt(binanStage, binan.chapters, binanSteps, at(2, 0)).paciano?.hidden).toBe(true);
+  });
+
+  it('a line said to someone turns them to each other, even past a nearer person', () => {
+    // The teacher (x 18) asks José (x 38); Guevarra (x 30) stands between them.
+    const state = stageAt(binanStage, binan.chapters, binanSteps, at(1, 1));
+    expect(state.justiniano?.face).toBe('right');
+    expect(state['jose-boy']?.face).toBe('left');
+  });
+});

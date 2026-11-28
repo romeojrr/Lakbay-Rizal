@@ -33,35 +33,38 @@ describe('stops.json chapters, lines and quiz (§6.2b)', () => {
     );
   });
 
-  it('needs 4 chapters and at most 4 lines per chapter', () => {
+  it('needs 4 chapters and at most 10 lines per chapter', () => {
     const three = check((raw) => {
       stop(raw, 'berlin-1887').chapters.pop();
     });
     expect(three.errors).toContain('stops.json › berlin-1887 › chapters: needs 4 chapters, has 3');
     const five = check((raw) => {
       const chapter = stop(raw, 'calamba-1861').chapters[0];
-      chapter.lines = Array.from({ length: 5 }, () => chapter.lines[0]);
+      chapter.lines = Array.from({ length: 11 }, () => chapter.lines[0]);
     });
     expect(five.errors).toContain(
-      'stops.json › calamba-1861 › chapters[0].lines: use at most 4 lines per chapter',
+      'stops.json › calamba-1861 › chapters[0].lines: use at most 10 lines per chapter',
     );
   });
 
-  it('narration under 600 words: a warning in draft, an error when verified', () => {
+  it('a story under 600 words (narration and dialogue): a warning in draft, an error when verified', () => {
     const short = (raw: Record<string, any>) => {
       const s = stop(raw, 'binan-1869');
-      for (const chapter of s.chapters) chapter.narration = ['Too short.'];
+      for (const chapter of s.chapters) {
+        chapter.narration = ['Too short.'];
+        chapter.lines = [];
+      }
       return s;
     };
     expect(check(short).warnings.join('\n')).toMatch(
-      /binan-1869 › chapters: the narration has 8 words/,
+      /binan-1869 › chapters: the story has 8 words/,
     );
     const verified = check((raw) => {
       const s = short(raw);
       s.status = 'verified';
     });
     expect(verified.errors.join('\n')).toMatch(
-      /binan-1869 › chapters: the narration has 8 words; it needs at least 600/,
+      /binan-1869 › chapters: the story has 8 words; it needs at least 600/,
     );
   });
 
@@ -88,13 +91,13 @@ describe('stops.json chapters, lines and quiz (§6.2b)', () => {
     const { errors } = check((raw) => {
       const lines = stop(raw, 'calamba-1861').chapters[0].lines;
       lines.push({ speaker: 'viola', text: 'Hello.', mood: 'neutral', onScene: true });
-      lines.push({ speaker: 'paciano', text: 'Hello.', mood: 'neutral', onScene: true });
+      lines.push({ speaker: 'cousin', text: 'Hello.', mood: 'neutral', onScene: true });
     });
     expect(errors).toContain(
       'stops.json › calamba-1861 › chapters[0].lines[1].onScene: "viola" has no entry in scene.speakerAnchors',
     );
     expect(errors).toContain(
-      'stops.json › calamba-1861 › chapters[0].lines[2].onScene: "paciano" is offscreenOnly, so onScene must be false',
+      'stops.json › calamba-1861 › chapters[0].lines[2].onScene: "cousin" is offscreenOnly, so onScene must be false',
     );
   });
 

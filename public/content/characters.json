@@ -111,8 +111,8 @@
   },
   "paciano": {
     "name": "Paciano Rizal",
-    "portrait": "/assets/portraits/paciano.png",
-    "offscreenOnly": true
+    "sprite": "/assets/scenes/actors/binan-1869_paciano.png",
+    "portrait": "/assets/portraits/paciano.png"
   },
   "taviel": {
     "name": "Lt. José Taviel de Andrade",
@@ -122,6 +122,21 @@
   "luis-taviel": {
     "name": "Lt. Luis Taviel de Andrade",
     "portrait": "/assets/portraits/luis-taviel.png",
+    "offscreenOnly": true
+  },
+  "guevarra": {
+    "name": "José Guevarra",
+    "sprite": "/assets/scenes/actors/binan-1869_extra-2.png",
+    "portrait": "/assets/portraits/guevarra.png"
+  },
+  "cousin": {
+    "name": "His cousin",
+    "portrait": "/assets/portraits/cousin.png",
+    "offscreenOnly": true
+  },
+  "camps": {
+    "name": "Arturo Camps",
+    "portrait": "/assets/portraits/camps.png",
     "offscreenOnly": true
   }
 }

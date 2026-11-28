@@ -136,6 +136,13 @@ export const LineSchema = z.strictObject({
   kind: z.enum(['letter', 'poem', 'memory']).optional(),
   /** Phase 2: the line happens at one of `scene.places` (e.g. on the ship), shown with it. */
   place: z.string().optional(),
+  /**
+   * Story as conversation (owner, 2026-11-28): the line comes right after this narration
+   * paragraph (0 = the first), so narration and dialogue take turns. Without it, after them all.
+   */
+  after: z.number().int().min(0).optional(),
+  /** Who the line is said to: they turn to each other (else the nearest named person). */
+  to: z.string().optional(),
 });
 
 /**
@@ -173,7 +180,7 @@ export const ChapterSchema = z.strictObject({
   narrationScenes: z.array(z.string().nullable()).optional(),
   /** v2.5: stage directions as the chapter starts (who stands where). */
   stage: stageMoves,
-  lines: z.array(LineSchema).max(4, 'use at most 4 lines per chapter'),
+  lines: z.array(LineSchema).max(10, 'use at most 10 lines per chapter'),
   fact: z.strictObject({ text, sourceId: text }).optional(),
   /**
    * Phase 2 (owner, 2026-11-28): where historians disagree, who says what, on its own card

@@ -13,6 +13,18 @@
   max-width: none;
 }
 
+.face {
+  position: absolute;
+  left: 1px;
+  top: 2px;
+  width: 64px;
+  height: 64px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 256px 384px;
+  image-rendering: pixelated;
+}
+
 .book {
   position: absolute;
   left: 12px;

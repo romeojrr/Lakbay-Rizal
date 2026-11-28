@@ -454,7 +454,7 @@
         ]
       }
     ],
-    "wordCount": 676,
+    "wordCount": 770,
     "contentVersion": 3
   },
   {
@@ -486,6 +486,14 @@
         "jose-boy": {
           "x": 38.5,
           "y": 64
+        },
+        "guevarra": {
+          "x": 30,
+          "y": 64
+        },
+        "paciano": {
+          "x": 56,
+          "y": 58
         }
       },
       "places": {
@@ -516,7 +524,7 @@
             ],
             "face": "right"
           },
-          "extra-2": {
+          "guevarra": {
             "sprite": "/assets/scenes/actors/binan-1869_extra-2.png",
             "size": [30, 64],
             "x": 29.95,
@@ -548,6 +556,18 @@
               "/assets/scenes/actors/binan-1869_extra-4_walk1.png",
               "/assets/scenes/actors/binan-1869_extra-4_walk2.png"
             ]
+          },
+          "paciano": {
+            "sprite": "/assets/scenes/actors/binan-1869_paciano.png",
+            "walk": [
+              "/assets/scenes/actors/binan-1869_paciano_walk1.png",
+              "/assets/scenes/actors/binan-1869_paciano_walk2.png"
+            ],
+            "size": [34, 78],
+            "x": 56,
+            "y": 97.22,
+            "faces": "left",
+            "hidden": true
           }
         }
       }
@@ -785,16 +805,34 @@
         },
         "narration": [
           "One Sunday in 1869, Paciano took his younger brother to Biñan, about an hour and a half away by carriage. Their father had been born there, and he wanted José to go on with the Latin he had begun at home. The parting was tearful for his parents and sisters, but José, as he later wrote, managed to hide his own tears.",
-          "They reached Biñan at nightfall and went to the house of an aunt, where José would live. She was over seventy and liked to sit on the floor reading the Bible in Tagalog. Two cousins and three half-cousins lived there too. That first night a cousin walked him around the town under the moon. Biñan seemed large and wealthy to him, but \"neither attractive nor cheerful\"."
+          "They reached Biñan at nightfall and went to the house of an aunt, where José would live. She was over seventy and liked to sit on the floor reading the Bible in Tagalog. Two cousins and three half-cousins lived there too.",
+          "That first night, a cousin walked him around the town under the moon. Years later he wrote that Biñan seemed large and wealthy to him, but \"neither attractive nor cheerful\"."
         ],
-        "narrationScenes": [null, "night"],
+        "narrationScenes": [null, "night", "night"],
         "lines": [
           {
+            "speaker": "paciano",
+            "text": "This is our aunt's house. You will live here, and tomorrow I will take you to your teacher.",
+            "mood": "neutral",
+            "onScene": false,
+            "place": "night",
+            "after": 1
+          },
+          {
             "speaker": "jose-boy",
-            "text": "I did not cry. Not in front of Paciano.",
-            "mood": "sad",
-            "onScene": true,
-            "place": "night"
+            "text": "I did not cry when we left, Paciano. Not once.",
+            "mood": "serious",
+            "onScene": false,
+            "place": "night",
+            "after": 1
+          },
+          {
+            "speaker": "cousin",
+            "text": "Come, José. I will show you the town before you sleep.",
+            "mood": "happy",
+            "onScene": false,
+            "place": "night",
+            "after": 1
           }
         ]
       },
@@ -807,50 +845,80 @@
           "zoom": 1.6
         },
         "narration": [
-          "The next day Paciano presented him to the teacher, Maestro Justiniano Aquino Cruz, who seemed to have taught Paciano too. Rizal remembered him as tall and thin, with a long neck and a sharp nose, his body leaning slightly forward, in a shirt of sinamay, a light cloth woven by women in Batangas. He knew Latin and Spanish grammar by heart, and he was very strict. Classes were held in his own house, about thirty metres from the aunt's home.",
-          "The teacher's first questions were short, and Rizal wrote them down years later. Because the new boy answered \"a little\" to both, the teacher's son, older and taller than José, began to make fun of him. The two boys fought. Somehow, José bent the bigger boy down over the class benches, then let him go, having hurt only his pride. Soon after, another boy challenged him to wrestle. This time José lost, and nearly cracked his head on the pavement."
+          "The next day Paciano presented him to the teacher, Maestro Justiniano Aquino Cruz, who seemed to have taught Paciano too. Classes were held in the teacher's own house, about thirty metres from the aunt's home.",
+          "Rizal remembered him as tall and thin, with a long neck and a sharp nose, his body leaning slightly forward, in a shirt of sinamay, a light cloth woven by women in Batangas. He knew Latin and Spanish grammar by heart, and he was very strict. His first questions were short, and Rizal wrote them down years later.",
+          "Because the new boy answered \"a little\" to both, the teacher's son, older and taller than José, began to make fun of him. The two boys fought. Somehow, José bent the bigger boy down over the class benches, then let him go, having hurt only his pride. Soon after, another boy challenged him to wrestle. This time José lost, and nearly cracked his head on the pavement."
         ],
         "lines": [
+          {
+            "speaker": "paciano",
+            "text": "Maestro, this is my brother José. He has begun his Latin at home.",
+            "mood": "neutral",
+            "onScene": true,
+            "after": 0,
+            "to": "justiniano"
+          },
           {
             "speaker": "justiniano",
             "text": "You, do you speak Spanish?",
             "mood": "serious",
+            "onScene": true,
+            "after": 1,
+            "to": "jose-boy",
             "recorded": {
               "sourceId": "own-story"
-            },
-            "onScene": true
+            }
           },
           {
             "speaker": "jose-boy",
             "text": "A little, sir.",
             "mood": "neutral",
+            "onScene": true,
+            "after": 1,
+            "to": "justiniano",
             "recorded": {
               "sourceId": "own-story"
-            },
-            "onScene": true
+            }
           },
           {
             "speaker": "justiniano",
             "text": "Do you know Latin?",
             "mood": "serious",
+            "onScene": true,
+            "after": 1,
+            "to": "jose-boy",
             "recorded": {
               "sourceId": "own-story"
-            },
-            "onScene": true
+            }
           },
           {
             "speaker": "jose-boy",
             "text": "A little, sir.",
             "mood": "neutral",
+            "onScene": true,
+            "after": 1,
+            "to": "justiniano",
             "recorded": {
               "sourceId": "own-story"
-            },
-            "onScene": true
+            }
+          },
+          {
+            "speaker": "paciano",
+            "text": "Study well, José.",
+            "mood": "neutral",
+            "onScene": true,
+            "after": 1,
+            "to": "jose-boy"
           }
         ],
         "fact": {
           "text": "Rizal wrote this description of his teacher in 1878, when he was seventeen.",
           "sourceId": "own-story"
+        },
+        "stage": {
+          "paciano": {
+            "hidden": false
+          }
         }
       },
       {
@@ -868,17 +936,42 @@
         "lines": [
           {
             "speaker": "jose-boy",
-            "text": "Rice and two dried sardines, then class until ten.",
+            "text": "Mass at four, then rice and two dried sardines. Then class until ten.",
             "mood": "neutral",
-            "onScene": true
+            "onScene": true,
+            "after": 0,
+            "to": "guevarra"
+          },
+          {
+            "speaker": "guevarra",
+            "text": "And after lunch, school again from two until five.",
+            "mood": "neutral",
+            "onScene": true,
+            "after": 0,
+            "to": "jose-boy"
+          },
+          {
+            "speaker": "guevarra",
+            "text": "They call us the class painters now, José. You and me.",
+            "mood": "happy",
+            "onScene": true,
+            "after": 1,
+            "to": "jose-boy"
           },
           {
             "speaker": "jose-boy",
-            "text": "And in the afternoon, Juancho lets me paint!",
+            "text": "And old Juancho lets me help with his paintings!",
             "mood": "happy",
-            "onScene": true
+            "onScene": true,
+            "after": 1,
+            "to": "guevarra"
           }
-        ]
+        ],
+        "stage": {
+          "paciano": {
+            "hidden": true
+          }
+        }
       },
       {
         "id": "c4",
@@ -889,22 +982,51 @@
           "zoom": 1
         },
         "narration": [
-          "Late in 1870 a letter came from his sister Saturnina: the steamer Talim would stop at Biñan to bring him home. He said goodbye to his friends and thanked his teacher. Looking back, he decided that the maestro had punished him out of kindness, and that \"his heart was heavy when he did it\".",
-          "He left on Saturday afternoon, 17 December 1870. It was the first steamer he had ever seen, and he thought it beautiful. He was the only passenger from Biñan. A Frenchman, Arturo Camps, a friend of his father, looked after him on board. When Calamba's shore came into view he wanted to jump into the first banca; a deckhand lifted him into the captain's boat, four sailors rowed them ashore, and a servant was waiting with a carriage. He found himself home again, \"happy in the love of my family\". His time in Biñan had lasted only about a year and a half, but he had learned Latin and Spanish grammar, and that he could hold his own among older boys."
+          "Late in 1870 a letter came from his sister Saturnina: the steamer Talim would stop at Biñan to bring him home. He said goodbye to his friends and went to thank his teacher. Looking back, he decided that the maestro had punished him out of kindness, and that \"his heart was heavy when he did it\".",
+          "He left on Saturday afternoon, 17 December 1870. It was the first steamer he had ever seen, and he thought it beautiful. He was the only passenger from Biñan. A Frenchman, Arturo Camps, a friend of his father, looked after him on board.",
+          "When Calamba's shore came into view, he wanted to jump into the first banca. A deckhand lifted him into the captain's boat instead, four sailors rowed them ashore, and a servant was waiting with a carriage. He found himself home again, \"happy in the love of my family\". His time in Biñan had lasted only about a year and a half, but he had learned Latin and Spanish grammar, and that he could hold his own among older boys."
         ],
-        "narrationScenes": [null, "lake"],
+        "narrationScenes": [null, "lake", "lake"],
         "lines": [
           {
             "speaker": "jose-boy",
             "text": "Thank you for your teaching, Maestro.",
             "mood": "neutral",
-            "onScene": true
+            "onScene": true,
+            "after": 0,
+            "to": "justiniano"
           },
           {
             "speaker": "justiniano",
             "text": "Go well, José. Keep up your studies.",
             "mood": "neutral",
-            "onScene": true
+            "onScene": true,
+            "after": 0,
+            "to": "jose-boy"
+          },
+          {
+            "speaker": "camps",
+            "text": "So you are the son of my friend Francisco. Stay near me until we reach Calamba.",
+            "mood": "happy",
+            "onScene": false,
+            "place": "lake",
+            "after": 1
+          },
+          {
+            "speaker": "jose-boy",
+            "text": "I will, sir. My first steamer! It is beautiful.",
+            "mood": "happy",
+            "onScene": false,
+            "place": "lake",
+            "after": 1
+          },
+          {
+            "speaker": "jose-boy",
+            "text": "Look, there is Calamba! I could jump into that banca!",
+            "mood": "happy",
+            "onScene": false,
+            "place": "lake",
+            "after": 1
           }
         ],
         "fact": {
@@ -913,7 +1035,7 @@
         }
       }
     ],
-    "wordCount": 612,
+    "wordCount": 780,
     "contentVersion": 3
   },
   {
@@ -1300,7 +1422,7 @@
         }
       }
     ],
-    "wordCount": 618,
+    "wordCount": 701,
     "contentVersion": 3
   },
   {
@@ -1701,7 +1823,7 @@
         ]
       }
     ],
-    "wordCount": 600,
+    "wordCount": 678,
     "contentVersion": 3
   },
   {
@@ -2114,7 +2236,7 @@
         }
       }
     ],
-    "wordCount": 611,
+    "wordCount": 668,
     "contentVersion": 3
   },
   {
@@ -2495,7 +2617,7 @@
         }
       }
     ],
-    "wordCount": 619,
+    "wordCount": 686,
     "contentVersion": 3
   },
   {
@@ -2890,7 +3012,7 @@
         ]
       }
     ],
-    "wordCount": 618,
+    "wordCount": 684,
     "contentVersion": 3
   },
   {
@@ -3246,7 +3368,7 @@
         ]
       }
     ],
-    "wordCount": 560,
+    "wordCount": 615,
     "contentVersion": 3
   },
   {
@@ -3651,7 +3773,7 @@
         "narrationScenes": ["heidelberg", "heidelberg", "heidelberg"]
       }
     ],
-    "wordCount": 620,
+    "wordCount": 705,
     "contentVersion": 3
   },
   {
@@ -4026,7 +4148,7 @@
         }
       }
     ],
-    "wordCount": 612,
+    "wordCount": 668,
     "contentVersion": 3
   },
   {
@@ -4429,7 +4551,7 @@
         }
       }
     ],
-    "wordCount": 602,
+    "wordCount": 672,
     "contentVersion": 3
   },
   {
@@ -4848,7 +4970,7 @@
         ]
       }
     ],
-    "wordCount": 600,
+    "wordCount": 686,
     "contentVersion": 3
   },
   {
@@ -5247,7 +5369,7 @@
         ]
       }
     ],
-    "wordCount": 612,
+    "wordCount": 699,
     "contentVersion": 3
   },
   {
@@ -5650,7 +5772,7 @@
         }
       }
     ],
-    "wordCount": 600,
+    "wordCount": 675,
     "contentVersion": 3
   },
   {
@@ -6010,7 +6132,7 @@
         ]
       }
     ],
-    "wordCount": 603,
+    "wordCount": 658,
     "contentVersion": 3
   },
   {
@@ -6382,7 +6504,7 @@
         }
       }
     ],
-    "wordCount": 604,
+    "wordCount": 673,
     "contentVersion": 3
   },
   {
@@ -6749,7 +6871,7 @@
         ]
       }
     ],
-    "wordCount": 614,
+    "wordCount": 693,
     "contentVersion": 3
   },
   {
@@ -7106,7 +7228,7 @@
         "narrationScenes": ["madrid", "madrid"]
       }
     ],
-    "wordCount": 627,
+    "wordCount": 682,
     "contentVersion": 3
   },
   {
@@ -7462,7 +7584,7 @@
         ]
       }
     ],
-    "wordCount": 601,
+    "wordCount": 654,
     "contentVersion": 3
   },
   {
@@ -7839,7 +7961,7 @@
         ]
       }
     ],
-    "wordCount": 601,
+    "wordCount": 659,
     "contentVersion": 3
   },
   {
@@ -8254,7 +8376,7 @@
         ]
       }
     ],
-    "wordCount": 602,
+    "wordCount": 683,
     "contentVersion": 3
   },
   {
@@ -8699,7 +8821,7 @@
         }
       }
     ],
-    "wordCount": 602,
+    "wordCount": 664,
     "contentVersion": 3
   },
   {
@@ -9121,7 +9243,7 @@
         }
       }
     ],
-    "wordCount": 601,
+    "wordCount": 663,
     "contentVersion": 3
   },
   {
@@ -9499,7 +9621,7 @@
         }
       }
     ],
-    "wordCount": 603,
+    "wordCount": 691,
     "contentVersion": 3
   },
   {
@@ -9700,7 +9822,7 @@
         }
       }
     ],
-    "wordCount": 603,
+    "wordCount": 663,
     "contentVersion": 3
   }
 ]

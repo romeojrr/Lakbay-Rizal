@@ -51,11 +51,14 @@ function turnToListener(state: StageState, line: Chapter['lines'][number]) {
   const me = state[line.speaker];
   if (!line.onScene || line.place !== undefined || line.kind !== undefined) return;
   if (!me || me.back || me.hidden || setsLook(line.stage?.[line.speaker])) return;
-  let listener: string | undefined;
-  for (const [id, other] of Object.entries(state)) {
-    if (id === line.speaker || !isNamed(id) || other.hidden) continue;
-    const best = listener ? state[listener] : undefined;
-    if (!best || Math.abs(other.x - me.x) < Math.abs(best.x - me.x)) listener = id;
+  // The person the line is said to (`to`), or else the nearest named person.
+  let listener: string | undefined = line.to && !state[line.to]?.hidden ? line.to : undefined;
+  if (!line.to) {
+    for (const [id, other] of Object.entries(state)) {
+      if (id === line.speaker || !isNamed(id) || other.hidden) continue;
+      const best = listener ? state[listener] : undefined;
+      if (!best || Math.abs(other.x - me.x) < Math.abs(best.x - me.x)) listener = id;
+    }
   }
   const other = listener ? state[listener] : undefined;
   if (!listener || !other || other.x === me.x) return;

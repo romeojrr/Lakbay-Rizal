@@ -32,11 +32,12 @@ describe('buildSteps (SRS v2.3 §3.6)', () => {
     expect(steps).toHaveLength(29);
   });
 
-  it('every stop has a story of 20 to 30 steps', () => {
+  // Owner, 2026-11-28: a story told as conversation has more steps (Biñan trial: 38).
+  it('every stop has a story of 20 to 45 steps', () => {
     for (const story of realContent().stops) {
       const count = buildSteps(story.chapters).length;
       expect(count, story.id).toBeGreaterThanOrEqual(20);
-      expect(count, story.id).toBeLessThanOrEqual(30);
+      expect(count, story.id).toBeLessThanOrEqual(45);
     }
   });
 

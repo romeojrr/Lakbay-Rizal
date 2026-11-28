@@ -81,12 +81,18 @@ export function buildSteps(chapters: readonly Chapter[]): Step[] {
   const steps: Step[] = [];
   chapters.forEach((chapter, c) => {
     steps.push({ kind: 'title', chapter: c });
-    chapter.narration.forEach((text, paragraph) =>
+    // Narration and dialogue take turns: a line with `after: n` comes right after paragraph n.
+    const linesAfter = (paragraph: number | undefined) =>
+      chapter.lines.forEach((l, line) => {
+        if (l.after === paragraph) steps.push({ kind: 'line', chapter: c, line });
+      });
+    chapter.narration.forEach((text, paragraph) => {
       paragraphPages(text).forEach((_, page) =>
         steps.push({ kind: 'narration', chapter: c, paragraph, page }),
-      ),
-    );
-    chapter.lines.forEach((_, line) => steps.push({ kind: 'line', chapter: c, line }));
+      );
+      linesAfter(paragraph);
+    });
+    linesAfter(undefined);
     if (chapter.fact) steps.push({ kind: 'fact', chapter: c });
     if (chapter.differ) steps.push({ kind: 'differ', chapter: c });
   });

@@ -30,8 +30,6 @@ describe('validateContent — the seed', () => {
     const { warnings } = validateContent(rawContent());
     expect(warnings.map(formatProblem)).toEqual([
       expect.stringContaining('ust-1877 › quiz: should have at least one "error" question'),
-      // Phase 2 (2026-11-28): the July letter moved to Wilhelmsfeld; ~40 words to write (CONTENT_TODO).
-      expect.stringContaining('heidelberg-1886 › chapters: the narration has 560 words'),
       expect.stringContaining(
         'heidelberg-1886 › quiz: should have at least one "order" or "match"',
       ),

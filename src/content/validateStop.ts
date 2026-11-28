@@ -27,6 +27,17 @@ export function duplicates<T>(values: readonly T[]): T[] {
   return [...repeated];
 }
 
+/** Words in a stop's story: narration paragraphs and dialogue lines (the narrator's included). */
+export function storyWords(stop: PlayableStop): number {
+  return stop.chapters.reduce(
+    (sum, chapter) =>
+      sum +
+      chapter.narration.reduce((n, p) => n + countWords(p), 0) +
+      chapter.lines.reduce((n, l) => n + countWords(l.text), 0),
+    0,
+  );
+}
+
 /** Chapters, narration and lines (§6.2b). */
 export function checkChapters(stop: PlayableStop, content: Content, error: Report, warn: Report) {
   const sourceIds = new Set(content.sources.map((s) => s.id));
@@ -40,19 +51,17 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
   for (const id of duplicates(stop.chapters.map((c) => c.id))) {
     error('chapters', `chapter id "${id}" is used more than once`);
   }
-  const words = stop.chapters.reduce(
-    (sum, chapter) => sum + chapter.narration.reduce((n, p) => n + countWords(p), 0),
-    0,
-  );
+  // Owner, 2026-11-28: the story is told in narration and dialogue, so both count.
+  const words = storyWords(stop);
   if (words < MIN_NARRATION_WORDS) {
-    const message = `the narration has ${words} words; it needs at least ${MIN_NARRATION_WORDS}`;
+    const message = `the story has ${words} words; it needs at least ${MIN_NARRATION_WORDS}`;
     if (stop.status === 'verified') error('chapters', message);
     else warn('chapters', message);
   } else if (words > MAX_NARRATION_WORDS) {
-    warn('chapters', `the narration has ${words} words; aim for 600–800 (SRS §6.4b)`);
+    warn('chapters', `the story has ${words} words; aim for 600–800 (SRS §6.4b)`);
   }
   if (Math.abs(words - stop.wordCount) > WORD_COUNT_TOLERANCE) {
-    warn('wordCount', `says ${stop.wordCount}, but the narration has ${words} words`);
+    warn('wordCount', `says ${stop.wordCount}, but the story has ${words} words`);
   }
 
   stop.chapters.forEach((chapter, ci) => {
@@ -92,6 +101,16 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
         error(`${where}.text`, `has ${lineWords} words; use ${MAX_LINE_WORDS} or fewer`);
       }
       if (line.recorded) source(`${where}.recorded.sourceId`, line.recorded.sourceId);
+      if (line.after !== undefined && line.after >= chapter.narration.length) {
+        error(`${where}.after`, `there is no narration paragraph ${line.after}`);
+      }
+      const previous = chapter.lines[li - 1];
+      if (previous && (previous.after ?? Infinity) > (line.after ?? Infinity)) {
+        error(`${where}.after`, 'lines must be in the order they are shown');
+      }
+      if (line.to !== undefined && (line.to === line.speaker || !actors?.[line.to])) {
+        error(`${where}.to`, `"${line.to}" is not another person in scene.stage.actors`);
+      }
       if (line.place !== undefined && !stop.scene.places?.[line.place]) {
         error(`${where}.place`, `"${line.place}" is not in scene.places`);
       }
