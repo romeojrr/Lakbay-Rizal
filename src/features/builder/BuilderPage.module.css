@@ -32,10 +32,17 @@
 }
 
 /* Overlays on the scene */
-.titleBox {
+.sceneLabels {
   position: absolute;
-  left: 14px;
-  top: 14px;
+  inset: 14px 14px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.titleBox {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -57,9 +64,6 @@
 }
 
 .count {
-  position: absolute;
-  right: 14px;
-  top: 14px;
   padding: 8px 12px;
   font-size: var(--fs-small);
   color: var(--card-warm);
@@ -147,6 +151,7 @@
 
 .panelHead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
@@ -194,9 +199,11 @@
 }
 
 @media (max-width: 640px) {
+  .sceneLabels {
+    inset: 8px 8px auto;
+  }
+
   .titleBox {
-    left: 8px;
-    top: 8px;
     padding: 4px 8px;
   }
 
@@ -209,8 +216,6 @@
   }
 
   .count {
-    right: 8px;
-    top: 8px;
     padding: 4px 8px;
     font-size: var(--fs-small);
   }

@@ -36,6 +36,13 @@
   display: none;
 }
 
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+
 .failed {
   display: inline-flex;
   align-items: center;
@@ -53,8 +60,17 @@
   color: #ffffff;
 }
 
-@media (max-width: 640px) {
+@container topbar (max-width: 1100px) {
   .saved {
     display: none;
+  }
+
+  .statusText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

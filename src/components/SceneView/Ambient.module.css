@@ -16,12 +16,43 @@
   animation-iteration-count: infinite;
 }
 
-/* Rain: thin diagonal streaks falling fast. */
+/* Biñan's 384 × 216 artwork has a 131 × 69 opening at (40, 56).
+   The polygon follows both sides of the diagonal bamboo prop. */
+.rain {
+  inset: 25.926% 55.469% 42.13% 10.417%;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 23.19%,
+    91.37% 100%,
+    0 100%,
+    0 0,
+    100% 0,
+    100% 100%,
+    93.74% 100%,
+    100% 43.48%,
+    100% 0
+  );
+}
+
+/* Each drop rides a window-sized track, so the fall scales with the opening. */
 .rain span {
-  width: 2px;
-  height: 10px;
-  background: rgba(214, 226, 240, 0.7);
+  top: var(--rain-top);
+  width: 100%;
+  height: 100%;
+}
+
+.rain:not([data-still]) span {
   animation-name: fall-slant;
+}
+
+.rain span::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 12%;
+  background: rgba(220, 234, 245, 0.75);
+  transform: skewX(-22deg);
 }
 
 /* Petals: pink squares drifting down and sideways. */
@@ -65,8 +96,11 @@
 }
 
 @keyframes fall-slant {
+  from {
+    transform: translateY(calc(-14% - var(--rain-top)));
+  }
   to {
-    transform: translate(-40px, 120cqh);
+    transform: translate(-24%, calc(102% - var(--rain-top)));
   }
 }
 

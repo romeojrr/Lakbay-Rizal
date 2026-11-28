@@ -5,11 +5,12 @@ test.beforeEach(async ({ page }) => {
   await skipIntroOnFreshProfile(page);
 });
 
-test('Dapitan: finish dialogue → builder → clinic + water system → stamp (M5, SRS §12 step 9)', async ({
+test('Dapitan: finish dialogue → builder → clinic + water system in Free explore (M5, SRS §12 step 9)', async ({
   page,
 }) => {
-  await page.goto('/region/philippines');
+  await page.goto('/');
   await page.getByRole('button', { name: 'Free explore' }).click();
+  await page.goto('/region/philippines');
   await page.getByRole('link', { name: 'Dapitan, 1892, open' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Dapitan · 1892' })).toBeVisible();
 
@@ -21,17 +22,18 @@ test('Dapitan: finish dialogue → builder → clinic + water system → stamp (
   await expect(page.getByRole('img', { name: 'Clinic' })).toBeVisible();
   await page.getByRole('button', { name: 'Build the Water system' }).click();
   await expect(page.getByText('Town projects 3/3')).toBeVisible();
-  await expect(page.getByText('Dapitan stamp earned!')).toBeVisible();
+  await expect(page.getByText('All three projects are built!', { exact: true })).toBeVisible();
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
 
-  await page.getByRole('link', { name: 'Open passport ▶' }).click();
-  const stamp = page.getByRole('listitem').filter({ hasText: 'Dapitan' });
-  await expect(stamp).toBeVisible();
-  await expect(stamp.getByText('New!')).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('lakbay-rizal:v1') ?? '{}').state.stamps,
+    ),
+  ).toEqual([]);
 
   // The builder survives a refresh too.
   await page.goto('/dapitan/build');

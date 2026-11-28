@@ -1,9 +1,13 @@
 import { useState, type ChangeEvent } from 'react';
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog';
+import { useRootData } from '../../app/useRootData';
+import { loadTranslations } from '../../content/translations';
 import { useGame } from '../../game/useGame';
 import { t, type MessageKey } from '../../i18n/t';
 import { useProgress, type Progress } from '../../store/progress';
+import { reconcileRewards } from '../../store/migrations';
 import { decodeSave, encodeSave, type LoadError } from '../../store/saveCode';
+import { useUi } from '../../store/ui';
 import styles from './SettingsPage.module.css';
 
 const ERRORS: Record<LoadError, MessageKey> = {
@@ -33,6 +37,7 @@ function downloadFile(text: string) {
  */
 export default function SaveCodePanel() {
   const game = useGame();
+  const { content, gamification, stops } = useRootData();
   const remindersOn = useProgress((s) => s.save.remindersOn);
   const [code, setCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -46,7 +51,13 @@ export default function SaveCodePanel() {
     setCode(text);
     setCopied(false);
     downloadFile(text);
-    useProgress.setState((s) => ({ save: { ...s.save, lastExportAt: new Date().toISOString() } }));
+    useProgress.setState((s) => ({
+      save: {
+        ...s.save,
+        lastExportAt: new Date().toISOString(),
+        storyExported: s.mode === 'story' || s.save.storyExported,
+      },
+    }));
     game.check(); // `safe-traveller`
   };
 
@@ -67,10 +78,12 @@ export default function SaveCodePanel() {
     if (file) check(await file.text());
   };
 
-  const apply = () => {
+  const apply = async () => {
     if (!pending) return;
-    useProgress.setState(pending);
     setPending(null);
+    if (pending.settings.lang === 'fil') await loadTranslations();
+    useUi.setState({ storyStep: {}, freeStoryStep: {} });
+    useProgress.setState(reconcileRewards(pending, content, gamification, stops));
     setInput('');
     setLoaded(true);
     game.check();

@@ -68,7 +68,6 @@
   }
 
   .name {
-    overflow-wrap: normal;
     hyphens: auto;
   }
 }

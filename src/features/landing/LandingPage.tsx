@@ -1,17 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useRootData } from '../../app/useRootData';
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog';
 import LanguageSwitch from '../../components/LanguageSwitch/LanguageSwitch';
+import ModeToggle from '../../components/ModeToggle/ModeToggle';
 import { getNextStop } from '../../content/selectors';
 import { t } from '../../i18n/t';
 import { play } from '../../lib/sound';
 import { useReducedMotion } from '../../lib/useReducedMotion';
-import { useProgress } from '../../store/progress';
+import { activeJourney, selectJourneyCompleted, useProgress } from '../../store/progress';
 import { useUi } from '../../store/ui';
 import styles from './Landing.module.css';
 import RizalSays from './RizalSays';
 import { flyFrames, worldPoint } from './world';
 import WorldView from './WorldView';
+import GuestDialog from '../account/GuestDialog';
+import { useAccount } from '../account/account';
+import { accountConfigured } from '../account/supabase';
 
 const FLY_MS = 2600;
 const FADE_MS = 300;
@@ -26,8 +31,19 @@ const ZOOM = 10;
  */
 export default function LandingPage() {
   const { stops, content, guide } = useRootData();
-  const completed = useProgress((s) => s.completed);
-  const started = useProgress((s) => s.visited.length > 0 || s.completed.length > 0);
+  const completed = useProgress(selectJourneyCompleted);
+  const started = useProgress((s) => {
+    const { visited, completed } = activeJourney(s);
+    return visited.length > 0 || completed.length > 0;
+  });
+  const storyStarted = useProgress((s) =>
+    Boolean(s.story?.visited.length || s.story?.completed.length),
+  );
+  const mode = useProgress((s) => s.mode);
+  const storyInProgress = useUi((s) => Object.values(s.storyStep).some((step) => step > 0));
+  const freeInProgress = useUi((s) => Object.values(s.freeStoryStep).some((step) => step > 0));
+  const signedIn = useAccount((s) => s.phase === 'active');
+  const setMode = useProgress((s) => s.setMode);
   const sound = useProgress((s) => s.settings.sound);
   const setSettings = useProgress((s) => s.setSettings);
   const navigate = useNavigate();
@@ -36,7 +52,10 @@ export default function LandingPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const animation = useRef<Animation | null>(null);
   const [phase, setPhase] = useState<'world' | 'flying' | 'landing'>('world');
+  const [guestAction, setGuestAction] = useState<(() => void) | null>(null);
+  const [confirmRestart, setConfirmRestart] = useState(false);
   const target = getNextStop(stops, { completed }) ?? stops[0];
+  const canContinue = target && (started || (mode === 'story' ? storyInProgress : freeInProgress));
 
   // Owner, 2026-11-26: every "Begin the journey" starts Rizal's tour on the map.
   const land = useCallback(() => {
@@ -86,6 +105,11 @@ export default function LandingPage() {
     return () => document.removeEventListener('keydown', onKey);
   }, [phase, land]);
 
+  const enter = (action: () => void) => {
+    if (signedIn || useAccount.getState().guestConfirmed) action();
+    else setGuestAction(() => action);
+  };
+
   const years = stops.length > 0 ? [stops[0]?.year, stops.at(-1)?.year] : null;
   const regionCount = new Set(stops.map((s) => s.region)).size;
 
@@ -96,6 +120,32 @@ export default function LandingPage() {
       onClick={phase === 'flying' ? land : undefined}
       role="presentation"
     >
+      <ConfirmDialog
+        open={confirmRestart}
+        title={t('landing.restartConfirmTitle')}
+        message={t('landing.restartConfirm')}
+        confirmLabel={t('landing.restartConfirmButton')}
+        onCancel={() => setConfirmRestart(false)}
+        onConfirm={() => {
+          setConfirmRestart(false);
+          enter(() => {
+            useProgress.getState().restartStory();
+            useUi.getState().startTour();
+            const first = getNextStop(stops, { completed: [] });
+            navigate(first ? `/region/${first.region}` : '/map');
+          });
+        }}
+      />
+      <GuestDialog
+        open={guestAction !== null}
+        onCancel={() => setGuestAction(null)}
+        onContinue={() => {
+          useAccount.setState({ guestConfirmed: true });
+          setGuestAction(null);
+          guestAction?.();
+        }}
+        showSignIn
+      />
       <WorldView
         ref={cameraRef}
         stops={stops}
@@ -142,17 +192,34 @@ export default function LandingPage() {
                 <p className={styles.soon}>{t('map.comingSoonTitle')}</p>
               )}
               <div className={styles.actions}>
-                <button type="button" className={styles.start} onClick={begin}>
-                  {t('landing.start')} ▶
-                </button>
-                {started && target && (
-                  <Link className={styles.continue} to="/map">
+                {canContinue ? (
+                  <button
+                    type="button"
+                    className={styles.start}
+                    onClick={() => enter(() => navigate(`/region/${target.region}`))}
+                  >
                     {t('landing.continue', { place: target.place.label, year: target.year })}
-                  </Link>
+                  </button>
+                ) : (
+                  <button type="button" className={styles.start} onClick={() => enter(begin)}>
+                    {t('landing.start')} ▶
+                  </button>
+                )}
+                {(storyStarted || storyInProgress) && (
+                  <button
+                    type="button"
+                    className={styles.restart}
+                    onClick={() => setConfirmRestart(true)}
+                  >
+                    {t('landing.restart')}
+                  </button>
                 )}
               </div>
+              <div className={styles.modeBox}>
+                <ModeToggle mode={mode} onChange={setMode} />
+              </div>
             </div>
-            {/* After the text, so "Begin the journey" is the first stop for the keyboard; the
+            {/* After the text, so the primary action is the first stop for the keyboard; the
                 CSS puts Rizal's window on the left (above, on phones). */}
             <RizalSays guide={guide} />
           </section>
@@ -192,6 +259,11 @@ export default function LandingPage() {
           {sound ? '♪' : '✕'} {t('landing.sound')}
         </button>
         <LanguageSwitch />
+        {accountConfigured && phase === 'world' && (
+          <Link className={styles.sound} to={signedIn ? '/settings#account' : '/login'}>
+            {t(signedIn ? 'account.menu' : 'account.signIn')}
+          </Link>
+        )}
       </div>
     </div>
   );

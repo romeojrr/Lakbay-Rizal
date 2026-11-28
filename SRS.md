@@ -54,7 +54,7 @@ Lakbay Rizal is a single-player, browser-based story game. The player follows Ri
 ### 1.3 Goals (from the approved proposal)
 - See **where** each event happened.
 - Read each event as an **illustrated story** (600–800 words in four chapters; a 100–150-word summary stays available).
-- Explore **freely** or follow the **guided journey**.
+- Explore **freely** or follow the **story journey**.
 - Use **accurate sources**, cited on every stop.
 - Work well on **phones** in class, and on desktop.
 
@@ -73,7 +73,7 @@ Lakbay Rizal is a single-player, browser-based story game. The player follows Ri
 | **Scene** | The full-width pixel-art picture shown when a stop opens. |
 | **Stamp** | Reward for finishing a stop's quiz; shown in the Passport. |
 | **Item** | Keepsake reward (e.g., *Noli Me Tangere*), shown in the Journal. |
-| **Theme** | One of five categories: Study, Travel, Writing, Cause (advocacy), Exile. |
+| **Theme** | One of five categories: Study, Travel, Writing, Movement (advocacy), Exile. |
 | Bahay na bato | Spanish-era Filipino house: stone ground floor, wooden upper floor. |
 | Capiz | Translucent shell used as window panes. |
 | Nipa | Palm leaves used for thatched roofs. |
@@ -336,7 +336,7 @@ The approved look is the mockup in `reference/mockup/` (open the `.dc.html` file
 | Theme · Study | `#3D7BE0` | |
 | Theme · Travel | `#E8892B` | |
 | Theme · Writing | `#8B5CD6` | |
-| Theme · Cause | `#D9513F` | |
+| Theme · Movement | `#D9513F` | |
 | Theme · Exile | `#2A9D8F` (chip bg `#1F7A6F` with white text) | |
 | Success | `#23703A` · Wrong `#F6C3BD` | Quiz feedback |
 | Border | `3px solid var(--ink)` | All panels and buttons |
@@ -494,7 +494,7 @@ All 25 stops are written in `content/stops.v3.json` (v2.3): a 100–150-word sum
 | 10 | leipzig-1886 | 1886 | Leipzig, Germany | Europe | Writing | Translation work |
 | 11 | berlin-1887 | 1886–1887 | Berlin, Prussia → Germany | Europe | Writing | *Noli Me Tangere* printed, with Maximo Viola's help |
 | 12 | leitmeritz-1887 | 1887 | Leitmeritz, Bohemia → Litoměřice, Czech Republic | Europe | Travel | Meets Ferdinand Blumentritt |
-| 13 | calamba-1887 | 1887 | Calamba, Laguna | PH | Cause | Returns home; trouble over the town's lands |
+| 13 | calamba-1887 | 1887 | Calamba, Laguna | PH | Movement | Returns home; trouble over the town's lands |
 | 14 | japan-1888 | 1888 | Tokyo, Japan | Asia | Travel | Weeks in Japan |
 | 15 | usa-1888 | 1888 | San Francisco → New York, USA | America | Travel | Crosses the United States |
 | 16 | london-1888 | 1888–1889 | London, England | Europe | Writing | Annotates Morga's history at the British Museum |
@@ -502,11 +502,11 @@ All 25 stops are written in `content/stops.v3.json` (v2.3): a 100–150-word sum
 | 18 | brussels-1890 | 1890 | Brussels, Belgium | Europe | Writing | Writes his second novel |
 | 19 | biarritz-1891 | 1891 | Biarritz, France | Europe | Writing | Finishes the second novel |
 | 20 | ghent-1891 | 1891 | Ghent, Belgium | Europe | Writing | *El Filibusterismo* printed |
-| 21 | hongkong-1891 | 1891–1892 | Hong Kong (British colony) | Asia | Cause | Eye clinic; plans for Filipinos' future |
-| 22 | manila-1892 | 1892 | Tondo, Manila | PH | Cause | Founds La Liga Filipina (3 July 1892); arrested days later |
+| 21 | hongkong-1891 | 1891–1892 | Hong Kong (British colony) | Asia | Movement | Eye clinic; plans for Filipinos' future |
+| 22 | manila-1892 | 1892 | Tondo, Manila | PH | Movement | Founds La Liga Filipina (3 July 1892); arrested days later |
 | 23 | dapitan-1892 | 1892–1896 | Dapitan → Dapitan City, Zamboanga del Norte | PH | Exile | School, clinic, water system (builder mini-game) |
 | 24 | fortsantiago-1896 | 1896 | Fort Santiago, Intramuros | PH | Writing | Imprisoned; writes his farewell poem |
-| 25 | bagumbayan-1896 | 30 Dec 1896 | Bagumbayan → Rizal Park (Luneta), Manila | PH | Cause | His final day (handled per GD-6) |
+| 25 | bagumbayan-1896 | 30 Dec 1896 | Bagumbayan → Rizal Park (Luneta), Manila | PH | Movement | His final day (handled per GD-6) |
 
 ### 6.4 Writing rules
 - 100–150 words per story. Short sentences. Explain any Spanish or Tagalog word the first time (e.g., "capiz — shell used as window glass").
@@ -699,7 +699,7 @@ lakbay-rizal/
 ```ts
 interface Progress {
   version: 1;
-  mode: 'guided' | 'free';
+  mode: 'story' | 'free';
   visited: string[];         // stop ids
   completed: string[];       // stop ids
   stamps: string[];          // stop ids, in earned order

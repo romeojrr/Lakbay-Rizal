@@ -23,7 +23,8 @@ describe('Layout header', () => {
 
     expect(within(header).getByRole('link', { name: 'LAKBAY RIZAL' })).toHaveAttribute('href', '/');
     const regions = within(header).getByRole('navigation', { name: 'Regions' });
-    expect(within(regions).getAllByRole('link')).toHaveLength(content.regions.length);
+    // In Story mode with no completed stops, only Philippines is unlocked
+    expect(within(regions).getAllByRole('link')).toHaveLength(1);
     expect(within(header).getByRole('link', { name: 'Scenes' })).toHaveAttribute('href', '/scenes');
     expect(within(header).getByRole('link', { name: 'Passport · 0/25' })).toHaveAttribute(
       'href',

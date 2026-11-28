@@ -94,6 +94,7 @@ describe('language switch (FR-86)', () => {
   it('a saved Filipino choice shows Filipino from the start', async () => {
     useProgress.setState({
       ...initialProgress(),
+      mode: 'free',
       seenIntro: true,
       settings: { ...initialProgress().settings, lang: 'fil' },
     });
@@ -108,7 +109,10 @@ describe('language switch (FR-86)', () => {
   });
 
   it('keeps English content if the Filipino files cannot be fetched', async () => {
-    fetchMock.mockImplementation(async () => ({ ok: false, status: 503 }) as Response);
+    for (let file = 0; file < 3; file += 1) {
+      fetchMock.mockResolvedValueOnce({ ok: false, status: 503 } as Response);
+    }
+    useProgress.getState().setMode('free'); // Avoid locked regions in Story mode
     const user = userEvent.setup();
     renderAt('/settings');
     await user.click(await screen.findByRole('radio', { name: 'Filipino' }));
@@ -118,5 +122,20 @@ describe('language switch (FR-86)', () => {
     expect(within(filHeader).getByRole('link', { name: /Europe/ })).toBeVisible();
     // The Filipino files did not load, so Settings says the translation may be incomplete.
     expect(screen.getByRole('button', { name: 'Draft translation' })).toBeVisible();
+  });
+
+  it('keeps the current page usable when a translation file returns malformed data', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ status: 'reviewed', stops: null }),
+    } as Response);
+    const user = userEvent.setup();
+    const router = renderAt('/settings');
+    await user.click(await screen.findByRole('radio', { name: 'Filipino' }));
+
+    expect(await screen.findByRole('link', { name: 'Mga Tagpo' })).toBeVisible();
+    expect(await screen.findByRole('link', { name: /Philippines/ })).toBeVisible();
+    expect(screen.getByRole('radio', { name: 'Filipino' })).toBeChecked();
+    expect(router.state.location.pathname).toBe('/settings');
   });
 });

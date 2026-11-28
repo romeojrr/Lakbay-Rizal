@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { MapStop } from '../../features/map/mapModel';
 import { t } from '../../i18n/t';
 import { cx } from '../../lib/cx';
+import LockIcon from '../LockIcon/LockIcon';
 import { useEnterStop } from '../MapView/useEnterStop';
 import { pinColor } from '../Pin/pinLook';
 import styles from './StopRow.module.css';
@@ -36,7 +37,10 @@ export default function StopRow({ member, onLocked }: StopRowProps) {
           {stop.place.label}
         </Link>
       )}
-      <span className={styles.status}>{t(`status.${state}`)}</span>
+      <span className={styles.status}>
+        {state === 'locked' && <LockIcon />}
+        {t(`status.${state}`)}
+      </span>
     </li>
   );
 }

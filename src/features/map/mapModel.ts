@@ -8,7 +8,7 @@ import {
   type JourneyMode,
   type ProgressLike,
 } from '../../content/selectors';
-import { isInsideMap, projectToPercent, type MapBounds, type MapPoint } from '../../lib/projection';
+import { projectToPercent, type MapPoint } from '../../lib/projection';
 
 export const TIMELINE_START = 1861;
 export const TIMELINE_END = 1896;
@@ -24,10 +24,11 @@ export interface MapStop {
   state: PinState;
 }
 
+export type PinGroupKind = 'single' | 'cluster';
 export interface PinGroup {
   key: string;
-  /** single = one stop; cluster = overlapping stops; inset = the stops shown in the region's inset map. */
-  kind: 'single' | 'cluster' | 'inset';
+  /** single = one stop; cluster = overlapping stops. */
+  kind: PinGroupKind;
   members: MapStop[];
   /** The member that decides the pin's color and state. */
   lead: MapStop;
@@ -36,6 +37,8 @@ export interface PinGroup {
   dimmed: boolean;
   /** Holds the stop the timeline points at. */
   highlighted: boolean;
+  /** Distinguishes visits to the same place in the close-up view. */
+  showYear?: boolean;
 }
 
 export function getPinState(
@@ -79,7 +82,10 @@ export function clusterByDistance<T extends { point: MapPoint }>(
   items: readonly T[],
   size: { w: number; h: number },
   distancePx = CLUSTER_DISTANCE_PX,
+  zoom = 1,
 ): T[][] {
+  // At higher zoom levels, cluster distance decreases so pins separate into individual dots.
+  const adjustedDistance = distancePx / Math.pow(zoom, 2);
   const parent = items.map((_, i) => i);
   const find = (i: number): number => {
     while (parent[i] !== i) i = parent[i] ?? i;
@@ -90,7 +96,7 @@ export function clusterByDistance<T extends { point: MapPoint }>(
       if (j <= i) return;
       const dx = ((a.point.x - b.point.x) / 100) * size.w;
       const dy = ((a.point.y - b.point.y) / 100) * size.h;
-      if (Math.hypot(dx, dy) < distancePx) parent[find(j)] = find(i);
+      if (Math.hypot(dx, dy) < adjustedDistance) parent[find(j)] = find(i);
     });
   });
   const groups = new Map<number, T[]>();
@@ -101,13 +107,9 @@ export function clusterByDistance<T extends { point: MapPoint }>(
   return [...groups.values()];
 }
 
-function centroid(points: readonly MapPoint[]): MapPoint {
+export function centroid(points: readonly MapPoint[]): MapPoint {
   const sum = points.reduce((acc, p) => ({ x: acc.x + p.x, y: acc.y + p.y }), { x: 0, y: 0 });
   return { x: sum.x / points.length, y: sum.y / points.length };
-}
-
-export function isInsideBounds(stop: Stop, bounds: MapBounds): boolean {
-  return isInsideMap(projectToPercent(stop.place.lat, stop.place.lon, bounds));
 }
 
 export function buildPinGroups(
@@ -115,31 +117,72 @@ export function buildPinGroups(
   mapStops: readonly MapStop[],
   timelineYear: number,
   timelineStopId: string | undefined,
+  zoom = 1,
 ): PinGroup[] {
-  const inset = region.inset;
-  const insetMembers = inset ? mapStops.filter((m) => isInsideBounds(m.stop, inset)) : [];
-  const useInset = insetMembers.length >= 2;
-  const rest = useInset ? mapStops.filter((m) => !insetMembers.includes(m)) : mapStops;
-
-  const raw: { kind: PinGroup['kind']; members: MapStop[] }[] = [
-    ...(useInset ? [{ kind: 'inset' as const, members: insetMembers }] : []),
-    ...clusterByDistance(rest, region).map((members) => ({
-      kind: members.length > 1 ? ('cluster' as const) : ('single' as const),
-      members,
-    })),
-  ];
-
-  return raw
-    .map(({ kind, members }) => ({
-      key: members.map((m) => m.stop.id).join('+'),
-      kind,
-      members,
-      lead: leadOf(members),
-      point: centroid(members.map((m) => m.point)),
-      dimmed: members.every((m) => m.stop.year > timelineYear),
-      highlighted: members.some((m) => m.stop.id === timelineStopId),
-    }))
+  return clusterByDistance(mapStops, region, CLUSTER_DISTANCE_PX, zoom)
+    .map((members) => pinGroup(members, timelineYear, timelineStopId))
     .sort((a, b) => (a.members[0]?.stop.order ?? 0) - (b.members[0]?.stop.order ?? 0));
+}
+
+function pinGroup(
+  members: MapStop[],
+  timelineYear: number,
+  timelineStopId: string | undefined,
+): PinGroup {
+  const lead = leadOf(members);
+  return {
+    key: members.map((m) => m.stop.id).join('+'),
+    kind: members.length > 1 ? 'cluster' : 'single',
+    members,
+    lead,
+    point: members.length === 1 ? lead.point : centroid(members.map((m) => m.point)),
+    dimmed: members.every((m) => m.stop.year > timelineYear),
+    highlighted: members.some((m) => m.stop.id === timelineStopId),
+  };
+}
+
+/** Give close stops space to render individually, even when two coordinates coincide. */
+export function spreadPinGroups(
+  overview: readonly PinGroup[],
+  size: { w: number; h: number },
+  columns: number,
+  timelineYear: number,
+  timelineStopId: string | undefined,
+): PinGroup[] {
+  const columnGap = 124;
+  const rowGap = 68;
+
+  return overview.flatMap((group) => {
+    if (group.kind === 'single') return [group];
+    const rows = Math.ceil(group.members.length / columns);
+    const halfWidth = ((Math.min(columns, group.members.length) - 1) * columnGap) / 2;
+    const halfHeight = ((rows - 1) * rowGap) / 2;
+    const centerX = Math.max(
+      halfWidth + 64,
+      Math.min((group.point.x * size.w) / 100, size.w - halfWidth - 64),
+    );
+    const centerY = Math.max(
+      halfHeight + 44,
+      Math.min((group.point.y * size.h) / 100, size.h - halfHeight - 30),
+    );
+    const names = group.members.map((member) => member.stop.place.label);
+
+    return group.members.map((member, index) => {
+      const row = Math.floor(index / columns);
+      const rowSize = Math.min(columns, group.members.length - row * columns);
+      const x = centerX + ((index % columns) - (rowSize - 1) / 2) * columnGap;
+      const y = centerY + (row - (rows - 1) / 2) * rowGap;
+      return {
+        ...pinGroup([member], timelineYear, timelineStopId),
+        point: {
+          x: (100 * x) / size.w,
+          y: (100 * y) / size.h,
+        },
+        showYear:
+          names.indexOf(member.stop.place.label) !== names.lastIndexOf(member.stop.place.label),
+      };
+    });
+  });
 }
 
 /** Unique place labels of a group, e.g. "Ghent · Brussels". */

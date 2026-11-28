@@ -11,6 +11,7 @@ import styles from './TopBar.module.css';
 interface TopBarProps {
   regions: readonly Pick<Region, 'id' | 'label'>[];
   nextRegion?: RegionId;
+  lockedRegions?: RegionId[];
   earned: number;
   total: number;
 }
@@ -20,18 +21,18 @@ interface TopBarProps {
  * Passport move to the map screen and the bottom navigation on phones. The language choice
  * lives in Settings; the gear opens it (owner, 2026-11-26).
  */
-export default function TopBar({ regions, nextRegion, earned, total }: TopBarProps) {
+export default function TopBar({ regions, nextRegion, lockedRegions, earned, total }: TopBarProps) {
   return (
     <header className={styles.bar}>
       <div className={styles.inner}>
-        <Link to="/" className={styles.logo}>
+        <Link to="/" className={styles.logo} aria-label={t('app.logo')}>
           <span className={styles.logoSprite} aria-hidden="true">
             <img className="pix" src={asset('assets/sprites/rizal_adult_suit.png')} alt="" />
           </span>
           <span className={styles.logoText}>{t('app.logo')}</span>
         </Link>
         <div className={styles.tabs}>
-          <RegionTabs regions={regions} nextRegion={nextRegion} />
+          <RegionTabs regions={regions} nextRegion={nextRegion} lockedRegions={lockedRegions} />
         </div>
         <Link to="/scenes" className={styles.link}>
           {t('nav.scenes')}

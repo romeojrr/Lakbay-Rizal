@@ -31,7 +31,7 @@ describe('projectToPercent', () => {
   });
 
   // SRS §8.6 check values, using each stop's coordinates from content (tolerance ±1 %).
-  const checks: [string, RegionId | 'inset', string, number, number][] = [
+  const checks: [string, RegionId, string, number, number][] = [
     ['Madrid', 'europe', 'madrid-1882', 22.4, 77.1],
     ['Barcelona', 'europe', 'barcelona-1882', 36.7, 72.6],
     ['Biarritz', 'europe', 'biarritz-1891', 27.6, 62.9],
@@ -42,17 +42,17 @@ describe('projectToPercent', () => {
     ['Leipzig', 'europe', 'leipzig-1886', 61.5, 26.0],
     ['Berlin', 'europe', 'berlin-1887', 63.8, 20.8],
     ['Leitmeritz', 'europe', 'leitmeritz-1887', 65.6, 29.9],
-    ['Manila', 'philippines', 'manila-1892', 40.6, 36.3],
     ['Dapitan', 'philippines', 'dapitan-1892', 56.3, 74.7],
-    ['Manila (Intramuros, inset)', 'inset', 'ateneo-1872', 28.4, 19.9],
-    ['Biñan (inset)', 'inset', 'binan-1869', 40.9, 51.1],
-    ['Calamba (inset)', 'inset', 'calamba-1861', 52.3, 67.1],
+    // Ateneo, Biñan, Calamba are Philippine stops now on the main map, not an inset
+    ['Ateneo (Intramuros)', 'philippines', 'ateneo-1872', 40.9, 36.4],
+    ['Biñan', 'philippines', 'binan-1869', 41.5, 38.1],
+    ['Calamba', 'philippines', 'calamba-1861', 41.4, 38.6],
     ['Tokyo', 'asia', 'japan-1888', 84.8, 19.6],
     ['Hong Kong', 'asia', 'hongkong-1891', 11.9, 80.5],
   ];
 
-  it.each(checks)('%s matches the art', (_name, mapId, stopId, x, y) => {
-    const bounds = mapId === 'inset' ? region('philippines').inset : region(mapId);
+  it.each(checks)('%s matches the art', (_name, regionId, stopId, x, y) => {
+    const bounds = region(regionId);
     if (!bounds) throw new Error('missing bounds');
     const { lat, lon } = stopPlace(stopId);
     const point = projectToPercent(lat, lon, bounds);

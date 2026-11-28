@@ -7,7 +7,7 @@ interface ModeToggleProps {
   onChange: (mode: JourneyMode) => void;
 }
 
-const MODES: JourneyMode[] = ['guided', 'free'];
+const MODES: JourneyMode[] = ['story', 'free'];
 
 /** Guided journey vs Free explore (GD-1, GD-2, FR-18). */
 export default function ModeToggle({ mode, onChange }: ModeToggleProps) {

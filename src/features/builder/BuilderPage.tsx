@@ -4,7 +4,7 @@ import BackLink from '../../components/BackLink/BackLink';
 import Panel from '../../components/Panel/Panel';
 import { isUnlocked } from '../../content/selectors';
 import { t } from '../../i18n/t';
-import { useProgress } from '../../store/progress';
+import { selectJourneyCompleted, selectJourneyVisited, useProgress } from '../../store/progress';
 import BuilderRun from './BuilderRun';
 import styles from './BuilderPage.module.css';
 
@@ -12,8 +12,8 @@ import styles from './BuilderPage.module.css';
 export default function BuilderPage() {
   const { content, stops } = useRootData();
   const mode = useProgress((s) => s.mode);
-  const completed = useProgress((s) => s.completed);
-  const visited = useProgress((s) => s.visited);
+  const completed = useProgress(selectJourneyCompleted);
+  const visited = useProgress(selectJourneyVisited);
   const stop = stops.find((s) => s.builder);
 
   if (!stop || stop.status === 'outline' || !isUnlocked(stop, stops, { completed }, mode)) {

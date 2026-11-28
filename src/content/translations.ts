@@ -15,6 +15,7 @@ export function loadTranslations(fetchImpl: typeof fetch = fetch): Promise<FilCo
     },
     () => {
       cache = null; // try again next time
+      loaded = null;
       return null;
     },
   );
@@ -46,14 +47,9 @@ async function fetchAll(fetchImpl: typeof fetch): Promise<FilContent> {
       return [name, (await response.json()) as unknown] as const;
     }),
   );
-  const content = Object.fromEntries(entries) as unknown as FilContent;
-  if (import.meta.env.DEV) {
-    // The build checks these files fully; in development, catch a broken file early.
-    const { FIL_FILE_SCHEMAS } = await import('./schemas.v3');
-    for (const name of FIL_CONTENT_FILES) {
-      const result = FIL_FILE_SCHEMAS[name].safeParse(content[name]);
-      if (!result.success) console.warn(`[content] ${name}.json:`, result.error.issues);
-    }
-  }
-  return content;
+  // Translation files load separately from the app and may be from a stale deployment.
+  const { FIL_FILE_SCHEMAS } = await import('./schemas.v3');
+  return Object.fromEntries(
+    entries.map(([name, value]) => [name, FIL_FILE_SCHEMAS[name].parse(value)]),
+  ) as unknown as FilContent;
 }

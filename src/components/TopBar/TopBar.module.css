@@ -82,7 +82,7 @@
 }
 
 /* Narrow desktop/tablet bars: keep everything on one line. */
-@container topbar (max-width: 1000px) {
+@container topbar (max-width: 1100px) {
   .logoText {
     display: none;
   }

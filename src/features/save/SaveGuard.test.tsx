@@ -101,7 +101,9 @@ describe('/timeline (FR-88)', () => {
     );
     expect(within(main).getAllByRole('listitem')).toHaveLength(2);
     await user.click(
-      within(screen.getByRole('group', { name: 'Theme' })).getByRole('button', { name: 'Cause' }),
+      within(screen.getByRole('group', { name: 'Theme' })).getByRole('button', {
+        name: 'Movement',
+      }),
     );
     expect(screen.getByRole('status')).toHaveTextContent('Showing 1 of 25 stops');
   });
@@ -119,7 +121,7 @@ describe('certificate (FR-87)', () => {
     const user = userEvent.setup();
     const quizStops = content.stops.filter((s) => s.quiz.length > 0).map((s) => s.id);
     useProgress.setState({
-      completed: quizStops,
+      stamps: quizStops,
       xp: 1900,
       stampGrade: { 'calamba-1861': 'gold' },
     });

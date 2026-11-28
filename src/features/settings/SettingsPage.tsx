@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog';
 import DraftBadge from '../../components/LanguageSwitch/DraftBadge';
-import ModeToggle from '../../components/ModeToggle/ModeToggle';
 import Panel from '../../components/Panel/Panel';
 import { getTranslations, isDraftTranslation } from '../../content/translations';
 import { LANGS, type Lang } from '../../i18n/language';
@@ -15,6 +14,8 @@ import styles from './SettingsPage.module.css';
 import { useTip } from '../guide/TipBubble';
 import SaveCodePanel from './SaveCodePanel';
 import SoundSettings from './SoundSettings';
+import AccountPanel from '../account/AccountPanel';
+import { useAccount } from '../account/account';
 
 type Settings = Progress['settings'];
 
@@ -95,13 +96,12 @@ function LanguageChoice() {
   );
 }
 
-/** /settings — language, text size, motion, journey mode, sound, save code, reset (FR-71). */
+/** /settings — language, text size, motion, sound, save code, reset (FR-71). */
 export default function SettingsPage() {
   useTip('settings-first'); // §3.7: a one-time hint from Rizal
   const navigate = useNavigate();
-  const mode = useProgress((s) => s.mode);
-  const setMode = useProgress((s) => s.setMode);
   const reset = useProgress((s) => s.reset);
+  const accountActive = useAccount((s) => s.phase === 'active');
   const [confirming, setConfirming] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -119,6 +119,7 @@ export default function SettingsPage() {
   return (
     <Panel className={styles.panel}>
       <h1 className={styles.title}>{t('settings.title')}</h1>
+      <AccountPanel />
       <LanguageChoice />
       <Choice
         name="textSize"
@@ -143,9 +144,6 @@ export default function SettingsPage() {
           {t('settings.motionDevice')}
         </p>
       )}
-      <div className={styles.fieldset}>
-        <ModeToggle mode={mode} onChange={setMode} />
-      </div>
       <div className={styles.fieldset}>
         <h2 className={styles.legend}>{t('settings.replayTour')}</h2>
         <p className={styles.help}>{t('settings.replayHelp')}</p>
@@ -175,7 +173,7 @@ export default function SettingsPage() {
       <ConfirmDialog
         open={confirming}
         title={t('settings.resetConfirmTitle')}
-        message={t('settings.resetConfirmBody')}
+        message={t(accountActive ? 'account.resetConfirmBody' : 'settings.resetConfirmBody')}
         confirmLabel={t('settings.resetConfirm')}
         onConfirm={doReset}
         onCancel={() => setConfirming(false)}

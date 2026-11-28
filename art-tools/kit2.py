@@ -82,8 +82,20 @@ def water(c, y0, y1, rid, seed=3, base=3, top_tone=4):
         yy = int(rng.integers(y0 + 1, y1))
         L = int(2 + (yy - y0) * 0.18 + rng.integers(0, 6))
         xx = int(rng.integers(0, W - L))
-        c.adjust(c.rect(xx, yy, xx + L, yy), 1 if rng.random() < 0.6 else -1)
+        tone = 1 if rng.random() < 0.6 else -1
+        xx, yy = ripple_position(c, xx, yy, y0, y1)
+        c.adjust(c.rect(xx, yy, xx + L, yy) & m, tone)
     return m
+
+
+def ripple_position(c, x, y, top, bottom):
+    """Drift the surface highlights along a short looping path."""
+    if c.motion_phase is None:
+        return x, y
+    phase = c.motion_phase + y * 0.12 + x * 0.018
+    x = int(x) + round(4 * np.sin(phase))
+    y = int(y) + round(2 * np.cos(phase))
+    return x, min(bottom, max(top, y))
 
 
 def reflect(c, src_mask, y_line, water_mask, d=-1):

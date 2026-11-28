@@ -8,7 +8,9 @@ import { getVisibleStops, shouldIncludeDrafts } from '../content/selectors';
 import LandingPage from '../features/landing/LandingPage';
 import HomeRedirect from '../features/map/HomeRedirect';
 import MapPage from '../features/map/MapPage';
+import AuthPage from '../features/account/AuthPage';
 import { useProgress } from '../store/progress';
+import { reconcileRewards } from '../store/migrations';
 import ContentError from './ContentError';
 import Layout from './Layout';
 import LoadingScreen from './LoadingScreen';
@@ -35,7 +37,11 @@ export async function rootLoader(): Promise<RootData> {
     buildFlag: __INCLUDE_DRAFTS__,
     previewParam: isPreviewMode(window.location.search),
   });
-  return { content, stops: getVisibleStops(content.stops, includeDrafts), ...game };
+  const stops = getVisibleStops(content.stops, includeDrafts);
+  const progress = useProgress.getState();
+  const recovered = reconcileRewards(progress, content, game.gamification, stops);
+  if (recovered !== progress) useProgress.setState(recovered);
+  return { content, stops, ...game };
 }
 
 /**
@@ -59,6 +65,8 @@ export function createRoutes(loader: RootLoader = rootLoader): RouteObject[] {
       HydrateFallback: LoadingScreen,
       children: [
         { index: true, Component: LandingPage },
+        { path: 'login', element: <AuthPage key="login" /> },
+        { path: 'signup', element: <AuthPage key="signup" creating /> },
         { path: 'map', Component: HomeRedirect },
         { path: 'region/:regionId', Component: MapPage },
         { path: 'stop/:stopId', lazy: page(() => import('../features/stop/StopPage')) },

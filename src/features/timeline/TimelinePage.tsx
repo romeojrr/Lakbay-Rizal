@@ -8,7 +8,7 @@ import type { RegionId, Theme } from '../../content/schemas';
 import { getNextStop, isUnlocked, sortByOrder } from '../../content/selectors';
 import { t, type MessageKey } from '../../i18n/t';
 import { asset } from '../../lib/asset';
-import { useProgress } from '../../store/progress';
+import { activeJourney, useProgress } from '../../store/progress';
 import styles from './TimelinePage.module.css';
 
 type Status = 'completed' | 'visited' | 'next' | 'open' | 'locked';
@@ -54,7 +54,9 @@ function Filter<V extends string>(props: {
  */
 export default function TimelinePage() {
   const { stops, content } = useRootData();
-  const { completed, visited, stamps, mode } = useProgress();
+  const progress = useProgress();
+  const { stamps, mode } = progress;
+  const { completed, visited } = activeJourney(progress);
   const [theme, setTheme] = useState<Theme | 'all'>('all');
   const [region, setRegion] = useState<RegionId | 'all'>('all');
   const next = getNextStop(stops, { completed });

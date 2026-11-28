@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createRoutes, routerFuture, type RootLoader } from '../../app/routes';
+import { sortByOrder } from '../../content/selectors';
 import { initialProgress, useProgress } from '../../store/progress';
 import { realContent, rootData } from '../../test/content';
 import { availableMaterials, isTownComplete, shortfall } from './builderModel';
@@ -10,6 +11,18 @@ import { availableMaterials, isTownComplete, shortfall } from './builderModel';
 const content = realContent();
 const { builder } = content;
 const loader: RootLoader = async () => rootData(content);
+
+function playBuilderInStory() {
+  const dapitan = content.stops.find((stop) => stop.builder);
+  if (!dapitan) throw new Error('Dapitan');
+  const completed = sortByOrder(content.stops)
+    .filter((stop) => stop.order < dapitan.order)
+    .map((stop) => stop.id);
+  useProgress.setState({
+    mode: 'story',
+    story: { visited: [...completed, dapitan.id], completed },
+  });
+}
 
 function renderAt(path: string) {
   const router = createMemoryRouter(createRoutes(loader), {
@@ -105,6 +118,7 @@ describe('Dapitan builder page (M5)', () => {
 
   it('building all three gives the Dapitan stamp once (§3.5)', async () => {
     const user = userEvent.setup();
+    playBuilderInStory();
     renderAt('/dapitan/build');
     await user.click(await screen.findByRole('button', { name: 'Build the Clinic' }));
     await user.click(screen.getByRole('button', { name: 'Build the Water system' }));
@@ -137,6 +151,7 @@ describe('Dapitan builder page (M5)', () => {
 
   it('Restart builder resets only the builder', async () => {
     const user = userEvent.setup();
+    playBuilderInStory();
     renderAt('/dapitan/build');
     await user.click(await screen.findByRole('button', { name: 'Build the Clinic' }));
     await user.click(screen.getByRole('button', { name: 'Build the Water system' }));

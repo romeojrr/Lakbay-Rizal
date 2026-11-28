@@ -4,7 +4,14 @@
 // recorded without a toast.
 import type { BuilderProject, Content, Question, Stop } from '../content/schemas';
 import type { Gamification } from '../content/schemas.v3';
-import { useProgress, type Progress, type QuizResult, type StampGrade } from '../store/progress';
+import {
+  selectJourneyCompleted,
+  selectStoryCompleted,
+  useProgress,
+  type Progress,
+  type QuizResult,
+  type StampGrade,
+} from '../store/progress';
 import { useUi } from '../store/ui';
 import { answerXp, metAchievements, rankFor } from './rules';
 
@@ -45,7 +52,11 @@ export function makeGame(content: Content, rules: Gamification): Game {
   /** Achievements and rank after a change; `xpBefore` decides a rank-up. */
   const settle = (xpBefore: number) => {
     const now = store.getState();
-    const met = metAchievements(rules, { progress: now, content });
+    if (now.mode === 'free') return;
+    const met = metAchievements(rules, {
+      progress: { ...now, completed: selectStoryCompleted(now) },
+      content,
+    });
     const fresh = met.filter((id) => !now.achievements.includes(id));
     if (fresh.length > 0) store.setState({ achievements: [...now.achievements, ...fresh] });
     const { celebrate } = useUi.getState();
@@ -70,7 +81,7 @@ export function makeGame(content: Content, rules: Gamification): Game {
   return {
     answer: withSettle((stop, question, correct, attempts, hint) => {
       const state: Progress = store.getState();
-      if (state.completed.includes(stop.id)) return { xp: 0 };
+      if (state.mode === 'free' || selectStoryCompleted(state).includes(stop.id)) return { xp: 0 };
       if (!correct) {
         store.setState({ streak: 0 });
         return { xp: 0 };
@@ -97,10 +108,12 @@ export function makeGame(content: Content, rules: Gamification): Game {
     }),
 
     finishQuiz: withSettle((stop, results, grade) => {
-      const fresh = store.getState().finishQuiz(stop, results, grade);
+      const before = store.getState();
+      const advanced = !selectJourneyCompleted(before).includes(stop.id);
+      const fresh = before.finishQuiz(stop, results, grade);
       // §5.6: the traveller heads for the next stop on the map.
       const next = content.stops.find((s) => s.order === stop.order + 1);
-      if (fresh && next) useUi.setState({ travel: { from: stop.id, to: next.id } });
+      if (advanced && next) useUi.setState({ travel: { from: stop.id, to: next.id } });
       const perfect = results.length > 0 && results.every((r) => r.attempts === 1);
       if (fresh && perfect) {
         store.setState((s) => ({ perfectStops: [...s.perfectStops, stop.id] }));
@@ -110,6 +123,7 @@ export function makeGame(content: Content, rules: Gamification): Game {
     }),
 
     chaptersRead: withSettle((stop, count, quiet) => {
+      if (store.getState().mode === 'free') return;
       const before = store.getState().chaptersRead[stop.id] ?? 0;
       if (count <= before) return;
       store.getState().markChaptersRead(stop.id, count);
@@ -118,15 +132,18 @@ export function makeGame(content: Content, rules: Gamification): Game {
     }),
 
     readMore: withSettle((stopId) => {
-      if (store.getState().readMoreOpened.includes(stopId)) return;
+      const state = store.getState();
+      if (state.mode === 'free' || state.readMoreOpened.includes(stopId)) return;
       store.setState((s) => ({ readMoreOpened: [...s.readMoreOpened, stopId] }));
       addXp(rules.xp.readMoreOpened);
     }),
 
     build: withSettle((project) => {
-      if (store.getState().builder[project]) return;
-      store.getState().build(project);
-      addXp(rules.xp.builderProject);
+      const state = store.getState();
+      const built = state.mode === 'story' ? state.builder : state.freeBuilder;
+      if (built[project]) return;
+      state.build(project);
+      if (state.mode === 'story') addXp(rules.xp.builderProject);
     }),
 
     check: withSettle(() => undefined),

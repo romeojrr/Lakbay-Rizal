@@ -8,6 +8,7 @@ import type { JourneyMode } from '../content/selectors';
 import { browserLanguage, type Lang } from '../i18n/language';
 import { CURRENT_VERSION, migrateProgress, sanitizeProgress } from './migrations';
 import { useSaveStatus } from './saveStatus';
+import { useUi } from './ui';
 
 export const STORAGE_KEY = 'lakbay-rizal:v1';
 export const CORRUPT_KEY = `${STORAGE_KEY}:corrupt`;
@@ -24,16 +25,22 @@ export interface QuizResult {
   hintOpened: boolean;
 }
 
-/** Store version 3 (v2.3 §8.4, with music on by default). Older saves are upgraded in migrations.ts. */
-export interface Progress {
-  version: 3;
-  mode: JourneyMode;
+interface JourneyProgress {
   visited: string[];
   completed: string[];
+}
+
+export interface Progress extends JourneyProgress {
+  version: typeof CURRENT_VERSION;
+  mode: JourneyMode;
+  /** Null only while a legacy save is waiting for the stop order to load. */
+  story: JourneyProgress | null;
+  legacyRewards?: true;
   stamps: string[];
   items: string[];
   materials: { bamboo: number; stone: number; tools: number };
   builder: { school: boolean; clinic: boolean; water: boolean };
+  freeBuilder: Progress['builder'];
   seenIntro: boolean;
   newStamp?: string;
   // --- v2.3 ---
@@ -53,7 +60,12 @@ export interface Progress {
   tourDone: boolean;
   /** Stop id → the languages it was read in (the `bilingual` achievement, §3.10). */
   readIn: Record<string, Lang[]>;
-  save: { lastExportAt?: string; remindersOn: boolean; persisted?: boolean };
+  save: {
+    lastExportAt?: string;
+    storyExported?: boolean;
+    remindersOn: boolean;
+    persisted?: boolean;
+  };
   certificateName?: string;
   settings: {
     textSize: 'normal' | 'large';
@@ -88,14 +100,17 @@ export function defaultSettings(): Progress['settings'] {
 
 export function initialProgress(): Progress {
   return {
-    version: 3,
-    mode: 'guided',
+    version: CURRENT_VERSION,
+    mode: 'story',
     visited: [],
     completed: [],
+    story: { visited: [], completed: [] },
+    legacyRewards: undefined,
     stamps: [],
     items: [],
     materials: { bamboo: 0, stone: 0, tools: 0 },
     builder: { school: false, clinic: false, water: false },
+    freeBuilder: { school: false, clinic: false, water: false },
     seenIntro: false,
     newStamp: undefined,
     xp: 0,
@@ -126,13 +141,13 @@ interface ProgressActions {
   /**
    * GD-3 / GD-4: completes a stop and gives its stamp, item and materials once.
    * `quiet` (the final stop, GD-6) adds the stamp without the "New!" tag.
-   * Returns true the first time, false if the stop was already completed.
+   * Returns true when Story rewards are earned for the first time.
    */
   complete: (stop: Stop, options?: { quiet?: boolean }) => boolean;
   /**
    * §3.8: a finished quiz completes the stop (rewards once, GD-4) and grades its stamp; a gold
    * grade replaces silver, never the other way. `results` feed XP and achievements (U5).
-   * Returns true the first time the stop is completed.
+   * Returns true when Story rewards are earned for the first time.
    */
   finishQuiz: (stop: Stop, results: readonly QuizResult[], grade: StampGrade) => boolean;
   /** FR-51: the "New!" tag goes once the passport has been opened. */
@@ -151,6 +166,8 @@ interface ProgressActions {
   markChaptersRead: (stopId: string, count: number) => void;
   /** Starts again from nothing (Settings → Reset progress). */
   reset: () => void;
+  /** Clears the guided journey and starts it again from the first stop. */
+  restartStory: () => void;
 }
 
 export type ProgressStore = Progress & ProgressActions;
@@ -158,6 +175,11 @@ export type ProgressStore = Progress & ProgressActions;
 // --- Storage ---------------------------------------------------------------
 
 let loadProblem = false;
+let guestStoragePaused = false;
+
+export function pauseGuestStorage(paused: boolean): void {
+  guestStoragePaused = paused;
+}
 
 /** True once if the saved progress was damaged and had to be reset. */
 export function consumeLoadProblem(): boolean {
@@ -196,6 +218,7 @@ const storage: PersistStorage<Progress> = {
     }
   },
   setItem(name, value) {
+    if (guestStoragePaused) return;
     try {
       localStorage.setItem(name, JSON.stringify(value));
       useSaveStatus.getState().report(true);
@@ -217,20 +240,48 @@ const storage: PersistStorage<Progress> = {
 
 const add = (list: string[], id: string) => (list.includes(id) ? list : [...list, id]);
 
+const emptyJourney: JourneyProgress = { visited: [], completed: [] };
+
+export function activeJourney(progress: Progress): JourneyProgress {
+  return progress.mode === 'story' ? (progress.story ?? emptyJourney) : progress;
+}
+
+export const selectJourneyCompleted = (progress: Progress) => activeJourney(progress).completed;
+export const selectJourneyVisited = (progress: Progress) => activeJourney(progress).visited;
+export const selectStoryCompleted = (progress: Progress) =>
+  (progress.story ?? emptyJourney).completed;
+
 export const useProgress = create<ProgressStore>()(
   persist(
     (set, get) => ({
       ...initialProgress(),
       setMode: (mode) => set({ mode }),
       visit: (stopId) =>
-        set((s) => (s.visited.includes(stopId) ? s : { visited: [...s.visited, stopId] })),
+        set((s) => {
+          const visited = add(s.visited, stopId);
+          const story = s.story ?? emptyJourney;
+          const storyVisited = s.mode === 'story' ? add(story.visited, stopId) : story.visited;
+          if (visited === s.visited && storyVisited === story.visited) return s;
+          return {
+            visited,
+            story: storyVisited === story.visited ? s.story : { ...story, visited: storyVisited },
+          };
+        }),
       complete: (stop, options = {}) => {
         const state = get();
-        if (state.completed.includes(stop.id)) return false;
+        const story = state.story ?? emptyJourney;
+        const visited = add(state.visited, stop.id);
+        const completed = add(state.completed, stop.id);
+        if (state.mode === 'free') {
+          if (completed !== state.completed) set({ visited, completed });
+          return false;
+        }
+        if (story.completed.includes(stop.id)) return false;
         const { item, materials = {} } = stop.rewards;
         set({
-          visited: add(state.visited, stop.id),
-          completed: [...state.completed, stop.id],
+          visited,
+          completed,
+          story: { visited: add(story.visited, stop.id), completed: [...story.completed, stop.id] },
           stamps: add(state.stamps, stop.id),
           items: item ? add(state.items, item) : state.items,
           materials: {
@@ -244,6 +295,7 @@ export const useProgress = create<ProgressStore>()(
       },
       finishQuiz: (stop, _results, grade) => {
         const fresh = get().complete(stop);
+        if (get().mode === 'free') return fresh;
         set((s) =>
           s.stampGrade[stop.id] === 'gold'
             ? s
@@ -252,23 +304,55 @@ export const useProgress = create<ProgressStore>()(
         return fresh;
       },
       markPassportSeen: () => set((s) => (s.newStamp === undefined ? s : { newStamp: undefined })),
-      build: (project) => set((s) => ({ builder: { ...s.builder, [project]: true } })),
-      resetBuilder: () => set({ builder: initialProgress().builder }),
+      build: (project) =>
+        set((s) =>
+          s.mode === 'story'
+            ? { builder: { ...s.builder, [project]: true } }
+            : { freeBuilder: { ...s.freeBuilder, [project]: true } },
+        ),
+      resetBuilder: () =>
+        set((s) =>
+          s.mode === 'story'
+            ? { builder: initialProgress().builder }
+            : { freeBuilder: initialProgress().freeBuilder },
+        ),
       setSettings: (settings) => set((s) => ({ settings: { ...s.settings, ...settings } })),
       setSeenIntro: () => set({ seenIntro: true }),
       markRead: (stopId, lang) =>
         set((s) => {
           const langs = s.readIn[stopId] ?? [];
-          return langs.includes(lang) ? s : { readIn: { ...s.readIn, [stopId]: [...langs, lang] } };
+          return s.mode === 'free' || langs.includes(lang)
+            ? s
+            : { readIn: { ...s.readIn, [stopId]: [...langs, lang] } };
         }),
       // Settings (language, text size…) are the player's choices, not progress: they stay.
       markChaptersRead: (stopId, count) =>
         set((s) =>
-          (s.chaptersRead[stopId] ?? 0) >= count
+          s.mode === 'free' || (s.chaptersRead[stopId] ?? 0) >= count
             ? s
             : { chaptersRead: { ...s.chaptersRead, [stopId]: count } },
         ),
-      reset: () => set((s) => ({ ...initialProgress(), settings: s.settings })),
+      reset: () => {
+        useUi.setState({ storyStep: {}, freeStoryStep: {} });
+        set((s) => ({ ...initialProgress(), settings: s.settings }));
+      },
+      restartStory: () => {
+        useUi.setState({
+          storyStep: {},
+          lastRegion: null,
+          timelineYear: null,
+          celebrations: [],
+          tip: null,
+        });
+        set((s) => ({
+          ...initialProgress(),
+          visited: s.visited,
+          completed: s.completed,
+          freeBuilder: s.freeBuilder,
+          save: { remindersOn: s.save.remindersOn, persisted: s.save.persisted },
+          settings: s.settings,
+        }));
+      },
     }),
     {
       name: STORAGE_KEY,

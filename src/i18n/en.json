@@ -54,8 +54,15 @@
     "study": "Study",
     "travel": "Travel",
     "writing": "Writing",
-    "cause": "Cause",
+    "movement": "Movement",
     "exile": "Exile"
+  },
+  "themeDescriptions": {
+    "study": "Education and schooling in Manila and Europe",
+    "travel": "Journeys across the Philippines, Asia, Europe and America",
+    "writing": "Writing novels, annotating histories and publishing",
+    "movement": "Advocacy and social reforms",
+    "exile": "Dapitan exile (1892–1896)"
   },
   "map": {
     "section": "Map",
@@ -72,7 +79,7 @@
     "enter": "Enter",
     "journey": "Journey",
     "locked": "Finish the previous stop first",
-    "guided": "Guided",
+    "story": "Story",
     "free": "Free explore",
     "timeline": "Timeline",
     "comingSoon": "Content coming soon"
@@ -107,7 +114,7 @@
   },
   "mode": {
     "label": "Journey mode",
-    "guided": "Guided",
+    "story": "Story",
     "free": "Free explore"
   },
   "stop": {
@@ -179,6 +186,7 @@
     "tryAgain": "Try again",
     "nextQuestion": "Next question ▶",
     "finish": "See your reward ▶",
+    "finishPractice": "Finish practice",
     "rightMark": "correct answer",
     "wrongMark": "your answer, not correct",
     "backToStory": "◀ Back to story",
@@ -212,6 +220,7 @@
   },
   "reward": {
     "title": "Stop complete!",
+    "practice": "Practice complete. Play in Story Mode to earn rewards.",
     "stamp": "{place} stamp",
     "andItem": "{stamp} and {item} are yours.",
     "onlyStamp": "{stamp} is yours.",
@@ -341,7 +350,7 @@
     "replayHelp": "Rizal shows you around the game again.",
     "soundEffects": "Sound effects",
     "volume": "Volume",
-    "musicHelp": "Short tunes for each region, made for this game. Quiet, and off on the final stop."
+    "musicHelp": "Quiet music changes with each scene. The final stop is silent."
   },
   "credits": {
     "title": "Credits",
@@ -368,11 +377,11 @@
     "card1Body": "Travel stop by stop across the Philippines, Asia, Europe and America. Each stop is a pixel-art scene of that place in that year.",
     "card2Title": "How to play",
     "card2Body": "Open a stop on the map, read the short story in the dialogue, then answer two questions. Each stop you finish adds a stamp to your passport.",
-    "card3Title": "Guided or free?",
-    "card3Body": "Guided opens the stops in order, one at a time. Free explore opens every stop now. You can switch at any time on the map.",
+    "card3Title": "Story or free?",
+    "card3Body": "Story opens the stops in order, one at a time. Free explore opens every stop now. You can switch at any time on the map.",
     "next": "Next ▶",
     "back": "◀ Back",
-    "startGuided": "Start guided",
+    "startGuided": "Begin story",
     "startFree": "Explore freely"
   },
   "notFound": {
@@ -515,11 +524,59 @@
     "statStops": "Stops",
     "statRegions": "Regions",
     "welcome": "Welcome to",
-    "start": "Begin the journey",
+    "start": "Begin Story",
     "continue": "Continue: {place} · {year}",
     "heading": "Heading to {place}, {year} …",
     "skip": "Skip",
     "sound": "Sound",
-    "talk": "Talk to Rizal"
+    "talk": "Talk to Rizal",
+    "restart": "Restart Story",
+    "restartConfirm": "This will erase your progress in Story mode. Continue?",
+    "restartConfirmTitle": "Restart Story?",
+    "restartConfirmButton": "Restart"
+  },
+  "account": {
+    "menu": "Account",
+    "guestTitle": "Continue as a guest?",
+    "guestWarning": "Guest progress is saved in this browser. It won’t sync to other devices and could be lost if you clear your browser data.",
+    "title": "Account and cloud save",
+    "guestOffline": "Playing as a guest. Progress and settings are saved in this browser.",
+    "guest": "Playing as a guest. Sign in or create an account to save progress across devices.",
+    "email": "Email",
+    "password": "Password",
+    "copyGuest": "Copy this browser’s guest progress if this account has no save yet.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "newAccount": "Create an account",
+    "create": "Create account",
+    "haveAccount": "Back to sign in",
+    "verifyEmail": "Check your email and open the confirmation link, then sign in.",
+    "confirmationReturn": "If you’ve confirmed your email, sign in to open your account save.",
+    "signedIn": "Signed in as {email}",
+    "rateLimited": "Too many attempts. Wait a moment and try again.",
+    "authError": "Could not sign in or create the account. Check your email and password and try again.",
+    "connectionError": "Could not connect to Supabase. Try again.",
+    "loading": "Opening your save…",
+    "loadFailed": "Your account save could not be opened. Try again or continue with your guest save.",
+    "retryLoad": "Retry loading",
+    "continueGuest": "Continue as guest",
+    "retrySave": "Retry cloud save",
+    "loadCloud": "Load account save",
+    "keepDevice": "Keep device progress",
+    "conflictConfirm": "This replaces this device’s unsynced account progress. Download a save code first if you want a backup.",
+    "backupError": "Could not keep a backup of unsynced progress. Download a save code before signing out.",
+    "resetConfirmBody": "This resets progress for your signed-in account when it syncs, including stamps, keepsakes and builder projects. It cannot be undone.",
+    "sync": {
+      "idle": "Getting your account save ready.",
+      "pending": "Saving to your account…",
+      "saved": "Progress saved to your account.",
+      "failed": "Changes haven’t reached your account. Retry when you’re connected.",
+      "conflict": "Another device changed the account save. Download a save code to back up this device’s progress, then load the account save."
+    },
+    "short": {
+      "pending": "Syncing",
+      "failed": "Cloud save failed",
+      "conflict": "Save conflict"
+    }
   }
 }

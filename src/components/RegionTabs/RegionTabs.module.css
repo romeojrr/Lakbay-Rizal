@@ -3,6 +3,15 @@
   composes: ui-btn ui-btn-bar from global;
 }
 
+/* Locked region tabs: greyed out, non-clickable */
+.tab.locked {
+  --btn-bg: #d2cbbd;
+  --btn-fg: var(--ink);
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+
 .nav {
   min-width: 0;
 }

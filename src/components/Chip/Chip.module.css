@@ -21,8 +21,8 @@
   background: var(--chip-writing);
 }
 
-.cause {
-  background: var(--chip-cause);
+.movement {
+  background: var(--chip-movement);
 }
 
 .exile {

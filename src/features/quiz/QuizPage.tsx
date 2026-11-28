@@ -4,7 +4,7 @@ import BackLink from '../../components/BackLink/BackLink';
 import Panel from '../../components/Panel/Panel';
 import { isUnlocked } from '../../content/selectors';
 import { t } from '../../i18n/t';
-import { useProgress } from '../../store/progress';
+import { selectJourneyCompleted, selectJourneyVisited, useProgress } from '../../store/progress';
 import styles from './QuizPage.module.css';
 import QuizRun from './QuizRun';
 
@@ -13,8 +13,8 @@ export default function QuizPage() {
   const { stopId } = useParams();
   const { content, stops } = useRootData();
   const mode = useProgress((s) => s.mode);
-  const completed = useProgress((s) => s.completed);
-  const visited = useProgress((s) => s.visited);
+  const completed = useProgress(selectJourneyCompleted);
+  const visited = useProgress(selectJourneyVisited);
   const stop = stops.find((s) => s.id === stopId);
 
   if (

@@ -48,7 +48,7 @@ describe('Scene gallery (FR-55)', () => {
     ).toEqual([expect.stringContaining('1 · Calamba'), expect.stringContaining('2 · Biñan')]);
   });
 
-  it('Free: shows every scene, with place, year, time, alt text and verify notes', async () => {
+  it('Free: shows every scene, with place, year, time and player-facing details', async () => {
     const user = userEvent.setup();
     useProgress.setState({ mode: 'free' });
     renderAt('/scenes');
@@ -60,10 +60,8 @@ describe('Scene gallery (FR-55)', () => {
     expect(within(scene).getByText('11 · Berlin · 1887')).toBeVisible();
     expect(within(scene).getByText('Winter daylight')).toBeVisible();
     expect(within(scene).getByRole('heading', { name: 'The Noli is printed' })).toBeVisible();
-    // No "what you see" notes in the seed yet: shown as [TO WRITE].
-    expect(within(scene).getByText('[TO WRITE]')).toBeVisible();
-    // Verify notes show in development (and in production only with the setting on).
-    expect(within(scene).getByText('Arrival month in Berlin and when Viola arrived')).toBeVisible();
+    expect(within(scene).queryByText('[TO WRITE]')).not.toBeInTheDocument();
+    expect(within(scene).queryByText('To verify')).not.toBeInTheDocument();
     expect(within(list).getByRole('button', { name: /11 · Berlin/ })).toHaveAttribute(
       'aria-current',
       'true',
@@ -82,14 +80,6 @@ describe('Settings (FR-71)', () => {
     expect(screen.getByRole('radio', { name: 'Same as my device' })).toBeChecked();
     await user.click(screen.getByRole('radio', { name: 'On' }));
     expect(document.documentElement.dataset.motion).toBe('on');
-  });
-
-  it('switches journey mode; the team-only verify notes option is gone', async () => {
-    const user = userEvent.setup();
-    renderAt('/settings');
-    await user.click(await screen.findByRole('button', { name: 'Free explore' }));
-    expect(useProgress.getState().mode).toBe('free');
-    expect(screen.queryByRole('checkbox', { name: 'Show verify notes (team)' })).toBeNull();
   });
 
   it('Reset progress asks first, then starts again', async () => {

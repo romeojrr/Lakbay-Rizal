@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from artkit import Canvas, tex_noise, tex_thatch, BAYER
 from common import W, H, grade_fn, sky, shadow, canopy
-from kit2 import place, rain, table
+from kit2 import place, table
 import chars
 
 
@@ -19,7 +19,6 @@ def build():
     thatch = c.R('nipa', '#8A7048')
     leaf = c.R('banana', '#4E7A3A')
     bamb_g = c.R('bamboo_g', '#6E8A44')
-    rainsky = c.R('rainsky', '#9AA6AC')
     wood = c.R('narra', '#7A4A30')
     paper = c.R('paper', '#E6DCC2')
 
@@ -34,7 +33,9 @@ def build():
     # banana plant
     for k, (ang, L) in enumerate(((-2.6, 28), (-2.0, 30), (-1.0, 30), (-0.5, 26), (-1.6, 22))):
         x0, y0 = 70, 100
-        pts = [(x0 + np.cos(ang) * t, y0 + np.sin(ang) * t * 0.7 + (t / L) ** 2 * 12) for t in range(L)]
+        sway = 0 if c.motion_phase is None else 4 * np.sin(c.motion_phase + k * 0.4)
+        pts = [(x0 + np.cos(ang) * t + sway * (t / L) ** 2,
+                y0 + np.sin(ang) * t * 0.7 + (t / L) ** 2 * 12) for t in range(L)]
         for t, (px, py) in enumerate(pts):
             wv = int(4 * np.sin(np.pi * t / L)) + 1
             c.fill(c.rect(int(px), int(py) - wv, int(px), int(py) + wv // 2), leaf, 3 + (1 if k % 2 else 0))
@@ -69,7 +70,6 @@ def build():
         c.solid(c.rect(px, 30, px + 9, 176), post, 2, hl=1, sh=1)
         c.tex(c.rect(px, 30, px + 9, 176), tex_noise(c, 0.10, 0.04, seed=px))
 
-    rain(c, win, seed=11, density=0.011, rid=rainsky, tone=5)
     # frame and sill; window panel propped open with a bamboo tukod
     c.solid(c.rect(wx0 - 4, wy0 - 4, wx1 + 4, wy0 - 1), bamboo, 3, hl=1, sh=1)
     c.solid(c.rect(wx0 - 4, wy1 + 1, wx1 + 4, wy1 + 5), bamboo, 3, hl=1, sh=1)
@@ -79,9 +79,6 @@ def build():
     c.adjust(panel & ((c.xx // 4 + c.yy // 3) % 2 == 0) & (c.yy % 3 == 0), -1)
     c.solid(c.poly([(wx0 - 6, wy0 - 6), (wx1 + 6, wy0 - 6), (wx1 + 6, wy0 - 4), (wx0 - 6, wy0 - 4)]), bamboo, 3, hl=1)
     c.fill(c.line([(wx1 - 10, wy1 + 4), (wx1 + 10, wy0 - 22)], 2), bamboo, 2)
-    # drips from the eaves on the sill
-    for dx in range(wx0 + 4, wx1, 13):
-        c.fill(c.rect(dx, wy1 + 6, dx, wy1 + 7), rainsky, 6)
     # cool daylight on wall under window
     c.dither_adjust(c.rect(wx0 - 10, wy1 + 6, wx1 + 10, 168) & ~c.rect(196, 0, 206, H), 0.25)
 

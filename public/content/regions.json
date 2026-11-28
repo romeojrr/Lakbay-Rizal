@@ -9,18 +9,7 @@
     "lon0": 114.6,
     "lon1": 130.2,
     "label": "Philippines",
-    "years": "1861 – 1896",
-    "inset": {
-      "id": "manila-laguna",
-      "image": "/assets/maps/manila_laguna_inset.png",
-      "w": 176,
-      "h": 176,
-      "lat0": 13.95,
-      "lat1": 14.75,
-      "lon0": 120.75,
-      "lon1": 121.55,
-      "label": "Manila area"
-    }
+    "years": "1861 – 1896"
   },
   {
     "id": "asia",
