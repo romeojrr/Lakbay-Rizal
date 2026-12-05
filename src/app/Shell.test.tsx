@@ -27,7 +27,7 @@ beforeEach(() => {
 
 afterEach(() => {
   useProgress.setState(initialProgress());
-  useUi.setState({ storyStep: {} });
+  useUi.setState({ storyStep: {}, freeStoryStep: {} });
 });
 
 // SRS v2.3 §3.7: ids the guided tour will look for.
@@ -35,7 +35,6 @@ const MAP_GUIDES = [
   'map',
   'region-tabs',
   'timeline',
-  'mode-toggle',
   'pin-current',
   'xp-bar',
   'passport-button',
@@ -84,7 +83,6 @@ describe('App shell v2.3 (§5.5)', () => {
   it('map screen: the map, the side panel beside it, the timeline across the bottom', async () => {
     renderAt('/region/europe');
     const panel = await screen.findByRole('complementary', { name: 'Stops in this region' });
-    expect(within(panel).getByRole('group', { name: 'Journey mode' })).toBeVisible();
     expect(within(panel).getByRole('heading', { name: 'Journey' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Hide panel' })).toBeNull();
   });
@@ -112,7 +110,7 @@ describe('App shell v2.3 (§5.5)', () => {
     // line-tag is on spoken lines, so open the story at its first line.
     const berlin = realContent().stops.find((s) => s.id === 'berlin-1887');
     const firstLine = buildSteps(berlin?.chapters ?? []).findIndex((s) => s.kind === 'line');
-    useUi.setState({ storyStep: { 'berlin-1887': firstLine } });
+    useUi.setState({ freeStoryStep: { 'berlin-1887': firstLine } });
     renderAt('/stop/berlin-1887');
     await screen.findByRole('heading', { level: 1, name: 'Berlin · 1887' });
     for (const id of STOP_GUIDES) {

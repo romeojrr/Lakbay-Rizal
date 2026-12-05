@@ -51,6 +51,10 @@ Figures are matched to speakers through `scene.speakerAnchors`; the others becom
 
 `kit2.py` holds the shared v2.1 parts: `place()` (paste a sprite by its feet, return its anchor), bookshelf, table, chair, oil lamp, water with reflections, rain, falling petals or snow, European windows.
 
+From `art-tools/`, run `python3 scene_idle.py` after updating scene art to regenerate its transparent idle animation overlays. Use `--write-binan` to also export the Biñan classroom background.
+
+Run `python3 scene_weather.py` to regenerate tree sway and water overlays from the shipped scene artwork.
+
 ## Characters
 `python3 chars.py` writes `out/sheet.png` with every variant. `python3 export_sprites.py` writes the dialogue sprites added in v2.1 to `out/sprites/`. New options: `glasses=True`, `cape=` (Dominican habit), `hat='salakot'`, `dress='kimono'`. Build a new character by calling
 `man(...)`, `woman(...)` or `child(scale='boy' | 'small', ...)` with clothing options (see the docstrings and the examples at the bottom of `chars.py`).

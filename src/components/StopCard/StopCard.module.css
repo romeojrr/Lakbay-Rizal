@@ -49,6 +49,7 @@
 .locked {
   margin: 0;
   font-size: var(--fs-small);
+  color: var(--muted);
 }
 
 .enter,

@@ -135,6 +135,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px 24px;
+  max-width: 100%;
 }
 
 .file {
@@ -142,10 +143,14 @@
   flex-direction: column;
   gap: 6px;
   font-size: var(--fs-small);
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* The browser's "Choose file" button, in the game's button look. */
 .file input {
+  width: 100%;
+  min-width: 0;
   font: inherit;
   font-size: var(--fs-small);
   color: var(--muted);
@@ -176,13 +181,14 @@
 
 .range {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   font-size: var(--fs-small);
 }
 
 .range input {
-  width: min(240px, 60vw);
+  width: min(240px, 100%);
   min-height: 44px;
   accent-color: var(--accent);
 }

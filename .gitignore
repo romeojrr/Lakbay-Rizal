@@ -3,6 +3,11 @@ dist/
 dist-prod/
 lighthouse/
 
+# Local Supabase configuration
+.env
+.env.*
+!.env.example
+
 # Generated from assets/ by scripts/copy-assets.ts — edit assets/ instead
 public/assets/
 

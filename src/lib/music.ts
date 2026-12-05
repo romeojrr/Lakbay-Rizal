@@ -1,9 +1,7 @@
 import type { AudioBus } from './audioEngine';
+import { scoreFor } from './sceneScore';
 
-// Background music: four short, original chiptune loops composed for Lakbay Rizal, one per
-// region, played by a tiny Web Audio sequencer (no audio files, no licences). Each loop is a
-// melody and a bass line written as scale steps; the sequencer schedules them a little ahead
-// so they keep time, softened by a low-pass filter and kept quiet under the game's sounds.
+// The same Web Audio sequencer plays the menu, map and scene scores.
 
 /** A step: a scale degree (0 = the root; 7 = an octave up in a 7-note scale), or a rest. */
 type Step = number | null;
@@ -21,6 +19,8 @@ interface Tune {
   leadWave: OscillatorType;
   /** Short plucked notes (Asia) instead of held ones. */
   pluck?: boolean;
+  middle?: Step[];
+  voice?: 'keys' | 'pluck' | 'flute' | 'strings';
 }
 
 const MAJOR_PENTA = [0, 2, 4, 7, 9];
@@ -74,29 +74,6 @@ export const TUNES: Record<string, Tune> = {
       -5, _, -1, _, -5, _, -1, _,
       -6, _, -2, _, -6, _, -2, _,
       -4, _, -3, _, -7, _, _, _,
-    ],
-  },
-  // Scenes: a gentle music-box tune for looking at the pictures.
-  scenes: {
-    bpm: 96,
-    stepBeats: 0.5,
-    root: 72, // C
-    scale: MAJOR_PENTA,
-    leadWave: 'sine',
-    pluck: true,
-    // prettier-ignore
-    lead: [
-      0, 2, 4, _, 3, _, 2, _,
-      1, 2, 3, _, 2, _, _, _,
-      0, 2, 4, _, 5, _, 4, _,
-      3, 2, 1, _, 0, _, _, _,
-    ],
-    // prettier-ignore
-    bass: [
-      -5, _, _, _, -3, _, _, _,
-      -4, _, _, _, -2, _, _, _,
-      -5, _, _, _, -3, _, _, _,
-      -4, _, _, _, -5, _, _, _,
     ],
   },
   // Settings: a calm, slow, plucked tune.
@@ -602,11 +579,11 @@ export interface Player {
 }
 
 /** Music level next to the effects, before the player's volume. */
-const MUSIC_LEVEL = 0.05;
+const MUSIC_LEVEL = 0.032;
 
 /** Starts a region's loop, fading in; returns how to stop it (it fades out). */
 export function playTune(bus: AudioBus, name: string, volume: number): Player | null {
-  const tune = TUNES[name];
+  const tune: Tune | undefined = scoreFor(name) ?? TUNES[name];
   if (!tune) return null;
   const { context } = bus;
   const master = context.createGain();
@@ -618,11 +595,11 @@ export function playTune(bus: AudioBus, name: string, volume: number): Player | 
   // Square leads are softened more than triangle ones.
   const soften = context.createBiquadFilter();
   soften.type = 'lowpass';
-  soften.frequency.value = tune.leadWave === 'square' ? 1700 : 2600;
+  soften.frequency.value = tune.leadWave === 'square' ? 1050 : 1750;
   soften.Q.value = 0.5;
   master.connect(soften).connect(bus.out);
   const send = context.createGain();
-  send.gain.value = 0.45;
+  send.gain.value = 0.3;
   soften.connect(send).connect(bus.room);
 
   const stepTime = (60 / tune.bpm) * tune.stepBeats;
@@ -639,21 +616,22 @@ export function playTune(bus: AudioBus, name: string, volume: number): Player | 
   ) => {
     if (degree === null) return;
     const gain = context.createGain();
-    // A soft rise (no click), a gentle fall, then silence.
+    const swell = lead && (tune.voice === 'flute' || tune.voice === 'strings');
+    const rise = Math.min(length * 0.4, swell ? 0.24 : lead ? 0.025 : 0.045);
     gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(level, at + (lead ? 0.025 : 0.015));
-    gain.gain.exponentialRampToValueAtTime(level * 0.55, at + 0.14);
-    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    gain.gain.linearRampToValueAtTime(level, at + rise);
+    gain.gain.exponentialRampToValueAtTime(level * (swell ? 0.8 : 0.48), at + length * 0.56);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length + (swell ? 0.22 : 0.1));
     gain.connect(master);
     // The lead is two voices a few cents apart (a warmer sound); the bass is one.
-    for (const detune of lead ? [-5, 5] : [0]) {
+    for (const detune of lead && tune.voice === 'strings' ? [-5, 5] : [0]) {
       const osc = context.createOscillator();
       osc.type = wave;
       osc.detune.value = detune;
       osc.frequency.value = freqOf(midiOf(tune, degree));
       osc.connect(gain);
       osc.start(at);
-      osc.stop(at + length + 0.05);
+      osc.stop(at + length + 0.24);
     }
   };
 
@@ -666,25 +644,46 @@ export function playTune(bus: AudioBus, name: string, volume: number): Player | 
   };
 
   const schedule = () => {
+    if (nextAt < context.currentTime) nextAt = context.currentTime + 0.03;
     while (nextAt < context.currentTime + 0.3) {
       const i = step % tune.lead.length;
-      note(tune.lead[i] ?? null, nextAt, tune.leadWave, 0.42, length(tune.lead, i), true);
-      note(tune.bass[i] ?? null, nextAt, 'triangle', 0.8, length(tune.bass, i), false);
+      note(
+        tune.lead[i] ?? null,
+        nextAt,
+        tune.leadWave,
+        tune.voice === 'strings' ? 0.21 : 0.42,
+        length(tune.lead, i),
+        true,
+      );
+      note(tune.bass[i] ?? null, nextAt, 'sine', 0.52, length(tune.bass, i), false);
+      note(tune.middle?.[i] ?? null, nextAt, 'sine', 0.23, stepTime * 2.4, false);
       step += 1;
       nextAt += stepTime;
     }
   };
   schedule();
   const timer = window.setInterval(schedule, 50);
+  let currentVolume = volume;
+  const holdVolume = () => {
+    if (typeof master.gain.cancelAndHoldAtTime === 'function') {
+      master.gain.cancelAndHoldAtTime(context.currentTime);
+    } else {
+      master.gain.cancelScheduledValues(context.currentTime);
+    }
+  };
 
   return {
     stop: () => {
       window.clearInterval(timer);
-      master.gain.cancelScheduledValues(context.currentTime);
+      holdVolume();
       master.gain.setTargetAtTime(0.0001, context.currentTime, 0.3);
       window.setTimeout(() => master.disconnect(), 1600);
     },
-    setVolume: (v) =>
-      master.gain.setTargetAtTime(Math.max(MUSIC_LEVEL * v, 0.0001), context.currentTime, 0.1),
+    setVolume: (v) => {
+      if (v === currentVolume) return;
+      currentVolume = v;
+      holdVolume();
+      master.gain.setTargetAtTime(Math.max(MUSIC_LEVEL * v, 0.0001), context.currentTime, 0.15);
+    },
   };
 }

@@ -107,22 +107,6 @@
   padding-left: 20px;
 }
 
-.toWrite {
-  color: var(--source-needed);
-}
-
-.verify {
-  padding: 8px 12px;
-  color: #7a4a1a;
-  background: var(--card-warm);
-  border: 2px dashed #a39a8c;
-}
-
-.verify .subhead {
-  margin-top: 0;
-  color: #7a4a1a;
-}
-
 .open {
   align-self: flex-start;
 }

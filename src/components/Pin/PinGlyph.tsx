@@ -1,10 +1,13 @@
 // The pixel map pin from the mockup: a 10 × 12 grid drawn with crisp rectangles.
 // The 2 px ink outline and the hard shadow are drawn as copies of the shape inside the SVG
 // (overflow visible), not with CSS drop-shadow filters, which are slow to paint (NFR-1).
+import LockIcon from '../LockIcon/LockIcon';
+
 interface PinGlyphProps {
   color: string;
   dot: string;
   big?: boolean;
+  locked?: boolean;
 }
 
 export const PIN_SIZE = { small: { w: 24, h: 29 }, big: { w: 34, h: 41 } } as const;
@@ -31,7 +34,7 @@ function Shape({ dx = 0, dy = 0, fill }: { dx?: number; dy?: number; fill?: stri
   );
 }
 
-export default function PinGlyph({ color, dot, big = false }: PinGlyphProps) {
+export default function PinGlyph({ color, dot, big = false, locked = false }: PinGlyphProps) {
   const { w, h } = big ? PIN_SIZE.big : PIN_SIZE.small;
   const unit = w / 10; // px per grid cell
   const o = OUTLINE_PX / unit;
@@ -65,8 +68,14 @@ export default function PinGlyph({ color, dot, big = false }: PinGlyphProps) {
         ))}
       </g>
       <Shape fill={color} />
-      <rect x="2" y="2" width="2" height="1" fill="#FFFFFF" opacity="0.55" />
-      <rect x="4" y="3" width="2" height="2" fill={dot} />
+      {locked ? (
+        <LockIcon x={2} y={1} width={6} height={6} color="var(--ink)" />
+      ) : (
+        <>
+          <rect x="2" y="2" width="2" height="1" fill="#FFFFFF" opacity="0.55" />
+          <rect x="4" y="3" width="2" height="2" fill={dot} />
+        </>
+      )}
     </svg>
   );
 }

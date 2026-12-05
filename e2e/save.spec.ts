@@ -36,7 +36,7 @@ test('export → reset → import restores the progress exactly', async ({ page 
   await page.getByRole('button', { name: 'Download save code' }).click();
   expect((await download).suggestedFilename()).toMatch(/\.lakbay$/);
   const code = await page.getByLabel('Your save code').inputValue();
-  expect(code).toMatch(/^LR4\./); // store version 4 (old LR3 codes still load)
+  expect(code).toMatch(/^LR6\./);
   await expectNoSeriousA11yIssues(page, 'settings with a save code');
 
   await page.getByRole('button', { name: 'Reset progress' }).click();

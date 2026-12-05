@@ -22,7 +22,6 @@ export default function PassportPage() {
   const achievements = useProgress((s) => s.achievements);
   const xp = useProgress((s) => s.xp);
   const stamps = useProgress((s) => s.stamps);
-  const completed = useProgress((s) => s.completed);
   const markPassportSeen = useProgress((s) => s.markPassportSeen);
   // Show "New!" during this visit, but clear it so it is gone next time (FR-51, SRS §12).
   const [newStamp] = useState(() => useProgress.getState().newStamp);
@@ -31,7 +30,7 @@ export default function PassportPage() {
   const playable = stops.filter((s) => s.status !== 'outline');
   const earned = new Set(stamps);
   const earnedCount = playable.filter((s) => earned.has(s.id)).length;
-  const themes = getThemeProgress(stops, { completed });
+  const themes = getThemeProgress(stops, { completed: stamps });
   const rizal = content.characters.rizal;
   const first = playable[0];
   const percent = playable.length ? (earnedCount / playable.length) * 100 : 0;
@@ -86,8 +85,10 @@ export default function PassportPage() {
         >
           <div className={styles.fill} style={{ width: `${percent}%` }} />
         </div>
-        <h2 className={styles.subtitle}>{t('passport.themeBadges')}</h2>
-        <ul className={styles.badges}>
+        <h2 id="passport-themes" className={styles.subtitle}>
+          {t('passport.themeBadges')}
+        </h2>
+        <ul className={styles.badges} aria-labelledby="passport-themes">
           {THEMES.map((theme) => (
             <ThemeBadge key={theme} theme={theme} {...themes[theme]} />
           ))}
@@ -96,7 +97,7 @@ export default function PassportPage() {
           <Link className={styles.journal} to="/journal">
             {t('passport.journal')}
           </Link>
-          {quizStopIds(stops).every((id) => completed.includes(id)) && (
+          {quizStopIds(stops).every((id) => earned.has(id)) && (
             <Link className={styles.journal} to="/certificate">
               {t('certificate.print')}
             </Link>

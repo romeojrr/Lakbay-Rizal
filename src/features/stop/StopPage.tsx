@@ -6,7 +6,7 @@ import { liftEnterVeil } from '../../components/MapView/useEnterStop';
 import Panel from '../../components/Panel/Panel';
 import { getNextStop, isFinalStop, isUnlocked } from '../../content/selectors';
 import { t } from '../../i18n/t';
-import { useProgress } from '../../store/progress';
+import { selectJourneyCompleted, useProgress } from '../../store/progress';
 import styles from './StopPage.module.css';
 import StopStory from './StopStory';
 
@@ -24,7 +24,7 @@ export default function StopPage() {
   const { stopId } = useParams();
   const { content, stops } = useRootData();
   const mode = useProgress((s) => s.mode);
-  const completed = useProgress((s) => s.completed);
+  const completed = useProgress(selectJourneyCompleted);
   const stop = stops.find((s) => s.id === stopId);
   // Opened from the map with the Enter zoom: the white veil fades now that the page is here.
   useEffect(() => liftEnterVeil(), []);
@@ -56,6 +56,11 @@ export default function StopPage() {
   }
   // key: each stop has its own player.
   return (
-    <StopStory key={stop.id} stop={stop} content={content} isFinal={isFinalStop(stop, stops)} />
+    <StopStory
+      key={`${mode}:${stop.id}`}
+      stop={stop}
+      content={content}
+      isFinal={isFinalStop(stop, stops)}
+    />
   );
 }

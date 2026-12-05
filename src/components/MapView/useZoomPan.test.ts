@@ -12,6 +12,13 @@ describe('fitSize', () => {
   });
 });
 
+describe('continental map sizing', () => {
+  it('fills the frame without stretching the map', () => {
+    expect(fitSize(1000, 580, 1.6, true)).toEqual({ width: 1000, height: 625 });
+    expect(fitSize(320, 240, 1.6, true)).toEqual({ width: 384, height: 240 });
+  });
+});
+
 describe('startScroll', () => {
   it('centres the current stop when nothing else matters', () => {
     expect(startScroll(2000, 1000, 50, 50, 50)).toBe(500);

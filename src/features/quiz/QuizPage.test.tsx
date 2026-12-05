@@ -29,7 +29,9 @@ async function playQuiz(user: ReturnType<typeof userEvent.setup>, stop: Playable
     expect(screen.getByRole('heading', { name: 'Correct!' })).toBeVisible();
     const last = i === stop.quiz.length - 1;
     await user.click(
-      screen.getByRole('button', { name: last ? 'See your reward ▶' : 'Next question ▶' }),
+      screen.getByRole('button', {
+        name: last ? /See your reward|Finish practice/ : 'Next question ▶',
+      }),
     );
   }
 }
@@ -99,6 +101,7 @@ describe('Quiz v3 (FR-40 to FR-43, FR-81, FR-82)', { timeout: 20_000 }, () => {
 
   it('a whole quiz gives the stamp, item and materials once, with a gold grade (FR-43, §3.8)', async () => {
     const user = userEvent.setup();
+    useProgress.setState({ mode: 'story', story: { visited: [calamba.id], completed: [] } });
     renderAt('/stop/calamba-1861/quiz');
     await screen.findByRole('heading', { name: 'Calamba Quiz' });
     await playQuiz(user, calamba);
@@ -126,6 +129,8 @@ describe('Quiz v3 (FR-40 to FR-43, FR-81, FR-82)', { timeout: 20_000 }, () => {
       await screen.findByRole('heading', { name: `${stop.place.label} Quiz` });
       await playQuiz(user, stop);
       expect(screen.getByRole('heading', { name: 'Stop complete!' })).toBeVisible();
+      expect(screen.getByText(/Play in Story Mode to earn rewards/)).toBeVisible();
+      expect(screen.queryByRole('link', { name: /Open passport/ })).not.toBeInTheDocument();
       view.dispose();
       cleanup();
     }

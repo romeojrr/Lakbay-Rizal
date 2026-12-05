@@ -4,12 +4,12 @@ import { useRootData } from '../../app/useRootData';
 import Panel from '../../components/Panel/Panel';
 import SceneView from '../../components/SceneView/SceneView';
 import type { PlayableStop } from '../../content/schemas';
-import { getNextStop, isUnlocked } from '../../content/selectors';
+import { getNextStop, isFinalStop, isUnlocked } from '../../content/selectors';
 import { t } from '../../i18n/t';
 import { asset } from '../../lib/asset';
 import { cx } from '../../lib/cx';
 import { useWide } from '../../lib/useWide';
-import { useProgress } from '../../store/progress';
+import { selectJourneyCompleted, useProgress } from '../../store/progress';
 import styles from './GalleryPage.module.css';
 import { useTip } from '../guide/TipBubble';
 
@@ -18,8 +18,7 @@ export default function GalleryPage() {
   useTip('gallery-first'); // §3.7: a one-time hint from Rizal
   const { stops } = useRootData();
   const mode = useProgress((s) => s.mode);
-  const completed = useProgress((s) => s.completed);
-  const showVerify = useProgress((s) => s.settings.showVerifyNotes) || import.meta.env.DEV;
+  const completed = useProgress(selectJourneyCompleted);
   const [params, setParams] = useSearchParams();
   const pageRef = useRef<HTMLDivElement>(null);
   const wide = useWide(pageRef);
@@ -57,23 +56,15 @@ export default function GalleryPage() {
     <>
       <h2 className={styles.sceneTitle}>{current.title}</h2>
       <p className={styles.alt}>{current.scene.alt}</p>
-      <h3 className={styles.subhead}>{t('gallery.whatYouSee')}</h3>
-      <ul className={styles.notes}>
-        {notes.length > 0 ? (
-          notes.map((note) => <li key={note}>{note}</li>)
-        ) : (
-          <li className={styles.toWrite}>{t('gallery.toWrite')}</li>
-        )}
-      </ul>
-      {showVerify && current.verifyNotes && current.verifyNotes.length > 0 && (
-        <div className={styles.verify}>
-          <h3 className={styles.subhead}>{t('gallery.toVerify')}</h3>
+      {notes.length > 0 && (
+        <>
+          <h3 className={styles.subhead}>{t('gallery.whatYouSee')}</h3>
           <ul className={styles.notes}>
-            {current.verifyNotes.map((note) => (
+            {notes.map((note) => (
               <li key={note}>{note}</li>
             ))}
           </ul>
-        </div>
+        </>
       )}
       <Link className={styles.open} to={`/stop/${current.id}`}>
         {t('gallery.openStop')}
@@ -94,6 +85,7 @@ export default function GalleryPage() {
             scene={current.scene}
             place={current.place.label}
             year={current.year}
+            quiet={isFinalStop(current, stops)}
             fill={wide}
             covered={wide}
             badge={badges}

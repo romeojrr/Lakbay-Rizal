@@ -5,6 +5,8 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import LanguageRoot from './app/LanguageRoot';
 import { router } from './app/router';
+import AccountGate from './features/account/AccountGate';
+import { restoreAccount } from './features/account/account';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/global.css';
@@ -12,10 +14,13 @@ import './styles/global.css';
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element in index.html');
 
+void restoreAccount();
 createRoot(container).render(
   <StrictMode>
     <LanguageRoot>
-      <RouterProvider router={router} future={{ v7_startTransition: true }} />
+      <AccountGate>
+        <RouterProvider router={router} future={{ v7_startTransition: true }} />
+      </AccountGate>
     </LanguageRoot>
   </StrictMode>,
 );

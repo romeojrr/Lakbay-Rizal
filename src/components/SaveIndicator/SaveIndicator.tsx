@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../../i18n/t';
+import { useAccount } from '../../features/account/account';
 import { useSaveStatus } from '../../store/saveStatus';
 import Dialog from '../Dialog/Dialog';
 import styles from './SaveIndicator.module.css';
@@ -30,14 +31,29 @@ function Disk() {
  */
 export default function SaveIndicator() {
   const { state, count } = useSaveStatus();
+  const { phase, sync } = useAccount();
   const [open, setOpen] = useState(false);
+
+  if (phase === 'active' && (sync === 'pending' || sync === 'failed' || sync === 'conflict')) {
+    return (
+      <span className={styles.slot} data-guide="save-indicator">
+        <Link
+          className={sync === 'pending' ? styles.pending : styles.failed}
+          to="/settings#account"
+        >
+          <Disk />
+          <span className={styles.statusText}>{t(`account.short.${sync}`)}</span>
+        </Link>
+      </span>
+    );
+  }
 
   if (state === 'failed') {
     return (
       <span className={styles.slot} data-guide="save-indicator">
         <button type="button" className={styles.failed} onClick={() => setOpen(true)}>
           <Disk />
-          {t('save.notSaved')}
+          <span className={styles.statusText}>{t('save.notSaved')}</span>
         </button>
         <span className="visually-hidden" role="alert">
           {t('save.notSaved')}

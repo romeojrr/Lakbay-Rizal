@@ -75,7 +75,7 @@
 }
 
 .ui-btn-danger {
-  --btn-bg: linear-gradient(180deg, #c04f3d 0%, var(--chip-cause) 100%);
+  --btn-bg: linear-gradient(180deg, #a83829 0%, #88291f 100%);
   --btn-fg: #ffffff;
   --btn-line: #6e2418;
   --btn-ledge: rgba(110, 36, 24, 0.5);

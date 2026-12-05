@@ -23,7 +23,7 @@ function renderAt(path: string) {
 
 afterEach(() => {
   useProgress.setState(initialProgress());
-  useUi.setState({ storyStep: {} });
+  useUi.setState({ storyStep: {}, freeStoryStep: {} });
 });
 
 /** Text appears at once with reduced motion, so these tests do not wait for typing. */
@@ -36,7 +36,7 @@ function freeAndStill() {
 
 const next = () => userEvent.click(screen.getByRole('button', { name: 'Next ▶' }));
 const player = () => screen.getByRole('region', { name: 'Story' });
-const step = () => useUi.getState().storyStep['calamba-1861'] ?? 0;
+const step = () => useUi.getState().freeStoryStep['calamba-1861'] ?? 0;
 
 // Long paragraphs are shown as two pages, so step numbers come from buildSteps.
 const calambaSteps = buildSteps(content.stops.find((s) => s.id === 'calamba-1861')?.chapters ?? []);
@@ -102,7 +102,7 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
 
   it('chapter 3: the whole scene (no camera zoom), and her moth line is Recorded', async () => {
     freeAndStill();
-    useUi.setState({ storyStep: { 'calamba-1861': CALAMBA_CHAPTER_3 } });
+    useUi.setState({ freeStoryStep: { 'calamba-1861': CALAMBA_CHAPTER_3 } });
     renderAt('/stop/calamba-1861');
     expect(await screen.findByRole('heading', { level: 2, name: 'The young moth' })).toBeVisible();
     const camera = player().querySelector('[data-zoom]') as HTMLElement;
@@ -150,6 +150,8 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
   it('reading to the end: the stop counts as visited and the quiz opens', async () => {
     const user = userEvent.setup();
     freeAndStill();
+    useProgress.getState().setMode('story');
+    useUi.setState({ freeStoryStep: { 'calamba-1861': calambaSteps.length - 1 } });
     renderAt('/stop/calamba-1861');
     await screen.findByRole('heading', { level: 2, name: 'A house by the lake' });
     expect(screen.queryByRole('link', { name: 'Quiz ▶' })).toBeNull();
@@ -170,6 +172,7 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
 
   it('counts chapters read as the player passes them (§3.8)', async () => {
     freeAndStill();
+    useProgress.getState().setMode('story');
     useUi.setState({ storyStep: { 'calamba-1861': CALAMBA_FACT_1 } }); // chapter 1's last step
     renderAt('/stop/calamba-1861');
     await screen.findByRole('heading', { level: 3, name: 'Did you know?' });
@@ -181,7 +184,7 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
       mode: 'free',
       settings: { ...initialProgress().settings, reduceMotion: 'off' },
     });
-    useUi.setState({ storyStep: { 'calamba-1861': 1 } });
+    useUi.setState({ freeStoryStep: { 'calamba-1861': 1 } });
     renderAt('/stop/calamba-1861');
     const full = await screen.findByText(/^José Protasio Rizal Mercado y Alonso Realonda/, {
       selector: '.visually-hidden',
@@ -199,7 +202,12 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
 describe('Stop page — Berlin (M3)', () => {
   it('info cards beside the story: this stop, item reward, sources (FR-32)', async () => {
     const user = userEvent.setup();
-    useProgress.setState({ mode: 'free' });
+    const berlin = content.stops.find((stop) => stop.id === 'berlin-1887');
+    if (!berlin) throw new Error('Berlin');
+    const completed = content.stops
+      .filter((stop) => stop.order < berlin.order)
+      .map((stop) => stop.id);
+    useProgress.setState({ story: { visited: completed, completed } });
     renderAt('/stop/berlin-1887');
     await screen.findByRole('heading', { level: 1, name: 'Berlin · 1887' });
     const cards = screen.getByRole('complementary', { name: 'About this stop' });
@@ -269,6 +277,8 @@ describe('Stop page — other states', () => {
       '/credits',
     );
     expect(useProgress.getState().completed).toEqual(['bagumbayan-1896']);
+    expect(useProgress.getState().stamps).toEqual([]);
+    expect(useProgress.getState().achievements).not.toContain('journey-end');
   });
 });
 

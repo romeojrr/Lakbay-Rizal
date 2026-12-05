@@ -67,6 +67,10 @@ def canopy(c, x, y, w, h, rid, seed=1, base=3, clumps=None):
         blobs.append((by, bx, bw, bh))
     blobs.sort()
     for by, bx, bw, bh in blobs:
+        if c.motion_phase is not None:
+            # Upper branches flex more than leaves near the trunk.
+            height = 1 - (by - y) / max(1, h)
+            bx += round(min(3, w / 16) * height * np.sin(c.motion_phase + seed * 0.7))
         m = c.ell(bx, by, bx + bw, by + bh)
         c.solid(m, rid, base, light=(-1, -1), hl=1, sh=1, sh2=1)
         # leaf texture: little lit flecks on upper-left, dark pockets lower-right
@@ -88,10 +92,11 @@ def trunk(c, x, y0, y1, w, rid):
 def palm(c, x, y_base, height, lean, frond, trunk_rid, seed=0):
     """coconut palm: curved ringed trunk + drooping fronds"""
     r = np.random.default_rng(seed)
+    sway = 0 if c.motion_phase is None else 3 * np.sin(c.motion_phase + seed * 1.4)
     pts = []
     for i in range(height):
         t = i / height
-        pts.append((x + lean * t * t, y_base - i))
+        pts.append((x + (lean + sway) * t * t, y_base - i))
     m = np.zeros((c.H, c.W), bool)
     for i, (px, py) in enumerate(pts):
         wv = 3 if i < height * 0.7 else 2
@@ -106,7 +111,7 @@ def palm(c, x, y_base, height, lean, frond, trunk_rid, seed=0):
         segs = []
         for s in range(L):
             t = s / L
-            dx = np.cos(ang) * s
+            dx = np.cos(ang) * s + sway * t * t
             dy = np.sin(ang) * s * 0.55 + (t * t) * L * 0.55
             segs.append((tx + dx, ty + dy))
         for s, (sx, sy) in enumerate(segs):

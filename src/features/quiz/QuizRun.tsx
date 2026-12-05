@@ -6,6 +6,7 @@ import type { Content, PlayableStop, Question } from '../../content/schemas';
 import { t } from '../../i18n/t';
 import { useRootData } from '../../app/useRootData';
 import { useGame } from '../../game/useGame';
+import { useProgress } from '../../store/progress';
 import { useUi } from '../../store/ui';
 import Feedback from './Feedback';
 import RizalReaction, { pickReaction, type Reaction, type ReactionKind } from './RizalReaction';
@@ -54,6 +55,7 @@ function AnswerInput(props: { question: Question; status: Status; onAnswer: (a: 
 export default function QuizRun({ stop, content }: QuizRunProps) {
   useTip('quiz-first'); // §3.7: a one-time hint from Rizal
   const game = useGame();
+  const practice = useProgress((s) => s.mode === 'free');
   const { guide, gamification } = useRootData();
   const [gained, setGained] = useState(0);
   const [reaction, setReaction] = useState<Reaction | null>(null);
@@ -206,7 +208,7 @@ export default function QuizRun({ stop, content }: QuizRunProps) {
                   status === 'wrong'
                     ? t('quiz.tryAgain')
                     : isLast
-                      ? t('quiz.finish')
+                      ? t(practice ? 'quiz.finishPractice' : 'quiz.finish')
                       : t('quiz.nextQuestion')
                 }
                 onAction={status === 'wrong' ? tryAgain : next}

@@ -27,7 +27,7 @@
     "backToMap": "Bumalik sa mapa",
     "journey": "Paglalakbay",
     "locked": "Tapusin muna ang naunang hinto",
-    "guided": "Guided",
+    "story": "Story",
     "free": "Malayang paglilibot",
     "timeline": "Timeline",
     "comingSoon": "Paparating ang nilalaman",
@@ -64,6 +64,7 @@
   "quiz": {
     "question": "Tanong {n} ng {total}",
     "check": "Suriin",
+    "finishPractice": "Tapusin ang pagsasanay",
     "next": "Susunod na tanong",
     "hint": "Pahiwatig",
     "tryAgain": "Subukan muli",
@@ -152,8 +153,22 @@
   "journey": {
     "title": "Paglalakbay"
   },
+  "themes": {
+    "study": "Pag-aaral",
+    "travel": "Paglalakbay",
+    "writing": "Pagkasulat",
+    "movement": "Kilusan",
+    "exile": "Pananaklaw"
+  },
+  "themeDescriptions": {
+    "study": "Pag-aaral at paaralan sa Manila at Europa",
+    "travel": "Paglalakbay sa Pilipinas, Asya, Europa at Amerika",
+    "writing": "Pagsulat ng mga nobela, pag-annotasyon at pagbabahagi",
+    "movement": "Kilusan at mga reporma",
+    "exile": "Pananaklaw sa Dapitan (1892–1896)"
+  },
   "mode": {
-    "guided": "Guided",
+    "story": "Story",
     "free": "Malayang paglilibot"
   },
   "reward": {
@@ -167,7 +182,8 @@
     "already": "Nakuha mo na ang mga gantimpalang ito.",
     "openPassport": "Buksan ang pasaporte ▶",
     "backToMap": "Bumalik sa mapa",
-    "title": "Tapos ang hinto!"
+    "title": "Tapos ang hinto!",
+    "practice": "Tapos na ang pagsasanay. Maglaro sa Story Mode para makakuha ng mga gantimpala."
   },
   "credits": {
     "title": "Pagkilala",
@@ -184,9 +200,50 @@
     "statStops": "Hinto",
     "statRegions": "Rehiyon",
     "welcome": "Maligayang pagdating sa",
-    "start": "Simulan ang paglalakbay",
+    "start": "Simulan ang Story",
     "continue": "Ituloy: {place} · {year}",
     "heading": "Patungong {place}, {year} …",
-    "talk": "Kausapin si Rizal"
+    "skip": "Lumaktaw",
+    "sound": "Tunog",
+    "talk": "Kausapin si Rizal",
+    "restart": "Ulimin ang Story",
+    "restartConfirm": "Ito ay biburahin ang iyong progreso sa Story mode. Ituloy?",
+    "restartConfirmTitle": "Ulimin ang Story?",
+    "restartConfirmButton": "Ulimin"
+  },
+  "account": {
+    "menu": "Account",
+    "guestTitle": "Magpatuloy bilang bisita?",
+    "guestWarning": "Sa browser na ito naka-save ang progreso ng bisita. Hindi ito magsi-sync sa ibang device at maaaring mawala kapag binura mo ang data ng browser.",
+    "title": "Account at cloud save",
+    "guestOffline": "Naglalaro ka bilang bisita. Naka-save sa browser na ito ang progreso at mga setting mo.",
+    "guest": "Naglalaro ka bilang bisita. Mag-sign in o gumawa ng account para ma-save ang progreso sa iba’t ibang device.",
+    "email": "Email",
+    "password": "Password",
+    "copyGuest": "Kopyahin ang progreso ng bisita sa browser na ito kung wala pang save ang account.",
+    "signIn": "Mag-sign in",
+    "signOut": "Mag-sign out",
+    "newAccount": "Gumawa ng account",
+    "create": "Gumawa ng account",
+    "haveAccount": "Bumalik sa pag-sign in",
+    "verifyEmail": "Tingnan ang email mo, buksan ang link ng kumpirmasyon, at mag-sign in.",
+    "confirmationReturn": "Kung nakumpirma mo na ang email, mag-sign in para buksan ang save ng account.",
+    "signedIn": "Naka-sign in bilang {email}",
+    "loading": "Binubuksan ang save mo…",
+    "retryLoad": "Subukang buksan muli",
+    "continueGuest": "Magpatuloy bilang bisita",
+    "retrySave": "Subukang i-save muli",
+    "loadCloud": "Buksan ang save ng account",
+    "keepDevice": "Panatilihin ang progreso sa device",
+    "sync": {
+      "pending": "Sine-save sa account…",
+      "saved": "Naka-save sa account ang progreso.",
+      "failed": "Hindi pa naka-save sa account. Subukan muli kapag may koneksyon."
+    },
+    "short": {
+      "pending": "Sine-sync",
+      "failed": "Hindi na-save sa account",
+      "conflict": "May magkaibang save"
+    }
   }
 }

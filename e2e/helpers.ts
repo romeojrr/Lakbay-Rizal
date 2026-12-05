@@ -14,7 +14,7 @@ export async function skipIntroOnFreshProfile(page: Page) {
         version: 1,
         state: {
           version: 1,
-          mode: 'guided',
+          mode: 'story',
           visited: [],
           completed: [],
           stamps: [],

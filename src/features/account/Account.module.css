@@ -1,0 +1,110 @@
+.section {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--line-soft);
+  scroll-margin-top: 16px;
+}
+
+.section h2,
+.section p,
+.gate h1,
+.gate p {
+  margin: 0;
+}
+
+.section p {
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.copy input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary {
+  composes: ui-btn ui-btn-primary from global;
+}
+
+.secondary {
+  composes: ui-btn from global;
+}
+
+.primary,
+.secondary {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.gate {
+  display: grid;
+  gap: 16px;
+  max-width: 540px;
+  margin: 48px auto;
+  padding: 24px;
+}
+
+.error {
+  color: #902f23;
+}
+
+.authPage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.authCard {
+  width: min(100%, 460px);
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 5vw, 32px);
+}
+
+.authCard h1,
+.authCard p {
+  margin: 0;
+}
+
+.home {
+  justify-self: start;
+  font-family: var(--font-pixel);
+}

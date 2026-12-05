@@ -177,12 +177,10 @@ class CrossChecker {
         this.error('regions.json', id, 'this region is missing');
     }
     for (const region of regions) {
-      const boxes = region.inset ? [region, region.inset] : [region];
-      for (const box of boxes) {
-        const where = box === region ? region.id : `${region.id} › inset`;
-        if (box.lat0 >= box.lat1) this.error('regions.json', where, 'lat0 must be less than lat1');
-        if (box.lon0 >= box.lon1) this.error('regions.json', where, 'lon0 must be less than lon1');
-      }
+      if (region.lat0 >= region.lat1)
+        this.error('regions.json', region.id, 'lat0 must be less than lat1');
+      if (region.lon0 >= region.lon1)
+        this.error('regions.json', region.id, 'lon0 must be less than lon1');
     }
   }
 
@@ -331,12 +329,6 @@ class CrossChecker {
     }
     for (const region of this.content.regions) {
       check('regions.json', `${region.id} › image`, region.image, { w: region.w, h: region.h });
-      if (region.inset) {
-        check('regions.json', `${region.id} › inset.image`, region.inset.image, {
-          w: region.inset.w,
-          h: region.inset.h,
-        });
-      }
     }
   }
 }

@@ -1,12 +1,25 @@
 // Read-only helpers over the loaded content (SRS §8.3). No React, no storage.
-import { THEMES } from './constants';
+import { REGION_IDS, THEMES } from './constants';
 import type { RegionId, Stop, Theme } from './schemas';
 
-export type JourneyMode = 'guided' | 'free';
+export const MODE_LABELS = { story: 'Story', free: 'Free explore' } as const;
+export type JourneyMode = 'story' | 'free';
 
 /** The part of the saved progress (SRS §8.4) that the selectors need. */
 export interface ProgressLike {
   completed: readonly string[];
+}
+
+export function earnedMaterials(stops: readonly Stop[], completed: ReadonlySet<string>) {
+  const totals = { bamboo: 0, stone: 0, tools: 0 };
+  for (const stop of stops) {
+    if (!completed.has(stop.id)) continue;
+    const materials = stop.rewards.materials;
+    totals.bamboo += materials?.bamboo ?? 0;
+    totals.stone += materials?.stone ?? 0;
+    totals.tools += materials?.tools ?? 0;
+  }
+  return totals;
 }
 
 export function sortByOrder(stops: readonly Stop[]): Stop[] {
@@ -45,6 +58,20 @@ export function isUnlocked(
   if (stop.status === 'outline') return false;
   if (mode === 'free') return true;
   return progress.completed.includes(stop.id) || getNextStop(stops, progress)?.id === stop.id;
+}
+
+/** A Story region opens when one of its stops is playable for the player. */
+export function getLockedRegions(
+  stops: readonly Stop[],
+  progress: ProgressLike,
+  mode: JourneyMode,
+): RegionId[] {
+  // Keep the map tabs available on builds that only show the coming-soon screens.
+  if (mode === 'free' || stops.length === 0) return [];
+  const open = new Set(
+    stops.filter((stop) => isUnlocked(stop, stops, progress, mode)).map((stop) => stop.region),
+  );
+  return REGION_IDS.filter((region) => !open.has(region));
 }
 
 /** Number of playable stops per theme, counted from content (FR-52). */

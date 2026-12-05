@@ -49,7 +49,7 @@ export default function Tour() {
     if (step?.target !== 'line-tag' || !stopId) return;
     const stop = stops.find((s) => s.id === stopId);
     const first = stop ? buildSteps(stop.chapters).findIndex((s) => s.kind === 'line') : -1;
-    if (first >= 0) useUi.getState().setStoryStep(stopId, first);
+    if (first >= 0) useUi.getState().setStoryStep(stopId, first, useProgress.getState().mode);
   }, [step?.target, stopId, stops]);
   const { element, box, searching } = useTourTarget(
     ready ? (step?.target ?? null) : null,

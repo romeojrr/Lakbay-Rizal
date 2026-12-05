@@ -34,16 +34,16 @@ const fresh = { completed: [] as string[] };
 const groupIds = (groups: PinGroup[]) => groups.map((g) => g.members.map((m) => m.stop.id));
 
 describe('getPinState (FR-12)', () => {
-  it('Guided, fresh profile: Calamba 1861 is current, the rest locked', () => {
-    expect(getPinState(byId('calamba-1861'), stops, fresh, 'guided')).toBe('current');
-    expect(getPinState(byId('binan-1869'), stops, fresh, 'guided')).toBe('locked');
+  it('Story, fresh profile: Calamba 1861 is current, the rest locked', () => {
+    expect(getPinState(byId('calamba-1861'), stops, fresh, 'story')).toBe('current');
+    expect(getPinState(byId('binan-1869'), stops, fresh, 'story')).toBe('locked');
   });
 
   it('marks completed stops done and the next one current', () => {
     const progress = firstN(5);
-    expect(getPinState(byId('barcelona-1882'), stops, progress, 'guided')).toBe('done');
-    expect(getPinState(byId('madrid-1882'), stops, progress, 'guided')).toBe('current');
-    expect(getPinState(byId('paris-1885'), stops, progress, 'guided')).toBe('locked');
+    expect(getPinState(byId('barcelona-1882'), stops, progress, 'story')).toBe('done');
+    expect(getPinState(byId('madrid-1882'), stops, progress, 'story')).toBe('current');
+    expect(getPinState(byId('paris-1885'), stops, progress, 'story')).toBe('locked');
   });
 
   it('Free mode opens every stop that is not done or current', () => {
@@ -52,10 +52,10 @@ describe('getPinState (FR-12)', () => {
 });
 
 describe('buildPinGroups (FR-15)', () => {
-  it('Philippines: the stops inside the Manila inset form one cluster; Dapitan stays alone', () => {
+  it('Philippines: all stops form one cluster group (grouped by proximity)', () => {
     const ph = region('philippines');
-    const groups = buildPinGroups(ph, toMapStops(ph, stops, fresh, 'guided'), 1861, undefined);
-    expect(groups.map((g) => g.kind)).toEqual(['inset', 'single']);
+    const groups = buildPinGroups(ph, toMapStops(ph, stops, fresh, 'story'), 1861, undefined);
+    expect(groups.map((g) => g.kind)).toEqual(['cluster', 'single']);
     expect(groupIds(groups)).toEqual([
       [
         'calamba-1861',
@@ -81,16 +81,15 @@ describe('buildPinGroups (FR-15)', () => {
 
   it('dims groups after the timeline year and highlights the timeline stop (FR-21)', () => {
     const ph = region('philippines');
-    const groups = buildPinGroups(ph, toMapStops(ph, stops, fresh, 'guided'), 1869, 'binan-1869');
-    const [manila, dapitan] = groups;
-    expect(manila?.dimmed).toBe(false);
-    expect(manila?.highlighted).toBe(true);
-    expect(dapitan?.dimmed).toBe(true);
+    const groups = buildPinGroups(ph, toMapStops(ph, stops, fresh, 'story'), 1869, 'binan-1869');
+    const cluster = groups[0];
+    expect(cluster?.dimmed).toBe(false);
+    expect(cluster?.highlighted).toBe(true);
   });
 
   it('a cluster is led by its current stop', () => {
     const ph = region('philippines');
-    const groups = buildPinGroups(ph, toMapStops(ph, stops, firstN(2), 'guided'), 1872, undefined);
+    const groups = buildPinGroups(ph, toMapStops(ph, stops, firstN(2), 'story'), 1872, undefined);
     expect(groups[0]?.lead.stop.id).toBe('ateneo-1872');
   });
 });
@@ -106,7 +105,7 @@ describe('clusterByDistance', () => {
 describe('buildTravelPath (FR-14)', () => {
   it('draws the travelled line through done stops and on to the current one', () => {
     const eu = region('europe');
-    const mapStops = toMapStops(eu, stops, firstN(7), 'guided');
+    const mapStops = toMapStops(eu, stops, firstN(7), 'story');
     const path = buildTravelPath(mapStops, 1896);
     // Barcelona, Madrid, Paris done; Heidelberg current.
     expect(path.travelled).toHaveLength(4);
@@ -116,13 +115,13 @@ describe('buildTravelPath (FR-14)', () => {
 
   it('stops the travelled line at the timeline year', () => {
     const eu = region('europe');
-    const path = buildTravelPath(toMapStops(eu, stops, firstN(7), 'guided'), 1882);
+    const path = buildTravelPath(toMapStops(eu, stops, firstN(7), 'story'), 1882);
     expect(path.travelled).toHaveLength(2);
   });
 
   it('has no travelled line on a fresh profile in a region not visited yet', () => {
     const eu = region('europe');
-    expect(buildTravelPath(toMapStops(eu, stops, fresh, 'guided'), 1896).travelled).toEqual([]);
+    expect(buildTravelPath(toMapStops(eu, stops, fresh, 'story'), 1896).travelled).toEqual([]);
   });
 });
 

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Region } from '../../content/schemas';
-import type { PinGroup, TravelPath } from '../../features/map/mapModel';
+import type { MapStop, PinGroup, TravelPath } from '../../features/map/mapModel';
+import { buildPinGroups, spreadPinGroups } from '../../features/map/mapModel';
 import { t } from '../../i18n/t';
 import { asset } from '../../lib/asset';
 import { cx } from '../../lib/cx';
@@ -19,15 +20,15 @@ import { useZoomPan, type PinBounds } from './useZoomPan';
 
 interface MapViewProps {
   region: Region;
-  groups: PinGroup[];
+  mapStops: readonly MapStop[];
   path: TravelPath;
+  timelineStopId: string | undefined;
   /** Sprite drawn beside the current stop. */
   /** Slide in from this side when the timeline switched region (off with reduced motion). */
   slideFrom?: 'left' | 'right';
   /** Shown over the map when there are no stops to show (FR-62). */
   emptyMessage?: { title: string; body: string };
   onLocked: () => void;
-  onOpenInset: () => void;
 }
 
 /** Where the pins are (the map's middle when there are none). */
@@ -48,17 +49,27 @@ const droppedRegions = new Set<string>();
 /** Region map: pixel image, travel path, pins and overlays (FR-10 to FR-16). */
 export default function MapView({
   region,
-  groups,
+  mapStops,
   path,
+  timelineStopId,
   slideFrom,
   emptyMessage,
   onLocked,
-  onOpenInset,
 }: MapViewProps) {
-  const current = groups.find((g) => g.members.some((m) => m.state === 'current'));
-  const pins = pinBounds(groups);
+  const timelineYear = useUi((s) => s.timelineYear) ?? 1896; // fallback year
+
+  // First, compute an initial set of groups to find the center/bounds for useZoomPan
+  const initialGroups = useMemo(
+    () => buildPinGroups(region, mapStops, timelineYear, timelineStopId, 1),
+    [region, mapStops, timelineYear, timelineStopId],
+  );
+
+  const current = initialGroups.find((g) => g.members.some((m) => m.state === 'current'));
+  const pins = pinBounds(initialGroups);
+
   const {
     viewportRef,
+    zoom,
     layerWidth,
     pannable,
     compact,
@@ -67,10 +78,31 @@ export default function MapView({
     zoomIn,
     zoomOut,
     handlers,
-  } = useZoomPan(region.w / region.h, current?.point ?? centre(pins), pins);
+  } = useZoomPan(
+    region.w / region.h,
+    current?.point ?? centre(pins),
+    pins,
+    region.id !== 'philippines',
+  );
+
+  // At the closest zoom, give every stop a pin even if its coordinates overlap.
+  const detailed = !canZoomIn;
+  const groups = useMemo(() => {
+    if (!detailed) return buildPinGroups(region, mapStops, timelineYear, timelineStopId, zoom);
+    const w = layerWidth ?? region.w * zoom;
+    const h = (w * region.h) / region.w;
+    return spreadPinGroups(
+      initialGroups,
+      { w, h },
+      w / zoom >= 400 ? 3 : 2,
+      timelineYear,
+      timelineStopId,
+    );
+  }, [detailed, initialGroups, layerWidth, region, mapStops, timelineYear, timelineStopId, zoom]);
+
   const [openCluster, setOpenCluster] = useState<string | null>(null);
   const closeCluster = useCallback(() => setOpenCluster(null), []);
-  const open = groups.find((g) => g.key === openCluster);
+  const open = groups.find((g) => g.kind === 'cluster' && g.key === openCluster);
   const listId = (group: PinGroup) => `cluster-${group.key}`;
   const route = region.route?.map(([lat, lon]) => projectToPercent(lat, lon, region));
   // §5.6: pins drop in on a region's first view this visit.
@@ -120,13 +152,35 @@ export default function MapView({
               draggable={false}
             />
             <MapPath path={path} route={route} />
+            {detailed && (
+              <svg
+                className={styles.pinConnectors}
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                {shownGroups.map(({ key, point, lead }) =>
+                  point !== lead.point ? (
+                    <line
+                      key={key}
+                      x1={lead.point.x}
+                      y1={lead.point.y}
+                      x2={point.x}
+                      y2={point.y}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  ) : null,
+                )}
+              </svg>
+            )}
             <TravelSprite region={region.id} groups={groups} />
             {shownGroups.map((group, index) =>
               group.kind === 'single' ? (
                 <Pin
                   key={group.key}
                   group={group}
-                  compact={compact}
+                  compact={!detailed && compact}
+                  detailed={detailed}
                   onLocked={onLocked}
                   index={index}
                   arriving={arriving === group}
@@ -135,15 +189,10 @@ export default function MapView({
                 <ClusterPin
                   key={group.key}
                   group={group}
-                  insetLabel={group.kind === 'inset' ? region.inset?.label : undefined}
                   compact={compact}
                   expanded={openCluster === group.key}
-                  controls={group.kind === 'inset' ? (region.inset?.id ?? '') : listId(group)}
-                  onActivate={() =>
-                    group.kind === 'inset'
-                      ? onOpenInset()
-                      : setOpenCluster(openCluster === group.key ? null : group.key)
-                  }
+                  controls={listId(group)}
+                  onActivate={() => setOpenCluster(openCluster === group.key ? null : group.key)}
                 />
               ),
             )}
@@ -161,8 +210,14 @@ export default function MapView({
           region={region}
           canZoomIn={canZoomIn}
           canZoomOut={canZoomOut}
-          onZoomIn={zoomIn}
-          onZoomOut={zoomOut}
+          onZoomIn={() => {
+            closeCluster();
+            zoomIn();
+          }}
+          onZoomOut={() => {
+            closeCluster();
+            zoomOut();
+          }}
         />
         {emptyMessage && (
           <div className={styles.empty} role="status">

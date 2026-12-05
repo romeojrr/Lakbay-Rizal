@@ -29,7 +29,7 @@ describe('save code (§3.9)', () => {
     });
     const before = saved();
     const code = encodeSave(useProgress.getState());
-    expect(code).toMatch(/^LR4\.[A-Za-z0-9_-]+\.[0-9A-Z]{4}$/);
+    expect(code).toMatch(/^LR6\.[A-Za-z0-9_-]+\.[0-9A-Z]{4}$/);
 
     useProgress.getState().reset();
     expect(saved()).not.toEqual(before);
@@ -70,7 +70,7 @@ describe('save code (§3.9)', () => {
       .replace(/=+$/, '');
     const result = decodeSave(`LR1.${payload}.${checksum(payload)}`);
     expect('progress' in result && result.progress).toMatchObject({
-      version: 4,
+      version: 6,
       stamps: ['calamba-1861'],
       xp: 0,
     });

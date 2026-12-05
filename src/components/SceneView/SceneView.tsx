@@ -10,13 +10,18 @@ import { Link } from 'react-router-dom';
 import { t } from '../../i18n/t';
 import { asset } from '../../lib/asset';
 import { cx } from '../../lib/cx';
+import { ambienceFor } from '../../lib/sceneScore';
+import { useAmbience, useMusic } from '../../lib/sound';
+import { useReducedMotion } from '../../lib/useReducedMotion';
 import WoodFrame from '../WoodFrame/WoodFrame';
 import type { Stage } from '../../content/schemas';
 import type { StageState } from '../../features/story/stage';
 import Actor from './Actor';
 import Ambient, { type AmbientKind } from './Ambient';
 import { cameraView, onScreen, type Camera } from './camera';
+import idleScenes from './idleScenes.json';
 import styles from './SceneView.module.css';
+import weatherScenes from './weatherScenes.json';
 
 interface SceneViewProps {
   scene: { image: string; alt: string };
@@ -29,8 +34,8 @@ interface SceneViewProps {
   bubbleAt?: { x: number; y: number };
   /** Changes when the bubble belongs to a new line, so it pops in again. */
   bubbleKey?: string;
-  /** Reduced motion: the camera cuts with a short fade instead of panning (§5.6). */
-  still?: boolean;
+  /** The final stop keeps its scenery still. */
+  quiet?: boolean;
   /** The text box covers the bottom of the scene: frame the camera's point above it. */
   covered?: boolean;
   /** §5.6 ambient effect over the scene (rain, petals, …). */
@@ -63,6 +68,8 @@ const SCENE_PX_W = 384;
 const SCENE_PX_H = 216;
 /** How far the scene reaches under the top of the dialogue box, in px. */
 const TUCK = 24;
+const idlePictures = new Set(idleScenes);
+const weatherPictures = new Set(weatherScenes);
 
 /** Room kept for the dialogue box: about a third of the frame, within 250–330 px. */
 export function textRoom(frameHeight: number) {
@@ -100,7 +107,7 @@ export default function SceneView({
   camera,
   bubbleAt,
   bubbleKey,
-  still,
+  quiet,
   covered,
   ambient,
   fill,
@@ -110,6 +117,19 @@ export default function SceneView({
   actors,
   speech,
 }: SceneViewProps) {
+  const still = useReducedMotion();
+  // A living scene shows its plate (the picture without its people): its weather, idle motion
+  // and music are the full picture's.
+  const pictureName = (scene.image.split('/').at(-1) ?? '').replace(/_plate\.png$/, '.png');
+  const scoreName = pictureName.replace(/\.png$/, '');
+  useMusic(quiet ? undefined : scoreName);
+  useAmbience(quiet ? undefined : ambienceFor(scoreName));
+  const animate = !still && !quiet;
+  // The idle overlay breathes the people painted into a picture. A living scene draws its people
+  // as separate figures that walk and turn (and never bob, owner 2026-11-28), so it has none.
+  const hasIdle = animate && !actors && idlePictures.has(pictureName);
+  const hasWeather = animate && weatherPictures.has(pictureName);
+  const effect = pictureName === 'binan_1869.png' ? 'rain' : animate ? ambient : undefined;
   const view = cameraView(camera, covered ? COVERED_FOCUS_Y : 50);
   const bubble = bubbleAt ? onScreen(view, bubbleAt) : undefined;
   const cameraStyle: CSSProperties = {
@@ -207,18 +227,34 @@ export default function SceneView({
                 aria-hidden="true"
               />
             )}
-            <img
+            <div
               key={scene.image}
               className={cx(
-                'pix',
-                styles.image,
+                styles.picture,
                 pictures.before && (still ? styles.fadeInStill : styles.fadeIn),
                 // Reduced motion keeps this gentle fade (opacity only), as SRS §5.6 allows.
                 pictures.before && still && 'motion-ok',
               )}
-              src={asset(scene.image)}
-              alt={scene.alt}
-            />
+            >
+              <img className={`pix ${styles.image}`} src={asset(scene.image)} alt={scene.alt} />
+              {hasWeather && (
+                <img
+                  className={`pix ${styles.sceneMotion}`}
+                  src={asset(`assets/scene-weather/${pictureName}`)}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+              {hasIdle && (
+                <img
+                  className={`pix ${styles.sceneMotion}`}
+                  src={asset(`assets/scene-motion/${pictureName}`)}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+              <Ambient kind={effect} still={!animate} />
+            </div>
             {actors &&
               Object.entries(actors.stage.actors).map(([id, actor]) => {
                 const state = actors.state[id];
@@ -227,7 +263,6 @@ export default function SceneView({
                 ) : null;
               })}
           </div>
-          <Ambient kind={ambient} />
           {speech}
           {bubble && bubble.x >= 0 && bubble.x <= 100 && bubble.y >= 0 && bubble.y <= 100 && (
             <span

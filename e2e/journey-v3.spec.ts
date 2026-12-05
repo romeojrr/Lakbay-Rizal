@@ -38,7 +38,11 @@ test('§12b 1–4: landing, tour, Calamba story, quiz, gold stamp', async ({ pag
   // A whole stop (story and quiz) in one test: more than the default 30 s on a busy machine.
   test.setTimeout(90_000);
   await page.goto('/');
-  await page.getByRole('button', { name: /Begin the journey/ }).click();
+  await page.getByRole('button', { name: /Begin Story/ }).click();
+  await page
+    .getByRole('dialog', { name: 'Continue as a guest?' })
+    .getByRole('button', { name: 'Continue as guest' })
+    .click();
   await expect(page).toHaveURL(/\/region\/philippines$/);
   const tour = page.getByRole('dialog', { name: 'Tour with José Rizal' });
   for (let n = 1; n <= 3; n++) {

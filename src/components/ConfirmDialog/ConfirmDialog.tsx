@@ -7,6 +7,7 @@ interface ConfirmDialogProps {
   title: string;
   message: string;
   confirmLabel: string;
+  cancelLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -17,6 +18,7 @@ export default function ConfirmDialog({
   title,
   message,
   confirmLabel,
+  cancelLabel = t('settings.keep'),
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -25,7 +27,7 @@ export default function ConfirmDialog({
       <p className={styles.message}>{message}</p>
       <div className={styles.actions}>
         <button type="button" className={styles.cancel} onClick={onCancel}>
-          {t('settings.keep')}
+          {cancelLabel}
         </button>
         <button type="button" className={styles.confirm} onClick={onConfirm}>
           {confirmLabel}

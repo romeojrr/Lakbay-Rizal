@@ -1,13 +1,15 @@
 // SRS v2.3 §3.11 sound. Effects are made with the Web Audio API (no files, no licences): soft
 // layered voices — two slightly detuned oscillators through a filter, and filtered noise for
 // paper, taps and air — sent through a shared bus with a gentle limiter and a small room
-// (audioEngine.ts). Music is the game's own loops (music.ts), one per region, on by default and
+// (audioEngine.ts). Music is the game's own loops (music.ts), one per scene, on by default and
 // quiet; it fades in and out. Nothing plays before the player's first click or key press
 // (browser autoplay rules), sound pauses while the tab is hidden, and the final stop is silent
 // (GD-6).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { playAmbience } from './ambience';
 import { envelope, getAudio, noiseBuffer, type AudioBus } from './audioEngine';
 import { playTune, type Player } from './music';
+import type { Ambience } from './sceneScore';
 import { useProgress } from '../store/progress';
 
 export type Effect =
@@ -82,7 +84,7 @@ const EFFECTS: Record<Effect, () => Voice[]> = {
     n({
       at: 0,
       length: 0.018,
-      gain: 0.07,
+      gain: 0.025,
       filter: 'highpass',
       freq: 2800 + Math.random() * 900,
       attack: 0.001,
@@ -186,33 +188,35 @@ const EFFECTS_LEVEL = 0.22;
 
 let unlocked = false;
 let quiet = false;
-let music: { region: string; player: Player } | null = null;
 const listeners = new Set<() => void>();
+const isAudioReady = () => unlocked && !quiet;
+
+function subscribeToAudio(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
 /** The final stop (GD-6) switches all sound off here; music fades out at once. */
 export function setQuiet(value: boolean): void {
   quiet = value;
-  if (value) stopMusic();
   listeners.forEach((listener) => listener());
-}
-
-function stopMusic() {
-  music?.player.stop();
-  music = null;
 }
 
 /** Call once at start: sound is allowed from the first click or key press on. */
 export function unlockOnFirstGesture(): () => void {
   const unlock = () => {
+    const context = getAudio()?.context;
+    if (!context) return;
+    void context.resume().catch(() => {});
     unlocked = true;
-    void getAudio()?.context.resume();
     listeners.forEach((listener) => listener());
   };
   // Hidden tab: pause everything (music too); back again: carry on.
   const visibility = () => {
+    if (!unlocked) return;
     const context = getAudio()?.context;
-    if (!context || !unlocked) return;
-    void (document.hidden ? context.suspend() : context.resume());
+    if (!context) return;
+    void (document.hidden ? context.suspend() : context.resume()).catch(() => {});
   };
   window.addEventListener('pointerdown', unlock, { once: true });
   window.addEventListener('keydown', unlock, { once: true });
@@ -293,33 +297,37 @@ export function play(effect: Effect): void {
   }
 }
 
-/** The region's loop while Music is on (after the first click; never on the final stop). */
-export function useMusic(region: string | undefined): void {
-  const on = useProgress((s) => s.settings.music && s.settings.volume > 0);
+function useAudioLoop<Name extends string>(
+  name: Name | undefined,
+  enabled: 'music' | 'sound',
+  start: (bus: AudioBus, name: Name, volume: number) => Player | null,
+): void {
+  const on = useProgress((s) => s.settings[enabled] && s.settings.volume > 0);
   const volume = useProgress((s) => s.settings.volume);
-  const [ready, setReady] = useState(unlocked && !quiet);
+  const ready = useSyncExternalStore(subscribeToAudio, isAudioReady);
+  const active = useRef<Player | null>(null);
 
   useEffect(() => {
-    const update = () => setReady(unlocked && !quiet);
-    listeners.add(update);
-    return () => {
-      listeners.delete(update);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!region || !on || !ready) {
-      stopMusic();
-      return;
-    }
-    if (music?.region === region) return;
-    // The old region's loop fades out while the new one fades in.
-    stopMusic();
+    if (!name || !on || !ready) return;
     const bus = getAudio();
-    const player = bus ? playTune(bus, region, useProgress.getState().settings.volume) : null;
-    if (player) music = { region, player };
-  }, [region, on, ready]);
+    if (!bus) return;
+    const player = start(bus, name, useProgress.getState().settings.volume);
+    active.current = player;
+    return () => {
+      active.current = null;
+      player?.stop();
+    };
+  }, [name, on, ready, start]);
 
-  useEffect(() => music?.player.setVolume(volume), [volume]);
-  useEffect(() => () => stopMusic(), []);
+  useEffect(() => {
+    active.current?.setVolume(volume);
+  }, [volume]);
+}
+
+export function useMusic(name: string | undefined): void {
+  useAudioLoop(name, 'music', playTune);
+}
+
+export function useAmbience(kind: Ambience | undefined): void {
+  useAudioLoop(kind, 'sound', playAmbience);
 }

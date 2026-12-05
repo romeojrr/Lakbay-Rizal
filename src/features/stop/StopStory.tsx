@@ -8,7 +8,7 @@ import { cx } from '../../lib/cx';
 import { useSceneFit } from '../../lib/useSceneFit';
 import { useWide } from '../../lib/useWide';
 import { useGame } from '../../game/useGame';
-import { useProgress } from '../../store/progress';
+import { selectJourneyVisited, useProgress } from '../../store/progress';
 import { chaptersReadAt, buildSteps } from '../story/steps';
 import StoryPlayer from '../story/StoryPlayer';
 import StopActions from './StopActions';
@@ -42,7 +42,8 @@ export default function StopStory({ stop, content, isFinal }: StopStoryProps) {
   const wide = useWide(screenRef);
   // Scene and dialogue box fit one screen together, like the map area (shared layout).
   const fit = useSceneFit(stageRef, SCENE.w, SCENE.h, FRAME_CHROME, DIALOGUE_ROOM);
-  const visited = useProgress((s) => s.visited.includes(stop.id));
+  const visited = useProgress((s) => selectJourneyVisited(s).includes(stop.id));
+  const practice = useProgress((s) => s.mode === 'free');
   const { visit, complete, markRead } = useProgress.getState();
   const game = useGame();
   const lang = useLanguage();
@@ -107,7 +108,7 @@ export default function StopStory({ stop, content, isFinal }: StopStoryProps) {
         <aside className={styles.cards} aria-label={t('stop.infoTitle')}>
           <StopFacts
             stop={stop}
-            item={stop.rewards.item ? content.items[stop.rewards.item] : undefined}
+            item={!practice && stop.rewards.item ? content.items[stop.rewards.item] : undefined}
           />
           <StopActions
             stop={stop}

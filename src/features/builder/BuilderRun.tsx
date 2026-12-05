@@ -8,6 +8,7 @@ import ProjectCard from '../../components/ProjectCard/ProjectCard';
 import ResourceTile from '../../components/ResourceTile/ResourceTile';
 import { BUILDER_PROJECTS, MATERIALS } from '../../content/constants';
 import type { BuilderProject, Content, PlayableStop } from '../../content/schemas';
+import { earnedMaterials } from '../../content/selectors';
 import { t } from '../../i18n/t';
 import { useGame } from '../../game/useGame';
 import { useProgress } from '../../store/progress';
@@ -31,21 +32,28 @@ export default function BuilderRun({ stop, content }: BuilderRunProps) {
   useTip('builder-first'); // §3.7: a one-time hint from Rizal
   const builder = content.builder;
   const progress = useProgress();
+  const practice = progress.mode === 'free';
+  const projectProgress = practice
+    ? {
+        builder: progress.freeBuilder,
+        materials: earnedMaterials(content.stops, new Set(progress.completed)),
+      }
+    : progress;
   const [message, setMessage] = useState<Message>({ who: 'narrator', text: t('builder.intro') });
 
   const built = Object.fromEntries(
-    BUILDER_PROJECTS.map((p) => [p, isBuilt(p, builder, progress)]),
+    BUILDER_PROJECTS.map((p) => [p, isBuilt(p, builder, projectProgress)]),
   ) as Record<BuilderProject, boolean>;
-  const available = availableMaterials(builder, progress);
-  const done = builtCount(builder, progress);
-  const townDone = isTownComplete(builder, progress);
+  const available = availableMaterials(builder, projectProgress);
+  const done = builtCount(builder, projectProgress);
+  const townDone = isTownComplete(builder, projectProgress);
 
   const game = useGame();
   const buildProject = (project: BuilderProject) => {
     game.build(project); // §3.8: +XP per project
     play('build'); // §3.11
     const fact = builder.projects[project].fact;
-    const next = { builder: { ...progress.builder, [project]: true } };
+    const next = { builder: { ...projectProgress.builder, [project]: true } };
     if (isTownComplete(builder, next)) {
       progress.complete(stop); // §3.5: all three projects give the Dapitan stamp (once).
       game.check();
@@ -67,25 +75,31 @@ export default function BuilderRun({ stop, content }: BuilderRunProps) {
       </div>
       <section className={styles.town} aria-label={t('builder.section')}>
         <BuilderScene built={built} travellerSprite={content.characters['rizal-dapitan']?.sprite}>
-          <div className={styles.titleBox}>
-            <h1 className={styles.title}>{stop.place.label}</h1>
-            <span className={styles.subtitle}>
-              {t('builder.subtitle', { theme: t(`themes.${stop.theme}`), dates: stop.dateLabel })}
-            </span>
-          </div>
-          <div className={styles.count}>
-            {t('builder.projectsDone', { done, total: BUILDER_PROJECTS.length })}
+          <div className={styles.sceneLabels}>
+            <div className={styles.titleBox}>
+              <h1 className={styles.title}>{stop.place.label}</h1>
+              <span className={styles.subtitle}>
+                {t('builder.subtitle', { theme: t(`themes.${stop.theme}`), dates: stop.dateLabel })}
+              </span>
+            </div>
+            <div className={styles.count}>
+              {t('builder.projectsDone', { done, total: BUILDER_PROJECTS.length })}
+            </div>
           </div>
         </BuilderScene>
         {townDone && (
           // Overlaps the bottom of the scene on desktop; sits below it on small screens.
           <div className={styles.banner}>
             <span className={styles.bannerText}>
-              {t('builder.stampEarned', { place: stop.place.label })}
+              {practice
+                ? t('builder.townComplete')
+                : t('builder.stampEarned', { place: stop.place.label })}
             </span>
-            <Link className={styles.bannerLink} to="/passport">
-              {t('builder.openPassport')}
-            </Link>
+            {!practice && (
+              <Link className={styles.bannerLink} to="/passport">
+                {t('builder.openPassport')}
+              </Link>
+            )}
           </div>
         )}
         <div className={styles.message}>

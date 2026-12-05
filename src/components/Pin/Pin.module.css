@@ -40,6 +40,14 @@
   z-index: 4;
 }
 
+.detailed .label {
+  width: max-content;
+  max-width: 116px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .current .label {
   color: #ffffff;
   background: var(--ink);

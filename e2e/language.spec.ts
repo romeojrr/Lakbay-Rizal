@@ -76,7 +76,7 @@ test('a browser set to Filipino starts in Filipino', async ({ browser, baseURL }
   await context.close();
 });
 
-test('a version-1 save keeps its stamps and is saved again as version 2 (§8.4)', async ({
+test('a version-1 save keeps its stamps and is saved again as version 5 (§8.4)', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -104,9 +104,9 @@ test('a version-1 save keeps its stamps and is saved again as version 2 (§8.4)'
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('lakbay-rizal:v1') ?? '{}'),
   );
-  expect(saved.version).toBe(4);
+  expect(saved.version).toBe(6);
   expect(saved.state).toMatchObject({
-    version: 4,
+    version: 6,
     stamps: ['calamba-1861'],
     items: ['moth-story'],
     xp: 0,

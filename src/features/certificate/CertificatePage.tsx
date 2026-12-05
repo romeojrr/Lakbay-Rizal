@@ -21,10 +21,10 @@ export function quizStopIds(stops: readonly { id: string; quiz: unknown[] }[]): 
  */
 export default function CertificatePage() {
   const { stops, gamification } = useRootData();
-  const { completed, stampGrade, xp, certificateName } = useProgress();
+  const { stamps, stampGrade, xp, certificateName } = useProgress();
   const [name, setName] = useState(certificateName ?? '');
   const quizStops = quizStopIds(stops);
-  const earned = quizStops.every((id) => completed.includes(id));
+  const earned = quizStops.every((id) => stamps.includes(id));
   const dirty = name.trim() !== (certificateName ?? '');
 
   // §3.9: typing a name not saved yet is one of the two times leaving warns.

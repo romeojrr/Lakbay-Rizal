@@ -1,15 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { realContent } from '../test/content';
-import { migrateProgress, sanitizeProgress } from './migrations';
+import { realContent, realContentV3 } from '../test/content';
+import { migrateProgress, reconcileRewards, recoverStory, sanitizeProgress } from './migrations';
 import {
   consumeLoadProblem,
   CORRUPT_KEY,
   initialProgress,
+  selectJourneyCompleted,
+  selectJourneyVisited,
   STORAGE_KEY,
   useProgress,
 } from './progress';
 
-const { stops } = realContent();
+const content = realContent();
+const { stops } = content;
 const stop = (id: string) => {
   const found = stops.find((s) => s.id === id);
   if (!found) throw new Error(id);
@@ -27,6 +30,32 @@ afterEach(() => {
 });
 
 describe('complete (GD-4)', () => {
+  it('keeps Free visits and completions out of Story even after reloading', async () => {
+    const calamba = stop('calamba-1861');
+    const bagumbayan = stop('bagumbayan-1896');
+    const { complete, finishQuiz, setMode, visit } = useProgress.getState();
+
+    setMode('free');
+    visit(calamba.id);
+    finishQuiz(calamba, [], 'silver');
+    complete(bagumbayan, { quiet: true });
+    setMode('story');
+    await useProgress.persist.rehydrate();
+
+    const story = useProgress.getState();
+    expect(selectJourneyVisited(story)).toEqual([]);
+    expect(selectJourneyCompleted(story)).toEqual([]);
+    expect(story).toMatchObject({ stamps: [], items: [], stampGrade: {}, xp: 0 });
+    visit(calamba.id);
+    expect(finishQuiz(calamba, [], 'gold')).toBe(true);
+    expect(selectJourneyCompleted(useProgress.getState())).toEqual([calamba.id]);
+    expect(useProgress.getState().stamps).toEqual([calamba.id]);
+    expect(useProgress.getState().items).toEqual(['moth-story']);
+
+    setMode('free');
+    expect(selectJourneyCompleted(useProgress.getState())).toEqual([calamba.id, bagumbayan.id]);
+  });
+
   it('gives the stamp, item and materials once', () => {
     const berlin = stop('berlin-1887');
     expect(useProgress.getState().complete(berlin)).toBe(true);
@@ -71,7 +100,7 @@ describe('saving (FR-70)', () => {
   it('saves to localStorage and loads it back', async () => {
     useProgress.getState().complete(stop('berlin-1887'));
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
-    expect(saved.version).toBe(4);
+    expect(saved.version).toBe(6);
     expect(saved.state.stamps).toEqual(['berlin-1887']);
     expect(saved.state).not.toHaveProperty('complete');
 
@@ -92,7 +121,7 @@ describe('saving (FR-70)', () => {
   });
 
   it('treats a save with the wrong shape as damaged', async () => {
-    const bad = { state: { ...initialProgress(), stamps: 'berlin' }, version: 4 };
+    const bad = { state: { ...initialProgress(), stamps: 'berlin' }, version: 6 };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(bad));
     await useProgress.persist.rehydrate();
     expect(useProgress.getState().stamps).toEqual([]);
@@ -172,10 +201,68 @@ const V1_SAVE = {
   },
 };
 
-describe('store version 4 (owner, 2026-11-27): Reduce motion Off by default', () => {
+describe('saved progress migrations', () => {
+  it('removes Free rewards from an existing mixed save and keeps Story rewards', () => {
+    const calamba = 'calamba-1861';
+    const berlin = 'berlin-1887';
+    const final = 'bagumbayan-1896';
+    const legacy = {
+      ...initialProgress(),
+      version: 4,
+      story: { completed: [calamba], visited: [calamba] },
+      completed: [calamba, berlin, final],
+      stamps: [calamba, berlin, final],
+      items: ['moth-story', 'noli-me-tangere'],
+      newStamp: berlin,
+      stampGrade: { [calamba]: 'silver', [berlin]: 'gold' },
+      achievements: ['first-steps', 'journey-end', 'emperor', 'sobresaliente'],
+      perfectStops: [berlin],
+      chaptersRead: { [calamba]: 4, [berlin]: 4, [final]: 4 },
+      xp: 999,
+      bestStreak: 10,
+    };
+    const progress = sanitizeProgress(migrateProgress(legacy, 4), initialProgress());
+    if (!progress) throw new Error('could not migrate the save');
+    const { gamification } = realContentV3();
+    const recovered = reconcileRewards(progress, content, gamification, stops);
+    expect(recovered).toMatchObject({
+      completed: [calamba, berlin, final],
+      stamps: [calamba],
+      items: ['moth-story'],
+      achievements: ['first-steps'],
+      stampGrade: { [calamba]: 'silver' },
+      xp: 4 * gamification.xp.chapterRead,
+    });
+    expect(recovered.newStamp).toBeUndefined();
+    expect(reconcileRewards(recovered, content, gamification, stops)).toBe(recovered);
+  });
+
+  it('recovers consecutive Story stops from a legacy save with an out-of-order finish', () => {
+    const progress = sanitizeProgress(
+      migrateProgress(
+        {
+          ...initialProgress(),
+          version: 3,
+          completed: ['calamba-1861', 'binan-1869', 'bagumbayan-1896'],
+          visited: ['calamba-1861', 'binan-1869', 'ateneo-1872', 'bagumbayan-1896'],
+        },
+        3,
+      ),
+      initialProgress(),
+    );
+    if (!progress) throw new Error('could not migrate the save');
+    expect(recoverStory(progress, stops)).toEqual({
+      completed: ['calamba-1861', 'binan-1869'],
+      visited: ['calamba-1861', 'binan-1869', 'ateneo-1872'],
+    });
+    expect(progress.completed).toContain('bagumbayan-1896');
+  });
+});
+
+describe('store version 6 (owner, 2026-11-27): Reduce motion Off by default', () => {
   const v3 = (reduceMotion: string) => ({
     ...initialProgress(),
-    version: 3,
+    version: 5,
     xp: 40,
     settings: { ...initialProgress().settings, reduceMotion },
   });
@@ -184,12 +271,12 @@ describe('store version 4 (owner, 2026-11-27): Reduce motion Off by default', ()
     expect(initialProgress().settings.reduceMotion).toBe('off');
   });
 
-  it("a version-3 save on the old default ('system') moves to 'off'", () => {
-    const migrated = sanitizeProgress(migrateProgress(v3('system'), 3), initialProgress());
-    expect(migrated).toMatchObject({ version: 4, xp: 40, settings: { reduceMotion: 'off' } });
+  it("a version-5 save on the old default ('system') moves to 'off'", () => {
+    const migrated = sanitizeProgress(migrateProgress(v3('system'), 5), initialProgress());
+    expect(migrated).toMatchObject({ version: 6, xp: 40, settings: { reduceMotion: 'off' } });
   });
 
-  it("'Same as my device' is gone: a version-4 save that still says 'system' reads as Off", () => {
+  it("'Same as my device' is gone: a save that still says 'system' reads as Off", () => {
     const saved = {
       ...initialProgress(),
       settings: { ...initialProgress().settings, reduceMotion: 'system' },
@@ -198,7 +285,7 @@ describe('store version 4 (owner, 2026-11-27): Reduce motion Off by default', ()
   });
 
   it("a player who chose 'on' keeps it", () => {
-    const migrated = sanitizeProgress(migrateProgress(v3('on'), 3), initialProgress());
+    const migrated = sanitizeProgress(migrateProgress(v3('on'), 5), initialProgress());
     expect(migrated).toMatchObject({ settings: { reduceMotion: 'on' } });
   });
 });
@@ -212,7 +299,7 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
       settings: { ...initialProgress().settings, music: false },
     };
     const migrated = sanitizeProgress(migrateProgress(v2, 2), initialProgress());
-    expect(migrated).toMatchObject({ version: 4, xp: 120, settings: { music: true } });
+    expect(migrated).toMatchObject({ version: 6, xp: 120, settings: { music: true } });
   });
 
   it('upgrades a version-1 save, keeping everything the player had', async () => {
@@ -221,7 +308,7 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
     const state = useProgress.getState();
     expect(consumeLoadProblem()).toBe(false);
     expect(state).toMatchObject({
-      version: 4,
+      version: 6,
       mode: 'free',
       visited: ['calamba-1861', 'binan-1869'],
       completed: ['calamba-1861'],
@@ -255,9 +342,9 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
         autoplay: false,
       },
     });
-    // The next save is written as version 3.
+    // The next save is written as version 5.
     useProgress.getState().visit('ateneo-1872');
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').version).toBe(4);
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').version).toBe(6);
   });
 
   it('gives an upgraded save the browser language (§3.10)', () => {
@@ -318,6 +405,6 @@ describe('store version 3 (SRS v2.3 §8.4; music on by default)', () => {
 
   it('cannot migrate from version 0 or skip to an unknown version', () => {
     expect(migrateProgress(V1_SAVE.state, 0)).toBeNull();
-    expect(migrateProgress(V1_SAVE.state, 5)).toBeNull();
+    expect(migrateProgress(V1_SAVE.state, 7)).toBeNull();
   });
 });

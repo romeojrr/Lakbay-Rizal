@@ -20,16 +20,20 @@ test('open "/", press "Begin the journey", land on the map with Calamba as the n
   await expect(stats.getByText('25', { exact: true })).toBeVisible();
   await expect(stats.getByText('4', { exact: true })).toBeVisible();
   // No saved progress yet: no Continue link. No top bar or bottom bar here.
-  await expect(page.getByRole('link', { name: /^Continue/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Continue/ })).toHaveCount(0);
   await expect(page.getByRole('banner')).toHaveCount(0);
   expect(await horizontalOverflow(page)).toBe(0);
   await expectNoSeriousA11yIssues(page, 'landing');
 
   // "Begin the journey" is the first thing the keyboard reaches.
   await page.keyboard.press('Tab');
-  const start = page.getByRole('button', { name: /Begin the journey/ });
+  const start = page.getByRole('button', { name: /Begin Story/ });
   await expect(start).toBeFocused();
   await page.keyboard.press('Enter');
+  await page
+    .getByRole('dialog', { name: 'Continue as a guest?' })
+    .getByRole('button', { name: 'Continue as guest' })
+    .click();
 
   await expect(page.getByText('Heading to Calamba, 1861 …')).toBeVisible();
   await expect(page).toHaveURL(/\/region\/philippines$/, { timeout: 8000 });
@@ -40,7 +44,11 @@ test('open "/", press "Begin the journey", land on the map with Calamba as the n
 test('Skip (or Esc) lands at once', async ({ page }) => {
   await skipIntroOnFreshProfile(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /Begin the journey/ }).click();
+  await page.getByRole('button', { name: /Begin Story/ }).click();
+  await page
+    .getByRole('dialog', { name: 'Continue as a guest?' })
+    .getByRole('button', { name: 'Continue as guest' })
+    .click();
   await page.getByRole('button', { name: 'Skip' }).click();
   await expect(page).toHaveURL(/\/region\/philippines$/, { timeout: 2000 });
 });
@@ -49,13 +57,15 @@ test('reduced motion: no fly-down, a short fade to the map', async ({ page }) =>
   await skipIntroOnFreshProfile(page);
   await turnOnReduceMotion(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /Begin the journey/ }).click();
+  await page.getByRole('button', { name: /Begin Story/ }).click();
+  await page
+    .getByRole('dialog', { name: 'Continue as a guest?' })
+    .getByRole('button', { name: 'Continue as guest' })
+    .click();
   await expect(page).toHaveURL(/\/region\/philippines$/, { timeout: 1500 });
 });
 
-test('returning players: Continue goes to the map; "Begin the journey" flies to their next stop', async ({
-  page,
-}) => {
+test('returning players can continue or confirm a Story restart', async ({ page }) => {
   await skipIntroOnFreshProfile(page);
   await page.addInitScript(() => {
     const key = 'lakbay-rizal:v1';
@@ -69,12 +79,37 @@ test('returning players: Continue goes to the map; "Begin the journey" flies to 
     }
   });
   await page.goto('/');
-  const go = page.getByRole('link', { name: 'Continue: Barcelona · 1882' });
+  const go = page.getByRole('button', { name: 'Continue: Barcelona · 1882' });
   await expect(go).toBeVisible();
-  await page.getByRole('button', { name: /Begin the journey/ }).click();
-  await expect(page.getByText('Heading to Barcelona, 1882 …')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(go).toHaveClass(/ui-btn-primary/);
+  await expect(page.getByRole('button', { name: /Begin Story/ })).toHaveCount(0);
+  const restart = page.getByRole('button', { name: 'Restart Story' });
+  await expect(restart).toBeVisible();
+  expect(await horizontalOverflow(page)).toBe(0);
+  await restart.click();
+  const dialog = page.getByRole('dialog', { name: 'Restart Story?' });
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(go).toBeVisible();
+
+  await go.click();
+  await page
+    .getByRole('dialog', { name: 'Continue as a guest?' })
+    .getByRole('button', { name: 'Continue as guest' })
+    .click();
   await expect(page).toHaveURL(/\/region\/europe$/);
+
+  await page.goBack();
+  await restart.click();
+  await dialog.getByRole('button', { name: 'Restart', exact: true }).click();
+  await expect(page).toHaveURL(/\/region\/philippines$/);
+  const saved = await page.evaluate(() => {
+    const stored = localStorage.getItem('lakbay-rizal:v1');
+    if (stored === null) throw new Error('Story progress was not saved after restarting.');
+    return JSON.parse(stored);
+  });
+  expect(saved.state.story).toEqual({ visited: [], completed: [] });
+  expect(saved.state.stamps).toEqual([]);
+  expect(saved.state.completed).toContain('ust-1877');
 });
 
 test('Filipino: the card in Filipino', async ({ page }) => {

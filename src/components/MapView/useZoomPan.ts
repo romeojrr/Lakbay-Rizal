@@ -1,10 +1,7 @@
-// Zoom (1×, 1.5×, 2×) and drag-to-pan for the map (FR-16).
-// Every region's map sits in the same fixed frame. At 1× the whole map fits inside it (like
-// `object-fit: contain`; owner, 2026-11-26: "zoom out … by default"), centred, with the sea
-// colour around it; zooming in makes it bigger than the frame and it can be panned. The view
-// starts centred on `focus` (the current stop). The map layer grows inside
-// a scrolling viewport, so pins (positioned in %) stay on their towns and keep their size.
-// Touch uses native scrolling; mouse drag scrolls by hand.
+// Zoom and drag-to-pan for the map (FR-16). At 1x, the Philippines map fits inside
+// the frame. Continental maps fill their frames so the sea padding never borders land.
+// The map layer grows inside a scrolling viewport, keeping the pins aligned.
+// Drag deltas are converted to CSS pixels, since the page may be drawn at 90 % (pageZoom.ts).
 import { pageZoom } from '../../lib/pageZoom';
 import { useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 
@@ -24,8 +21,8 @@ interface Drag {
 }
 
 /** Size of the map at 1× so all of it fits a `w` × `h` frame (`ratio` = map width / height). */
-export function fitSize(w: number, h: number, ratio: number) {
-  const width = Math.min(w, h * ratio);
+export function fitSize(w: number, h: number, ratio: number, fill = false) {
+  const width = fill ? Math.max(w, h * ratio) : Math.min(w, h * ratio);
   return { width, height: width / ratio };
 }
 
@@ -65,6 +62,7 @@ export function useZoomPan(
   ratio: number,
   focus: { x: number; y: number },
   pins: PinBounds = { x0: focus.x, x1: focus.x, y0: focus.y, y1: focus.y },
+  fill = false,
 ) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [level, setLevel] = useState(0);
@@ -73,7 +71,8 @@ export function useZoomPan(
   const suppressClick = useRef(false);
   const keepCenter = useRef<{ x: number; y: number } | null>(null);
   const zoom = ZOOM_LEVELS[level] ?? 1;
-  const base = size.w > 0 ? fitSize(size.w, size.h, ratio) : undefined;
+  const base = size.w > 0 && size.h > 0 ? fitSize(size.w, size.h, ratio, fill) : undefined;
+  const layerWidth = base ? base.width * zoom : undefined;
   /** The map is bigger than the frame, so it can be dragged. */
   const pannable =
     base !== undefined && (base.width * zoom > size.w + 1 || base.height * zoom > size.h + 1);
@@ -94,32 +93,45 @@ export function useZoomPan(
     return () => observer.disconnect();
   }, []);
 
-  // When the frame gets its size (or changes size), show the focus point and the pins.
+  // Fit the pins when the frame changes, or keep the current centre when zooming.
   const { x: fx, y: fy } = focus;
   const { x0, x1, y0, y1 } = pins;
   useLayoutEffect(() => {
     const el = viewportRef.current;
-    if (!el || size.w === 0) return;
-    el.scrollLeft = startScroll(el.scrollWidth, el.clientWidth, fx, x0, x1);
-    el.scrollTop = startScroll(el.scrollHeight, el.clientHeight, fy, y0, y1);
-  }, [size, fx, fy, x0, x1, y0, y1]);
-
-  // After a zoom change, scroll so the same spot stays in the middle.
-  useLayoutEffect(() => {
-    const el = viewportRef.current;
+    const layer = el?.firstElementChild;
     const center = keepCenter.current;
-    if (!el || !center) return;
-    el.scrollLeft = center.x * el.scrollWidth - el.clientWidth / 2;
-    el.scrollTop = center.y * el.scrollHeight - el.clientHeight / 2;
-    keepCenter.current = null;
-  }, [level]);
+    if (!el || !layer || layerWidth === undefined) return;
+    const recenter = () => {
+      const { width, height } = layer.getBoundingClientRect();
+      if (Math.abs(width - layerWidth) > 1) return false;
+      el.scrollLeft = center
+        ? center.x * width - el.clientWidth / 2
+        : startScroll(width, el.clientWidth, fx, x0, x1);
+      el.scrollTop = center
+        ? center.y * height - el.clientHeight / 2
+        : startScroll(height, el.clientHeight, fy, y0, y1);
+      keepCenter.current = null;
+      return true;
+    };
+    if (recenter() || typeof ResizeObserver === 'undefined') return;
+    // Scroll offsets clamp to the old bounds until the resized layer has been laid out.
+    const observer = new ResizeObserver(() => {
+      if (recenter()) observer.disconnect();
+    });
+    observer.observe(layer);
+    return () => observer.disconnect();
+  }, [layerWidth, size, fx, fy, x0, x1, y0, y1]);
 
   const zoomTo = (next: number) => {
     const el = viewportRef.current;
-    if (el && el.scrollWidth > 0) {
+    const layer = el?.firstElementChild?.getBoundingClientRect();
+    if (level === 0 && next > 0 && !pannable) {
+      keepCenter.current = { x: fx / 100, y: fy / 100 };
+    } else if (!keepCenter.current && el && layer?.width && layer.height) {
+      const viewport = el.getBoundingClientRect();
       keepCenter.current = {
-        x: (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth,
-        y: (el.scrollTop + el.clientHeight / 2) / el.scrollHeight,
+        x: (viewport.left + el.clientWidth / 2 - layer.left) / layer.width,
+        y: (viewport.top + el.clientHeight / 2 - layer.top) / layer.height,
       };
     }
     setLevel(Math.min(ZOOM_LEVELS.length - 1, Math.max(0, next)));
@@ -175,7 +187,7 @@ export function useZoomPan(
     viewportRef,
     zoom,
     /** Width of the map layer in px (undefined before the first measurement). */
-    layerWidth: base ? base.width * zoom : undefined,
+    layerWidth,
     pannable,
     canZoomIn: level < ZOOM_LEVELS.length - 1,
     canZoomOut: level > 0,

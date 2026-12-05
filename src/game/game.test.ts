@@ -51,7 +51,7 @@ describe('XP for answers (§3.8)', () => {
   });
 
   it('a stop already completed earns nothing more when replayed', () => {
-    useProgress.setState({ completed: ['calamba-1861'] });
+    useProgress.getState().complete(calamba);
     const q = calamba.quiz[1];
     if (!q) throw new Error('quiz');
     expect(game.answer(calamba, q, true, 1, false)).toEqual({ xp: 0 });
@@ -60,6 +60,43 @@ describe('XP for answers (§3.8)', () => {
 });
 
 describe('stamps, perfect stops and achievements (§3.8)', () => {
+  it('Free practice unlocks no rewards and does not block earning them in Story', () => {
+    const q = calamba.quiz[0];
+    if (!q) throw new Error('quiz');
+    const { setMode, markRead } = useProgress.getState();
+    setMode('free');
+    game.answer(calamba, q, true, 1, false);
+    game.chaptersRead(calamba, 4, false);
+    game.readMore(calamba.id);
+    markRead(calamba.id, 'fil');
+    game.build('clinic');
+    expect(game.finishQuiz(calamba, results([]), 'gold').fresh).toBe(false);
+    expect(useProgress.getState()).toMatchObject({
+      completed: [calamba.id],
+      stamps: [],
+      items: [],
+      achievements: [],
+      xp: 0,
+      stampGrade: {},
+      chaptersRead: {},
+      readMoreOpened: [],
+      readIn: {},
+      builder: { clinic: false },
+      freeBuilder: { clinic: true },
+    });
+    expect(useUi.getState().celebrations).toEqual([]);
+
+    setMode('story');
+    expect(game.answer(calamba, q, true, 1, false).xp).toBe(rules.correctFirstTry);
+    expect(game.finishQuiz(calamba, results([]), 'silver').fresh).toBe(true);
+    expect(useProgress.getState()).toMatchObject({
+      stamps: [calamba.id],
+      items: ['moth-story'],
+      stampGrade: { [calamba.id]: 'silver' },
+    });
+    expect(useProgress.getState().achievements).toContain('first-steps');
+  });
+
   it('a perfect stop: gold stamp, the perfect bonus and Sobresaliente', () => {
     const outcome = game.finishQuiz(calamba, results([1, 1, 1, 1, 1]), 'gold');
     expect(outcome).toEqual({ fresh: true, perfect: true });
@@ -103,7 +140,7 @@ describe('stamps, perfect stops and achievements (§3.8)', () => {
   });
 
   it('the journey-end badge is quiet: no toast (GD-6)', () => {
-    useProgress.setState({ completed: ['bagumbayan-1896'] });
+    useProgress.getState().complete(stop('bagumbayan-1896'), { quiet: true });
     game.check();
     expect(useProgress.getState().achievements).toContain('journey-end');
     expect(useUi.getState().celebrations).not.toContainEqual({

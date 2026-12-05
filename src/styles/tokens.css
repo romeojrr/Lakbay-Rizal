@@ -17,7 +17,7 @@
   --theme-study: #3d7be0;
   --theme-travel: #e8892b;
   --theme-writing: #8b5cd6;
-  --theme-cause: #d9513f;
+  --theme-movement: #d9513f;
   --theme-exile: #2a9d8f;
   --theme-exile-chip: #1f7a6f;
 
@@ -25,14 +25,14 @@
   --chip-study: #2c5fb8;
   --chip-travel: #e8892b; /* with ink text */
   --chip-writing: #8b5cd6;
-  --chip-cause: #b23a2b;
+  --chip-movement: #b23a2b;
   --chip-exile: #1f7a6f;
 
   /* Theme colors for text on white (≥ 4.5:1), e.g. stamp place names */
   --text-study: #2c5fb8;
   --text-travel: #a4521a;
   --text-writing: #6a3fb8;
-  --text-cause: #b23a2b;
+  --text-movement: #b23a2b;
   --text-exile: #1f7a6f;
 
   /* Map */

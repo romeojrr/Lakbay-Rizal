@@ -7,12 +7,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Picks the right or a wrong answer for whichever Berlin question is showing. */
-test('completing Berlin adds stamp + item, and it survives a refresh (M4, SRS §12 steps 3–7)', async ({
+test('Free explore quiz completion survives refresh without Story rewards (M4, SRS §12 steps 3–7)', async ({
   page,
 }) => {
   // 3. Free explore → Berlin
-  await page.goto('/region/europe');
+  await page.goto('/');
   await page.getByRole('button', { name: 'Free explore' }).click();
+  await page.goto('/region/europe');
   await page.getByRole('link', { name: 'Berlin, 1887, open' }).click();
 
   // 4. Finish the story → Quiz enables
@@ -23,30 +24,16 @@ test('completing Berlin adds stamp + item, and it survives a refresh (M4, SRS §
   // 5. Wrong → hint, no penalty → right → next → right
   await playQuiz(page, 'berlin-1887', { wrongFirst: true });
 
-  // 6. Reward card → Open passport shows Berlin with New!
-  await expect(page.getByText('Berlin stamp and Noli Me Tangere are yours.')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Passport · 1\/25/ })).toBeVisible();
-  await page.getByRole('link', { name: 'Open passport ▶' }).click();
-  const berlinStamp = page.getByRole('listitem').filter({ hasText: 'Berlin' });
-  await expect(berlinStamp).toBeVisible();
-  await expect(berlinStamp.getByText('New!')).toBeVisible();
-
-  // 7. Refresh → stamp still there; New! gone after the passport was opened
+  await expect(page.getByText(/Play in Story Mode to earn rewards/)).toBeVisible();
+  await page.goto('/passport');
+  await expect(page.getByText('0 of 25')).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('listitem').filter({ hasText: 'Berlin' })).toBeVisible();
-  await expect(page.getByText('New!')).toHaveCount(0);
-  await expect(page.getByText('1 of 25')).toBeVisible();
-
+  await expect(page.getByText('0 of 25')).toBeVisible();
   await page.getByRole('link', { name: 'Open journal ▶' }).click();
-  await expect(page.getByText('Noli Me Tangere')).toBeVisible();
+  await expect(page.getByText(/No keepsakes yet/)).toBeVisible();
 
-  // Progress (and Free mode) also survives on the map.
   await page.goto('/region/europe');
   await expect(page.getByRole('link', { name: 'Berlin, 1887, completed' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Free explore' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

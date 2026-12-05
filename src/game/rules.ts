@@ -50,7 +50,7 @@ const FLAGS: Record<string, (f: Facts) => boolean> = {
   'builder.all': (f) => Object.values(f.progress.builder).every(Boolean),
   readInBothLanguages: (f) =>
     Object.values(f.progress.readIn).some((langs) => langs.includes('en') && langs.includes('fil')),
-  exportedSave: (f) => f.progress.save.lastExportAt !== undefined,
+  exportedSave: (f) => f.progress.save.storyExported === true,
 };
 
 function count(path: string, f: Facts): number | undefined {

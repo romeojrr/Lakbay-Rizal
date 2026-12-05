@@ -42,6 +42,9 @@ def lerp(c1, c2, t):
 
 
 class Canvas:
+    # The motion exporter sets this to a point in a loop, in radians.
+    motion_phase = None
+
     def __init__(self, W, H, grade=None):
         self.W, self.H = W, H
         self.rid = np.zeros((H, W), np.int32)

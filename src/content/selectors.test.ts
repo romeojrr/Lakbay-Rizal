@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { realContent } from '../test/content';
 import type { Stop } from './schemas';
 import {
+  getLockedRegions,
   getNextStop,
   getStopById,
   getStopsByRegion,
@@ -70,12 +71,12 @@ describe('getNextStop', () => {
 });
 
 describe('isUnlocked', () => {
-  it('Guided: only completed stops and the next one are open (GD-1)', () => {
+  it('Story: only completed stops and the next one are open (GD-1)', () => {
     const progress = firstN(2);
-    expect(isUnlocked(byId('calamba-1861'), stops, progress, 'guided')).toBe(true);
-    expect(isUnlocked(byId('ateneo-1872'), stops, progress, 'guided')).toBe(true);
-    expect(isUnlocked(byId('ust-1877'), stops, progress, 'guided')).toBe(false);
-    expect(isUnlocked(byId('berlin-1887'), stops, progress, 'guided')).toBe(false);
+    expect(isUnlocked(byId('calamba-1861'), stops, progress, 'story')).toBe(true);
+    expect(isUnlocked(byId('ateneo-1872'), stops, progress, 'story')).toBe(true);
+    expect(isUnlocked(byId('ust-1877'), stops, progress, 'story')).toBe(false);
+    expect(isUnlocked(byId('berlin-1887'), stops, progress, 'story')).toBe(false);
   });
 
   it('Free: every playable stop is open (GD-2)', () => {
@@ -85,6 +86,17 @@ describe('isUnlocked', () => {
   it('outline stops never open', () => {
     const outline = asOutline(byId('berlin-1887'));
     expect(isUnlocked(outline, [outline], noProgress, 'free')).toBe(false);
+  });
+});
+
+describe('getLockedRegions', () => {
+  it('unlocks regions in journey order and keeps previously visited regions open', () => {
+    expect(getLockedRegions(stops, firstN(4), 'story')).toEqual(['asia', 'america']);
+    expect(getLockedRegions(stops, firstN(12), 'story')).toEqual(['asia', 'america']);
+    expect(getLockedRegions(stops, firstN(13), 'story')).toEqual(['america']);
+    expect(getLockedRegions(stops, firstN(14), 'story')).toEqual([]);
+    expect(getLockedRegions(stops, firstN(15), 'story')).toEqual([]);
+    expect(getLockedRegions(stops, noProgress, 'free')).toEqual([]);
   });
 });
 
@@ -99,7 +111,7 @@ describe('theme counts (FR-52)', () => {
 
   it('does not count outline stops', () => {
     const totals = getThemeTotals([asOutline(byId('berlin-1887')), byId('leipzig-1886')]);
-    expect(totals).toEqual({ study: 0, travel: 0, writing: 1, cause: 0, exile: 0 });
+    expect(totals).toEqual({ study: 0, travel: 0, writing: 1, movement: 0, exile: 0 });
   });
 
   it('reports done / total per theme', () => {

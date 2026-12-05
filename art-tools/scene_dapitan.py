@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 from artkit import Canvas, tex_noise, tex_planks_v, tex_thatch, hx
 from common import W, H, grade_fn, cloud, ridge, canopy, palm, shadow, lamp_glow
+from kit2 import ripple_position
 import chars
 from cast import fig
 
@@ -42,7 +43,9 @@ def build():
     r = np.random.default_rng(5)
     for _ in range(90):
         gx, gy = r.integers(200, W), r.integers(130, 180)
-        c.fill(c.rect(gx, gy, gx + r.integers(1, 4), gy), sea, 6)
+        length = r.integers(1, 4)
+        gx, gy = ripple_position(c, gx, gy, 130, 179)
+        c.fill(c.rect(gx, gy, gx + length, gy), sea, 6)
     isl = c.R('island', '#7C8EA0')
     ridge(c, isl, 131, 7, 0.05, 3, x0=262, x1=350, tone=3, y_max=130)
 
@@ -66,7 +69,9 @@ def build():
     c.fill(beach, sand, 4)
     c.tex(beach, tex_noise(c, 0.06, 0.04, seed=12))
     c.fill(c.line([(262, 172), (W, 160)]), c.R('foam', '#F6F0E0'), 5)
-    c.fill(c.line([(270, 168), (W, 157)]) & (c.xx % 5 < 3), c.R('foam', '#F6F0E0'), 4)
+    foam_shift = 0 if c.motion_phase is None else round(2 * np.sin(c.motion_phase))
+    c.fill(c.line([(270, 168 + foam_shift), (W, 157 + foam_shift)]) & (c.xx % 5 < 3),
+           c.R('foam', '#F6F0E0'), 4)
 
     bam = c.R('bamboo', '#C6AE66')
     saw = c.R('sawali', '#C9A86A')

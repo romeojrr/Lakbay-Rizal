@@ -191,3 +191,10 @@
     height: 52px;
   }
 }
+
+/* Practice mode (free explore): only the title and a line. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

@@ -96,7 +96,7 @@ export async function playQuiz(page: Page, stopId: string, { wrongFirst = false 
     await expect(page.getByRole('heading', { name: 'Correct!' })).toBeVisible();
     const last = i === quiz.length - 1;
     await page
-      .getByRole('button', { name: last ? 'See your reward ▶' : 'Next question ▶' })
+      .getByRole('button', { name: last ? /See your reward|Finish practice/ : 'Next question ▶' })
       .click();
   }
   await expect(page.getByRole('heading', { name: 'Stop complete!' })).toBeVisible();

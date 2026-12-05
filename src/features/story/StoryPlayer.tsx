@@ -5,6 +5,7 @@ import type { Character, PlayableStop, Source } from '../../content/schemas';
 import { t } from '../../i18n/t';
 import { cx } from '../../lib/cx';
 import { useReducedMotion } from '../../lib/useReducedMotion';
+import { useProgress } from '../../store/progress';
 import { useUi } from '../../store/ui';
 import { asset } from '../../lib/asset';
 import SpeechBubble from './SpeechBubble';
@@ -48,7 +49,8 @@ export default function StoryPlayer(props: StoryPlayerProps) {
   const { story, characters, sources, quiet, endLink, width, onProgress } = props;
   const steps = useMemo(() => buildSteps(story.chapters), [story.chapters]);
   const last = steps.length - 1;
-  const saved = useUi((s) => s.storyStep[story.id] ?? 0);
+  const mode = useProgress((s) => s.mode);
+  const saved = useUi((s) => (mode === 'free' ? s.freeStoryStep : s.storyStep)[story.id] ?? 0);
   const setStoryStep = useUi((s) => s.setStoryStep);
   const index = Math.min(Math.max(saved, 0), last);
   const step = steps[index] ?? { kind: 'title', chapter: 0 };
@@ -64,7 +66,7 @@ export default function StoryPlayer(props: StoryPlayerProps) {
   const go = (to: number) => {
     const target = Math.min(Math.max(to, 0), last);
     setFurthest((value) => Math.max(value, index, target === last ? last : 0));
-    setStoryStep(story.id, target);
+    setStoryStep(story.id, target, mode);
   };
   // The first press shows the whole text; the next one moves on.
   const next = () => {
@@ -156,7 +158,7 @@ export default function StoryPlayer(props: StoryPlayerProps) {
         onBack={back}
         onReplay={() => {
           setFurthest(0);
-          setStoryStep(story.id, 0);
+          setStoryStep(story.id, 0, mode);
         }}
       />
       <p className="visually-hidden">{t('stop.playerHelp')}</p>
@@ -175,9 +177,9 @@ export default function StoryPlayer(props: StoryPlayerProps) {
         year={place && place.year !== undefined ? place.year : story.year}
         bubbleAt={place || inBubble ? undefined : stage ? speakerHead : bubbleAt}
         bubbleKey={stepKey}
-        still={still}
+        quiet={quiet}
         covered={framed || props.overlay}
-        ambient={quiet || place ? undefined : AMBIENT[story.id]}
+        ambient={place ? undefined : AMBIENT[story.id]}
         fill={framed}
         back={{ to: `/region/${story.region}`, label: t('map.backToMap') }}
         actors={stage && stageState ? { stage, state: stageState } : undefined}

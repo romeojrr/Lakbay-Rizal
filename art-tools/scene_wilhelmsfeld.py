@@ -19,11 +19,14 @@ def timber_house(c, x0, x1, y0, ground, plaster, beam, roof, glass, frame, seed=
         c.fill(c.rect(xx, y0, xx + 1, ground), beam, 1)
     c.fill(c.rect(x0, y0, x1, y0 + 1) | c.rect(x0, mid, x1, mid + 1) | c.rect(x0, ground - 1, x1, ground), beam, 1)
     for xx in range(x0, x1 - 13, 28):
-        c.fill(c.line([(xx, mid), (xx + 14, y0)], 1) | c.line([(xx + 14, y0), (xx + 28, mid)], 1), beam, 2)
+        braces = c.line([(xx, mid), (xx + 14, y0)], 1) | c.line([(xx + 14, y0), (xx + 28, mid)], 1)
+        c.fill(braces & m, beam, 2)
         c.fill(c.line([(xx, ground), (xx + 14, mid)], 1), beam, 2)
     for wx in range(x0 + 4, x1 - 8, 28):
         euro_window(c, wx + 2, y0 + 5, 6, mid - y0 - 9, frame, glass, shutters=None)
-        euro_window(c, wx + 16, mid + 5, 6, ground - mid - 12, frame, glass, shutters=None)
+    # The staggered lower windows must fit inside the wall, including their frames.
+    for wx in range(x0 + 20, x1 - 7, 28):
+        euro_window(c, wx, mid + 5, 6, ground - mid - 12, frame, glass, shutters=None)
     rm = c.poly([(x0 - 6, y0 + 1), ((x0 + x1) // 2, y0 - (x1 - x0) // 2 - 2), (x1 + 6, y0 + 1)])
     c.solid(rm, roof, 3, hl=1, sh=1)
     c.tex(rm, tex_tiles(c, 4, 3))

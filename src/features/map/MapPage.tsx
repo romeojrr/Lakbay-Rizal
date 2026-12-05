@@ -1,25 +1,17 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useRootData } from '../../app/useRootData';
-import InsetMap from '../../components/InsetMap/InsetMap';
 import JourneyList from '../../components/JourneyList/JourneyList';
 import MapView from '../../components/MapView/MapView';
-import ModeToggle from '../../components/ModeToggle/ModeToggle';
 import Panel from '../../components/Panel/Panel';
 import RegionTabs from '../../components/RegionTabs/RegionTabs';
 import StopCard from '../../components/StopCard/StopCard';
 import Toast from '../../components/Toast/Toast';
-import { getNextStop } from '../../content/selectors';
+import { getLockedRegions, getNextStop } from '../../content/selectors';
 import { t } from '../../i18n/t';
-import { useProgress } from '../../store/progress';
+import { selectJourneyCompleted, useProgress } from '../../store/progress';
 import { useUi } from '../../store/ui';
-import {
-  buildPinGroups,
-  buildTravelPath,
-  defaultTimelineYear,
-  getTimelineStop,
-  toMapStops,
-} from './mapModel';
+import { buildTravelPath, defaultTimelineYear, getTimelineStop, toMapStops } from './mapModel';
 import styles from './MapPage.module.css';
 
 const MESSAGE_MS = 3500;
@@ -32,17 +24,15 @@ interface SlideState {
 export default function MapPage() {
   const { regionId } = useParams();
   const { content, stops } = useRootData();
-  const mode = useProgress((s) => s.mode);
-  const completed = useProgress((s) => s.completed);
-  const setMode = useProgress((s) => s.setMode);
+  const completed = useProgress(selectJourneyCompleted);
   // Separate selectors: setting lastRegion must not re-render the whole map.
   const timelineYear = useUi((s) => s.timelineYear);
   const setLastRegion = useUi((s) => s.setLastRegion);
   const location = useLocation();
-  const insetRef = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState<string | null>(null);
 
   const region = content.regions.find((r) => r.id === regionId);
+  const mode = useProgress((s) => s.mode);
   const progress = useMemo(() => ({ completed }), [completed]);
 
   useEffect(() => {
@@ -56,10 +46,6 @@ export default function MapPage() {
   }, [message]);
 
   const showLocked = useCallback(() => setMessage(t('map.lockedMessage')), []);
-  const openInset = useCallback(() => {
-    insetRef.current?.scrollIntoView?.({ block: 'nearest' });
-    insetRef.current?.focus({ preventScroll: true });
-  }, []);
 
   if (!region) {
     return (
@@ -69,13 +55,11 @@ export default function MapPage() {
       </Panel>
     );
   }
-
   const year = timelineYear ?? defaultTimelineYear(stops, progress);
   const timelineStop = getTimelineStop(stops, year);
   const mapStops = toMapStops(region, stops, progress, mode);
-  const groups = buildPinGroups(region, mapStops, year, timelineStop?.id);
-  const insetGroup = groups.find((g) => g.kind === 'inset');
   const nextStop = getNextStop(stops, progress);
+  const lockedRegions = getLockedRegions(stops, progress, mode);
   const cardMember = mapStops.find((m) => m.state !== 'done');
   const slideFrom = (location.state as SlideState | null)?.slideFrom;
 
@@ -84,7 +68,11 @@ export default function MapPage() {
   return (
     <div className={styles.screen}>
       <div className={styles.phoneTabs}>
-        <RegionTabs regions={content.regions} nextRegion={nextStop?.region} />
+        <RegionTabs
+          regions={content.regions}
+          nextRegion={nextStop?.region}
+          lockedRegions={lockedRegions}
+        />
       </div>
       <div className={styles.grid}>
         <section className={styles.mapArea} aria-label={t('map.section')}>
@@ -92,8 +80,9 @@ export default function MapPage() {
             <MapView
               key={region.id}
               region={region}
-              groups={groups}
+              mapStops={mapStops}
               path={buildTravelPath(mapStops, year)}
+              timelineStopId={timelineStop?.id}
               slideFrom={slideFrom}
               emptyMessage={
                 stops.length === 0
@@ -101,7 +90,6 @@ export default function MapPage() {
                   : undefined
               }
               onLocked={showLocked}
-              onOpenInset={openInset}
             />
           </div>
         </section>
@@ -111,15 +99,6 @@ export default function MapPage() {
               member={cardMember}
               regionLabel={region.label}
               nextElsewhere={nextStop && nextStop.region !== region.id ? nextStop : undefined}
-            />
-          )}
-          <ModeToggle mode={mode} onChange={setMode} />
-          {region.inset && insetGroup && (
-            <InsetMap
-              ref={insetRef}
-              inset={region.inset}
-              group={insetGroup}
-              onLocked={showLocked}
             />
           )}
           {mapStops.length > 0 && <JourneyList members={mapStops} onLocked={showLocked} />}

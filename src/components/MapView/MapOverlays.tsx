@@ -27,13 +27,13 @@ export default function MapOverlays({
       </div>
       <ul className={styles.legend} aria-label={t('map.legend')}>
         {THEMES.map((theme) => (
-          <li key={theme} className={styles.legendItem}>
+          <li key={theme} className={styles.legendItem} title={t(`themeDescriptions.${theme}`)}>
             <span
               className={styles.legendSwatch}
               style={{ background: `var(--theme-${theme})` }}
               aria-hidden="true"
             />
-            {t(`themes.${theme}`)}
+            <span>{t(`themes.${theme}`)}</span>
           </li>
         ))}
       </ul>

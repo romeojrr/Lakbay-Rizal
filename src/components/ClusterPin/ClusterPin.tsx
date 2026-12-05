@@ -1,13 +1,12 @@
 import { groupLabel, type PinGroup } from '../../features/map/mapModel';
 import { t } from '../../i18n/t';
 import { cx } from '../../lib/cx';
+import LockIcon from '../LockIcon/LockIcon';
 import styles from '../Pin/Pin.module.css';
 import { pinColor } from '../Pin/pinLook';
 
 interface ClusterPinProps {
   group: PinGroup;
-  /** Label for an inset cluster, e.g. "Manila area". */
-  insetLabel?: string;
   compact: boolean;
   expanded: boolean;
   controls: string;
@@ -17,7 +16,6 @@ interface ClusterPinProps {
 /** Several stops that would overlap, shown as one square with a count (FR-15). */
 export default function ClusterPin({
   group,
-  insetLabel,
   compact,
   expanded,
   controls,
@@ -26,13 +24,11 @@ export default function ClusterPin({
   const { stop, state } = group.lead;
   const allLocked = group.members.every((m) => m.state === 'locked');
   const count = group.members.length;
-  const place = insetLabel ?? groupLabel(group);
+  const place = groupLabel(group);
   // A locked group shows "?" instead of its places. The name contains the visible text in
   // reading order ("2" then the label), so speech-control users can say it (WCAG 2.5.3).
-  const hidePlace = allLocked && !insetLabel;
-  const name = hidePlace
-    ? t('pin.lockedCluster', { count })
-    : t(group.kind === 'inset' ? 'pin.inset' : 'pin.cluster', { count, place });
+  const hidePlace = allLocked;
+  const name = hidePlace ? t('pin.lockedCluster', { count }) : t('pin.cluster', { count, place });
   const size = state === 'current' ? 36 : 30;
 
   return (
@@ -51,7 +47,7 @@ export default function ClusterPin({
       }}
       aria-label={name}
       data-guide={group.members.some((m) => m.state === 'current') ? 'pin-current' : undefined}
-      aria-expanded={group.kind === 'cluster' ? expanded : undefined}
+      aria-expanded={expanded}
       aria-controls={controls}
       onClick={onActivate}
     >
@@ -60,9 +56,10 @@ export default function ClusterPin({
         style={{ background: pinColor(stop, allLocked ? 'locked' : state) }}
       >
         {count}
+        {allLocked && <LockIcon width={12} height={12} />}
       </span>{' '}
       {/* The space keeps the visible text "2 Paris" matching the name "2 Paris stops". */}
-      <span className={`pixel ${styles.label}`}>{hidePlace ? '?' : place}</span>
+      <span className={`pixel ${styles.label}`}>{hidePlace ? t('status.locked') : place}</span>
     </button>
   );
 }
