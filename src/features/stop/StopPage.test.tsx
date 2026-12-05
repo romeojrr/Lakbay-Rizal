@@ -83,7 +83,14 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
     expect(tag).toHaveAccessibleDescription('Based on real events. The exact words are imagined.');
     expect(screen.getByText('…')).toBeInTheDocument();
 
-    await next();
+    // Narration and dialogue take turns (2026-12-05): read on to the chapter's fact.
+    for (
+      let i = 0;
+      i < 12 && !screen.queryByRole('heading', { level: 3, name: 'Did you know?' });
+      i++
+    ) {
+      await next();
+    }
     expect(screen.getByRole('heading', { level: 3, name: 'Did you know?' })).toBeVisible();
     expect(
       within(player()).getByText('Source: José Rizal: Life, Works and Writings'),
@@ -102,6 +109,9 @@ describe('Story player — Calamba (FR-80, SRS v2.3 §3.6)', { timeout: 15_000 }
     expect(camera.dataset.zoom).toBe('1');
 
     await nextToLine();
+    // Her first words are a dramatized prompt; read on to her recorded line.
+    for (let i = 0; i < 12 && !screen.queryByRole('button', { name: 'Recorded' }); i++)
+      await next();
     expect(within(player()).getByText('Teodora Alonso')).toBeVisible();
     const recorded = screen.getByRole('button', { name: 'Recorded' });
     expect(recorded).toHaveAccessibleDescription(

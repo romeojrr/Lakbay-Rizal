@@ -320,6 +320,11 @@ def hat(P, sp, cx, cy, rx, ry):
         P.shade(P.rect(cx - rx + 2, top + 4, cx + rx, top + 6), band, base=2, hl=0, sh=0)
         P.shade(P.poly([(cx - rx - 5, top + 9), (cx - 2, top + 7), (cx - 2, top + 9), (cx - rx - 4, top + 10)]), band, base=1, hl=1, sh=0)
         P.px([(cx - 4, top + 1), (cx - 3, top + 1), (cx - 4, top + 2), (cx - 3, top + 2)], (214, 182, 92))
+    elif h == 'salakot':  # the wide cone of woven rattan or bamboo
+        P.shade(P.poly([(cx - rx - 9, top + 9), (cx + 1, top - 9), (cx + rx + 11, top + 9)]), ht, base=4, hl=1, sh=1)
+        P.px([(x, top + 9) for x in range(cx - rx - 8, cx + rx + 11)], ht[1])
+        for k in range(-3, 4):
+            P.px([(cx + 1 + k * 2 * t // 6, top - 8 + t) for t in range(0, 17, 2)], ht[2])
     elif h == 'clergy':  # a broad, low, flat-brimmed black hat
         P.shade(P.ell(cx + 1, top + 3, rx - 3, 5) & (P.yy <= top + 6), ht, base=2, hl=1, sh=1)
         P.shade(P.ell(cx + 1, top + 7, rx + 11, 2.6), ht, base=2, hl=1, sh=1)

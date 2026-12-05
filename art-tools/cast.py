@@ -85,6 +85,19 @@ P = {
                    mouth='wide', outfit='camisa', shirt='#DCD2BC'),
     'pupil': dict(skin='morena', child=1, face='round', hair_style='parted', eyes='round', nose='button',
                   outfit='camisa', shirt='#DCE4E8'),
+    # Story as conversation (2026-12-05): people who now speak.
+    'francisco': dict(skin='morena', hair='#4A4448', hair_style='cropped', face='square', eyes='heavy', age=2,
+                      outfit='camisa', shirt='#E8E0CC', hat='salakot', hat_col='#C9A86A', nose='broad'),
+    'sanchez': dict(skin='fair', hair='#9A9490', hair_style='cropped', outfit='cassock', coat='#1E1C24', age=2,
+                    face='round', eyes='small', nose='hooked', brows='low'),
+    'alejandrino': dict(skin='morena', hair='#1E1A22', hair_style='parted', face='narrow', eyes='wide',
+                        coat='#3A3A44', vest='#4A4A54', tie='string'),
+    'hidalgo': dict(skin='morena2', hair='#241C1A', hair_style='slick', facial='mustache', sideburns=True,
+                    coat='#22222A', vest='#3A3A44', eyes='narrow', mouth='small'),
+    'despujol': dict(skin='fair', hair='#8A8488', hair_style='cropped', facial='handlebar', face='long', age=2,
+                     brows='thick', eyes='heavy', outfit='uniform', coat='#1E2638'),
+    'suehiro': dict(skin='pale', hair='#18141C', hair_style='cropped', facial='mustache_thin', face='long',
+                    eyes='narrow', coat='#3E3A34', vest='#4E4840', tie='string', mouth='small'),
 }
 FAMILY = {'rizal', 'rizal-young', 'rizal-dapitan', 'jose-boy', 'jose-child'}
 SAME_PERSON = [FAMILY, {'teodora', 'teodora-older'}]
@@ -152,6 +165,12 @@ F = {
                                    barefoot=False)),
     'ateneo-2': (chars.child, dict(scale='boy', skin='fair', hair_style='parted', shirt='#F0EADC', shirt_style='vest',
                                    shorts='#2E3446', barefoot=False)),
+    'francisco': (chars.man, dict(skin='tan', hair='#4A4448', coat='shirt', shirt='#E8E0CC', trousers='#3A3A44',
+                                  mustache=False, hat='salakot', hat_col='#C9A86A')),
+    'sanchez': (chars.man, dict(skin='fair', hair='#9A9490', cassock=True, coat_col='#1C1A22', mustache=False,
+                                hair_style='cropped')),
+    'suehiro': (chars.man, dict(skin='pale', hair='#18141C', hair_style='cropped', coat='over', coat_col='#5A4A3A',
+                                trousers='#3E3A3A', mustache=True)),
     'hidalgo': (chars.man, dict(skin='morena2', hair='#241C1A', hair_style='slick', coat_col='#22222A',
                                 vest_col='#3A3A44', trousers='#2A2A32', mustache=True, sideburns=True)),
     'alejandrino': (chars.man, dict(skin='tan', hair='#1E1A22', hair_style='parted', mustache=False,

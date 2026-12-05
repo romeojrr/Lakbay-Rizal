@@ -98,7 +98,7 @@ describe('Filipino mirror check (§6.2b, §3.10)', () => {
       'i18n/fil.stops.json › calamba-1861 › chapters[0].narration: has 3 paragraphs; stops.json has 2',
     );
     expect(errors).toContain(
-      'i18n/fil.stops.json › calamba-1861 › chapters[0].lines: has 0 lines; stops.json has 1',
+      'i18n/fil.stops.json › calamba-1861 › chapters[0].lines: has 0 lines; stops.json has 5',
     );
     expect(errors).toContain(
       'i18n/fil.stops.json › calamba-1861 › chapters[0].fact: is missing; the English chapter has a fact',

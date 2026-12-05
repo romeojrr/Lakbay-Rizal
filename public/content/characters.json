@@ -116,13 +116,13 @@
   },
   "taviel": {
     "name": "Lt. José Taviel de Andrade",
-    "portrait": "/assets/portraits/taviel.png",
-    "offscreenOnly": true
+    "sprite": "/assets/scenes/actors/calamba-1887_taviel.png",
+    "portrait": "/assets/portraits/taviel.png"
   },
   "luis-taviel": {
     "name": "Lt. Luis Taviel de Andrade",
-    "portrait": "/assets/portraits/luis-taviel.png",
-    "offscreenOnly": true
+    "sprite": "/assets/scenes/actors/fortsantiago-1896_luis-taviel.png",
+    "portrait": "/assets/portraits/luis-taviel.png"
   },
   "guevarra": {
     "name": "José Guevarra",
@@ -137,6 +137,36 @@
   "camps": {
     "name": "Arturo Camps",
     "portrait": "/assets/portraits/camps.png",
+    "offscreenOnly": true
+  },
+  "francisco": {
+    "name": "Francisco Mercado",
+    "portrait": "/assets/portraits/francisco.png",
+    "offscreenOnly": true
+  },
+  "hidalgo": {
+    "name": "Félix Resurrección Hidalgo",
+    "portrait": "/assets/portraits/hidalgo.png",
+    "offscreenOnly": true
+  },
+  "suehiro": {
+    "name": "Tetcho Suehiro",
+    "sprite": "/assets/scenes/actors/usa-1888_suehiro.png",
+    "portrait": "/assets/portraits/suehiro.png"
+  },
+  "alejandrino": {
+    "name": "José Alejandrino",
+    "portrait": "/assets/portraits/alejandrino.png",
+    "offscreenOnly": true
+  },
+  "despujol": {
+    "name": "Governor-General Eulogio Despujol",
+    "portrait": "/assets/portraits/despujol.png",
+    "offscreenOnly": true
+  },
+  "sanchez": {
+    "name": "Father Francisco de Paula Sánchez",
+    "portrait": "/assets/portraits/sanchez.png",
     "offscreenOnly": true
   }
 }

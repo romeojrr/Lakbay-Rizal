@@ -7,24 +7,29 @@ const calamba = realContent().stops.find((s) => s.id === 'calamba-1861');
 if (!calamba || !calamba.scene.stage) throw new Error('calamba-1861 has no stage');
 const stage = calamba.scene.stage;
 const steps = buildSteps(calamba.chapters);
-const lineStep = (chapter: number, line: number) =>
-  steps.findIndex((s) => s.kind === 'line' && s.chapter === chapter && s.line === line);
+// A line found by its first words (chapters now mix narration and dialogue, 2026-12-05).
+const said = (start: string) =>
+  steps.findIndex(
+    (s) =>
+      s.kind === 'line' &&
+      calamba.chapters[s.chapter]?.lines[s.line]?.text.startsWith(start) === true,
+  );
 
 describe('living scenes (v2.5 trial: Calamba 1861)', () => {
   it('chapter 1: at "come and look" José comes to her side and she points toward Makiling', () => {
-    const before = stageAt(stage, calamba.chapters, steps, lineStep(0, 0) - 1);
-    const after = stageAt(stage, calamba.chapters, steps, lineStep(0, 0));
+    const before = stageAt(stage, calamba.chapters, steps, said('José, come and look') - 1);
+    const after = stageAt(stage, calamba.chapters, steps, said('José, come and look'));
     expect(before['jose-child']?.x).toBe(40);
     expect(after['jose-child']).toMatchObject({ x: 53, face: 'right' });
     expect(after.teodora?.pose).toBe('point');
     // A gesture lasts one step only.
-    const later = stageAt(stage, calamba.chapters, steps, lineStep(0, 0) + 1);
+    const later = stageAt(stage, calamba.chapters, steps, said('José, come and look') + 1);
     expect(later.teodora?.pose).toBeUndefined();
   });
 
   it('the bubble sits just above the speaker and opens away from the other person', () => {
     // Chapter 4: José (x 69.8) speaks with his mother on his left: it opens to the right.
-    const state = stageAt(stage, calamba.chapters, steps, lineStep(3, 1));
+    const state = stageAt(stage, calamba.chapters, steps, said('Biñan, where Father'));
     const place = bubblePlace(stage, state, 'jose-child');
     const jose = stage.actors['jose-child'];
     const now = state['jose-child'];
@@ -32,21 +37,21 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
     expect(place.opensLeft).toBe(false);
     expect(place.bottom).toBeCloseTo(headOf(jose, now).y - 1.5);
     // Chapter 1: she (x 61.2) speaks with José on her left (x 53): it opens to the right.
-    const first = stageAt(stage, calamba.chapters, steps, lineStep(0, 0));
+    const first = stageAt(stage, calamba.chapters, steps, said('José, come and look'));
     expect(bubblePlace(stage, first, 'teodora').opensLeft).toBe(false);
   });
 
   it('he looks out across the lake (chapter 2), seen from behind', () => {
-    const state = stageAt(stage, calamba.chapters, steps, lineStep(1, 0));
+    const state = stageAt(stage, calamba.chapters, steps, said('Do the people across'));
     expect(state['jose-child']).toMatchObject({ x: 82, back: true });
   });
 
   it('positions carry over, and going Back undoes a move', () => {
-    const closer = stageAt(stage, calamba.chapters, steps, lineStep(2, 1));
-    const next = stageAt(stage, calamba.chapters, steps, lineStep(2, 2));
+    const closer = stageAt(stage, calamba.chapters, steps, said('A story? Inside'));
+    const next = stageAt(stage, calamba.chapters, steps, said('See that you do not'));
     expect(closer['jose-child']?.x).toBe(66.5);
     expect(next['jose-child']?.x).toBe(66.5); // still there on the next line
-    const back = stageAt(stage, calamba.chapters, steps, lineStep(2, 1) - 1);
+    const back = stageAt(stage, calamba.chapters, steps, said('A story? Inside') - 1);
     expect(back['jose-child']?.x).toBeCloseTo(69.8);
   });
 
@@ -66,20 +71,20 @@ describe('living scenes (v2.5 trial: Calamba 1861)', () => {
 
   it('the speaker turns to the person they talk to, and that person turns back', () => {
     // Chapter 3: she (x 61.2) reads to José (x 69.8, on her right).
-    const reading = stageAt(stage, calamba.chapters, steps, lineStep(2, 0));
+    const reading = stageAt(stage, calamba.chapters, steps, said('I am going to read'));
     expect(reading.teodora?.face).toBe('right');
     expect(reading['jose-child']?.face).toBe('left');
     // A line's own direction wins: at "come and look" both look toward Makiling.
-    const look = stageAt(stage, calamba.chapters, steps, lineStep(0, 0));
+    const look = stageAt(stage, calamba.chapters, steps, said('José, come and look'));
     expect(look.teodora?.face).toBe('right');
     // "But the light is so beautiful": he turns away, as the line says.
-    const away = stageAt(stage, calamba.chapters, steps, lineStep(2, 3));
+    const away = stageAt(stage, calamba.chapters, steps, said('But the light'));
     expect(away['jose-child']?.back).toBe(true);
   });
 
   it('a bubble beside a taller person does not rise when it does not cover them', () => {
     // Chapter 3: José (x 66.5) speaks beside his mother (x 61.2): it opens right, over nobody.
-    const state = stageAt(stage, calamba.chapters, steps, lineStep(2, 1));
+    const state = stageAt(stage, calamba.chapters, steps, said('A story? Inside'));
     const jose = stage.actors['jose-child'];
     const now = state['jose-child'];
     if (!jose || !now) throw new Error('no José');

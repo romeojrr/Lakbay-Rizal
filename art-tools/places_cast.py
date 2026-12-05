@@ -43,8 +43,7 @@ def rizal_black(g):                                     # December 1896 (rizal_b
 
 # ---- the people with him ----
 def francisco(g):   # his father, Francisco Mercado, 1868: a farmer's camisa and a hat
-    return chars.man(skin='tan', hair='#4A4448', coat='shirt', shirt='#E8E0CC', trousers='#3A3A44',
-                     mustache=False, hat='salakot', hat_col='#C9A86A', grade=g)
+    return fig('francisco', g)
 
 def cousin(g):      # a cousin in Biñan, a little older
     return fig('cousin', g)
@@ -71,7 +70,7 @@ def jesuit(g, hat=False):  # a Jesuit in his black cassock (Father Bech; Father 
     return fig('jesuit', g, hat='clergy' if hat else None)
 
 def sanchez(g):     # Father Francisco de Paula Sánchez, older, in Dapitan
-    return chars.man(skin='fair', hair='#9A9490', cassock=True, coat_col='#1C1A22', mustache=False, hair_style='cropped', grade=g)
+    return fig('sanchez', g)
 
 def nellie(g):
     return fig('nellie', g)

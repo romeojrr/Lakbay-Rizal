@@ -4,7 +4,8 @@ import type { Content, PlayableStop, Question } from './schemas';
 
 /** §6.4b: narration per stop. */
 export const MIN_NARRATION_WORDS = 600;
-const MAX_NARRATION_WORDS = 800;
+// Owner, 2026-12-05: stories told as conversation (narration + dialogue) run longer.
+const MAX_NARRATION_WORDS = 1000;
 const CHAPTERS_PER_STOP = 4;
 const QUESTIONS_PER_STOP = 5;
 const MAX_LINE_WORDS = 25;
@@ -58,7 +59,10 @@ export function checkChapters(stop: PlayableStop, content: Content, error: Repor
     if (stop.status === 'verified') error('chapters', message);
     else warn('chapters', message);
   } else if (words > MAX_NARRATION_WORDS) {
-    warn('chapters', `the story has ${words} words; aim for 600–800 (SRS §6.4b)`);
+    warn(
+      'chapters',
+      `the story has ${words} words; aim for 600–1000 (SRS §6.4b; dialogue included)`,
+    );
   }
   if (Math.abs(words - stop.wordCount) > WORD_COUNT_TOLERANCE) {
     warn('wordCount', `says ${stop.wordCount}, but the story has ${words} words`);

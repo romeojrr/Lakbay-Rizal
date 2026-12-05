@@ -72,6 +72,7 @@ describe('stops.json chapters, lines and quiz (§6.2b)', () => {
     const { errors } = check((raw) => {
       const lines = stop(raw, 'calamba-1861').chapters[0].lines;
       lines[0].text = Array.from({ length: 26 }, () => 'word').join(' ');
+      lines.splice(1);
       lines.push({ speaker: 'nobody', text: 'Hello.', mood: 'neutral', onScene: false });
     });
     expect(errors).toContain(
@@ -90,6 +91,7 @@ describe('stops.json chapters, lines and quiz (§6.2b)', () => {
   it('onScene needs a scene anchor, and offscreenOnly speakers are never on the scene', () => {
     const { errors } = check((raw) => {
       const lines = stop(raw, 'calamba-1861').chapters[0].lines;
+      lines.splice(1);
       lines.push({ speaker: 'viola', text: 'Hello.', mood: 'neutral', onScene: true });
       lines.push({ speaker: 'cousin', text: 'Hello.', mood: 'neutral', onScene: true });
     });

@@ -17,19 +17,24 @@ if (!calamba) throw new Error('calamba-1861');
 describe('buildSteps (SRS v2.3 §3.6)', () => {
   const steps = buildSteps(calamba.chapters);
 
-  it('title card → paragraphs (long ones as two pages) → lines → fact, chapter by chapter', () => {
-    expect(steps.slice(0, 7)).toEqual([
+  // Owner, 2026-12-05: narration and dialogue take turns (a line comes after its paragraph).
+  it('title card → a paragraph → its lines → the next paragraph (long ones as two pages) → fact', () => {
+    expect(steps.slice(0, 11)).toEqual([
       { kind: 'title', chapter: 0 },
       { kind: 'narration', chapter: 0, paragraph: 0, page: 0 },
+      { kind: 'line', chapter: 0, line: 0 },
+      { kind: 'line', chapter: 0, line: 1 },
+      { kind: 'line', chapter: 0, line: 2 },
       { kind: 'narration', chapter: 0, paragraph: 1, page: 0 },
       { kind: 'narration', chapter: 0, paragraph: 1, page: 1 },
-      { kind: 'line', chapter: 0, line: 0 },
+      { kind: 'line', chapter: 0, line: 3 },
+      { kind: 'line', chapter: 0, line: 4 },
       { kind: 'fact', chapter: 0 },
       { kind: 'title', chapter: 1 },
     ]);
     // Chapter 4 has no fact: it ends on its last line.
-    expect(steps.at(-1)).toEqual({ kind: 'line', chapter: 3, line: 1 });
-    expect(steps).toHaveLength(29);
+    expect(steps.at(-1)).toEqual({ kind: 'line', chapter: 3, line: 5 });
+    expect(steps).toHaveLength(41);
   });
 
   // Owner, 2026-11-28: a story told as conversation has more steps (Biñan trial: 38).
@@ -42,20 +47,20 @@ describe('buildSteps (SRS v2.3 §3.6)', () => {
   });
 
   it('gives each step its text; only narration and lines type out', () => {
-    const [title, , , , line] = steps;
+    const [title, , line] = steps;
     if (!title || !line) throw new Error('steps');
     expect(stepText(calamba, title)).toBe('A house by the lake');
     expect(stepText(calamba, line)).toMatch(/^José, come and look/);
     expect(types(steps[0])).toBe(false);
     expect(types(steps[1])).toBe(true);
-    expect(types(steps[4])).toBe(true);
-    expect(types(steps[5])).toBe(false);
+    expect(types(steps[2])).toBe(true);
+    expect(types(steps[9])).toBe(false);
   });
 
   it('counts a chapter as read on its last step', () => {
     expect(chaptersReadAt(steps, 0)).toBe(0);
-    expect(chaptersReadAt(steps, 4)).toBe(0);
-    expect(chaptersReadAt(steps, 5)).toBe(1);
+    expect(chaptersReadAt(steps, 8)).toBe(0);
+    expect(chaptersReadAt(steps, 9)).toBe(1);
     expect(chaptersReadAt(steps, steps.length - 1)).toBe(4);
   });
 });

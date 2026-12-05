@@ -118,13 +118,13 @@
   },
   "taviel": {
    "name": "Lt. José Taviel de Andrade",
-   "portrait": "/assets/portraits/taviel.png",
-   "offscreenOnly": true
+   "sprite": "/assets/scenes/actors/calamba-1887_taviel.png",
+   "portrait": "/assets/portraits/taviel.png"
   },
   "luis-taviel": {
    "name": "Lt. Luis Taviel de Andrade",
-   "portrait": "/assets/portraits/luis-taviel.png",
-   "offscreenOnly": true
+   "sprite": "/assets/scenes/actors/fortsantiago-1896_luis-taviel.png",
+   "portrait": "/assets/portraits/luis-taviel.png"
   },
   "guevarra": {
    "name": "José Guevarra",
@@ -139,6 +139,36 @@
   "camps": {
    "name": "Arturo Camps",
    "portrait": "/assets/portraits/camps.png",
+   "offscreenOnly": true
+  },
+  "francisco": {
+   "name": "Francisco Mercado",
+   "portrait": "/assets/portraits/francisco.png",
+   "offscreenOnly": true
+  },
+  "hidalgo": {
+   "name": "Félix Resurrección Hidalgo",
+   "portrait": "/assets/portraits/hidalgo.png",
+   "offscreenOnly": true
+  },
+  "suehiro": {
+   "name": "Tetcho Suehiro",
+   "sprite": "/assets/scenes/actors/usa-1888_suehiro.png",
+   "portrait": "/assets/portraits/suehiro.png"
+  },
+  "alejandrino": {
+   "name": "José Alejandrino",
+   "portrait": "/assets/portraits/alejandrino.png",
+   "offscreenOnly": true
+  },
+  "despujol": {
+   "name": "Governor-General Eulogio Despujol",
+   "portrait": "/assets/portraits/despujol.png",
+   "offscreenOnly": true
+  },
+  "sanchez": {
+   "name": "Father Francisco de Paula Sánchez",
+   "portrait": "/assets/portraits/sanchez.png",
    "offscreenOnly": true
   }
  },
@@ -422,7 +452,17 @@
       "image": "/assets/scenes/story_pasig_1868.png",
       "label": "Pasig River",
       "alt": "Seven-year-old José and his father stand at the bow of a casco, a heavy cargo boat with a curved roof of matting, going up the Pasig River past nipa houses on stilts, bamboo and palms, with the hills of Antipolo beyond",
-      "year": 1868
+      "year": 1868,
+      "speakerAnchors": {
+       "francisco": {
+        "x": 68.5,
+        "y": 56
+       },
+       "jose-child": {
+        "x": 78.5,
+        "y": 62
+       }
+      }
      }
     },
     "stage": {
@@ -686,6 +726,7 @@
        "text": "José, come and look. You can see all of Makiling from here.",
        "mood": "happy",
        "onScene": true,
+       "after": 0,
        "stage": {
         "jose-child": {
          "x": 53,
@@ -696,6 +737,38 @@
          "pose": "point"
         }
        }
+      },
+      {
+       "speaker": "jose-child",
+       "text": "I see it, Inay! It is so big.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora"
+      },
+      {
+       "speaker": "teodora",
+       "text": "That is Makiling. It watches over our whole town.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "jose-child"
+      },
+      {
+       "speaker": "jose-child",
+       "text": "And our house is the stone one. Father built it.",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 1,
+       "to": "teodora"
+      },
+      {
+       "speaker": "teodora",
+       "text": "By careful saving. We are neither rich nor poor, José.",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 1,
+       "to": "jose-child"
       }
      ],
      "fact": {
@@ -727,10 +800,27 @@
      },
      "lines": [
       {
+       "speaker": "teodora",
+       "text": "Come, children. First we pray, and then we can watch the moon.",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 0,
+       "to": "jose-child"
+      },
+      {
+       "speaker": "jose-child",
+       "text": "Will the nurse tell us another story tonight?",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora"
+      },
+      {
        "speaker": "jose-child",
        "text": "Do the people across the lake live like this too?",
        "mood": "thinking",
        "onScene": true,
+       "after": 1,
        "stage": {
         "jose-child": {
          "x": 82,
@@ -769,18 +859,36 @@
      "lines": [
       {
        "speaker": "teodora",
+       "text": "Read the next line, José. Slowly.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "jose-child"
+      },
+      {
+       "speaker": "jose-child",
+       "text": "I do not understand these Spanish words, Inay.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora"
+      },
+      {
+       "speaker": "teodora",
        "text": "I am going to read you a very pretty story. Now pay attention.",
        "mood": "happy",
+       "onScene": true,
+       "after": 1,
        "recorded": {
         "sourceId": "own-story"
-       },
-       "onScene": true
+       }
       },
       {
        "speaker": "jose-child",
        "text": "A story? Inside this old book?",
        "mood": "surprised",
        "onScene": true,
+       "after": 1,
        "stage": {
         "jose-child": {
          "x": 66.5
@@ -791,16 +899,18 @@
        "speaker": "teodora",
        "text": "See that you do not behave like the young moth. Don't become disobedient, or you may get burnt as it did.",
        "mood": "serious",
+       "onScene": true,
+       "after": 1,
        "recorded": {
         "sourceId": "own-story"
-       },
-       "onScene": true
+       }
       },
       {
        "speaker": "jose-child",
        "text": "But the light is so beautiful, Inay.",
        "mood": "thinking",
        "onScene": true,
+       "after": 1,
        "stage": {
         "jose-child": {
          "back": true
@@ -841,21 +951,55 @@
      },
      "lines": [
       {
+       "speaker": "jose-child",
+       "text": "Look, Inay. I made little figures out of clay.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora"
+      },
+      {
+       "speaker": "teodora",
+       "text": "And you wrote verses too. Show me those as well.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "jose-child"
+      },
+      {
+       "speaker": "jose-child",
+       "text": "Father, are those the hills of Antipolo?",
+       "mood": "surprised",
+       "onScene": false,
+       "place": "pasig",
+       "after": 1
+      },
+      {
+       "speaker": "francisco",
+       "text": "They are. And in Santa Ana we will visit your sister Saturnina at her school.",
+       "mood": "happy",
+       "onScene": false,
+       "place": "pasig",
+       "after": 1
+      },
+      {
        "speaker": "teodora",
        "text": "Your father was born in Biñan. You will study Latin there, with Paciano to take you.",
        "mood": "neutral",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "jose-child",
        "text": "Biñan, where Father was born? Is it far, Inay?",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ]
     }
    ],
-   "wordCount": 770,
+   "wordCount": 882,
    "contentVersion": 3
   },
   {
@@ -1544,7 +1688,17 @@
      "class": {
       "image": "/assets/scenes/story_ateneo_class_1872.png",
       "label": "His first class",
-      "alt": "Father José Bech, a Jesuit in a black cassock, with young José and his classmates in their white coats in an Ateneo classroom: a blackboard, a crucifix, two banners for the class's rival \"empires\", benches and capiz windows"
+      "alt": "Father José Bech, a Jesuit in a black cassock, with young José and his classmates in their white coats in an Ateneo classroom: a blackboard, a crucifix, two banners for the class's rival \"empires\", benches and capiz windows",
+      "speakerAnchors": {
+       "jesuit": {
+        "x": 33.5,
+        "y": 57
+       },
+       "jose-boy": {
+        "x": 64.5,
+        "y": 65
+       }
+      }
      }
     },
     "stage": {
@@ -1800,17 +1954,35 @@
      "lines": [
       {
        "speaker": "jose-boy",
+       "text": "They put Inay in prison? She did nothing wrong!",
+       "mood": "sad",
+       "onScene": false,
+       "kind": "memory",
+       "after": 0
+      },
+      {
+       "speaker": "paciano",
+       "text": "We will fight the case, José. It may take a long time.",
+       "mood": "serious",
+       "onScene": false,
+       "kind": "memory",
+       "after": 0
+      },
+      {
+       "speaker": "jose-boy",
        "text": "Why must I use the name Rizal now?",
        "mood": "thinking",
        "onScene": false,
-       "kind": "memory"
+       "kind": "memory",
+       "after": 1
       },
       {
        "speaker": "paciano",
        "text": "Because the name Mercado is watched. Make the name Rizal a name people respect.",
        "mood": "serious",
        "onScene": false,
-       "kind": "memory"
+       "kind": "memory",
+       "after": 1
       }
      ]
     },
@@ -1835,13 +2007,31 @@
        "speaker": "jesuit",
        "text": "You came late, and you are small for eleven. We cannot take you.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "jose-boy",
        "text": "But I passed the examinations at Letran, Father.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "jesuit",
+       "text": "Your name, boy?",
+       "mood": "neutral",
+       "onScene": false,
+       "place": "class",
+       "after": 1
+      },
+      {
+       "speaker": "jose-boy",
+       "text": "José Rizal, Father.",
+       "mood": "serious",
+       "onScene": false,
+       "place": "class",
+       "after": 1
       }
      ],
      "fact": {
@@ -1868,15 +2058,41 @@
      "lines": [
       {
        "speaker": "jesuit",
+       "text": "You begin at the end of the line. The emperor sits at the front.",
+       "mood": "serious",
+       "onScene": false,
+       "place": "class",
+       "after": 0
+      },
+      {
+       "speaker": "jose-boy",
+       "text": "Then I will learn to speak Spanish well.",
+       "mood": "serious",
+       "onScene": false,
+       "place": "class",
+       "after": 0
+      },
+      {
+       "speaker": "jesuit",
        "text": "Emperor of the class: José Rizal!",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "jose-boy",
        "text": "Emperor, and only a month ago they would not let me in.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "jose-boy",
+       "text": "The Count of Monte Cristo! I cannot stop reading it.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "jesuit"
       }
      ]
     },
@@ -1898,14 +2114,32 @@
        "text": "You will be free within three months, Inay. I dreamt it.",
        "mood": "happy",
        "onScene": false,
-       "kind": "memory"
+       "kind": "memory",
+       "after": 0
       },
       {
        "speaker": "teodora",
        "text": "Then study, my son. That is how you help me now.",
        "mood": "sad",
        "onScene": false,
-       "kind": "memory"
+       "kind": "memory",
+       "after": 0
+      },
+      {
+       "speaker": "jesuit",
+       "text": "Study hard, José, and write. You have a gift for it.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "jose-boy"
+      },
+      {
+       "speaker": "jose-boy",
+       "text": "Sobresaliente, Father! The highest rating.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "jesuit"
       }
      ],
      "fact": {
@@ -1914,7 +2148,7 @@
      }
     }
    ],
-   "wordCount": 701,
+   "wordCount": 776,
    "contentVersion": 3
   },
   {
@@ -2221,13 +2455,31 @@
        "text": "Do not go back to Manila, José. You know enough already.",
        "mood": "sad",
        "onScene": false,
-       "kind": "memory"
+       "kind": "memory",
+       "after": 0
       },
       {
        "speaker": "rizal-young",
        "text": "Did she see something I could not?",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "dominican",
+       "text": "Philosophy and letters. Have you bought the textbook on metaphysics?",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal-young"
+      },
+      {
+       "speaker": "rizal-young",
+       "text": "Not yet, Father.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 0,
+       "to": "dominican"
       }
      ]
     },
@@ -2245,16 +2497,33 @@
      ],
      "lines": [
       {
-       "speaker": "dominican",
-       "text": "Recite the lesson exactly as it is written. No more, no less.",
-       "mood": "serious",
-       "onScene": true
+       "speaker": "rizal-young",
+       "text": "Inay did not know me when I came home. Her eyes are failing.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "rizal-young",
        "text": "Medicine, then. If I learn to heal eyes, perhaps I can heal hers.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "dominican",
+       "text": "Recite the lesson exactly as it is written. No more, no less.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "rizal-young",
+       "text": "Yes, Father. Exactly as it is written.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1,
+       "to": "dominican"
       }
      ]
     },
@@ -2277,9 +2546,26 @@
        "mood": "happy",
        "onScene": false,
        "kind": "poem",
+       "after": 0,
        "recorded": {
         "sourceId": "craig-1913"
        }
+      },
+      {
+       "speaker": "dominican",
+       "text": "An outstanding entry, they say. And from a native.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal-young"
+      },
+      {
+       "speaker": "rizal-young",
+       "text": "Talent is not the property of one people, Father.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1,
+       "to": "dominican"
       }
      ],
      "fact": {
@@ -2308,17 +2594,27 @@
      ],
      "lines": [
       {
+       "speaker": "rizal-young",
+       "text": "He struck me with his sword, and my complaint came to nothing.",
+       "mood": "sad",
+       "onScene": false,
+       "kind": "memory",
+       "after": 0
+      },
+      {
        "speaker": "paciano",
        "text": "Finish your studies in Spain. I will speak to Father, and I will send money.",
        "mood": "serious",
        "onScene": false,
-       "kind": "memory"
+       "kind": "memory",
+       "after": 1
       },
       {
        "speaker": "rizal-young",
        "text": "Then I leave quietly, and I come back useful.",
        "mood": "serious",
        "onScene": true,
+       "after": 1,
        "stage": {
         "rizal-young": {
          "x": 30,
@@ -2329,7 +2625,7 @@
      ]
     }
    ],
-   "wordCount": 678,
+   "wordCount": 741,
    "contentVersion": 3
   },
   {
@@ -2388,7 +2684,13 @@
      "chateau": {
       "image": "/assets/scenes/story_chateaudif_1882.png",
       "label": "Château d'If",
-      "alt": "Rizal on the rocks of the Château d'If, the island prison off Marseille: a square stone castle with round towers inside ramparts, with the hills of Marseille and Notre-Dame de la Garde behind"
+      "alt": "Rizal on the rocks of the Château d'If, the island prison off Marseille: a square stone castle with round towers inside ramparts, with the hills of Marseille and Notre-Dame de la Garde behind",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 19,
+        "y": 56
+       }
+      }
      }
     },
     "stage": {
@@ -2667,11 +2969,20 @@
      ],
      "lines": [
       {
+       "speaker": "paciano",
+       "text": "Go home to Calamba first, as if on a visit. Then board after midnight.",
+       "mood": "serious",
+       "onScene": false,
+       "kind": "memory",
+       "after": 0
+      },
+      {
        "speaker": "rizal",
        "text": "If Father knew, he would worry. Better that he hears it from Paciano.",
        "mood": "thinking",
        "onScene": true,
-       "place": "bay"
+       "place": "bay",
+       "after": 0
       }
      ]
     },
@@ -2697,7 +3008,16 @@
        "text": "The Suez Canal! One channel joining Asia to Europe.",
        "mood": "surprised",
        "onScene": true,
-       "place": "suez"
+       "place": "suez",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "The Château d'If: the prison of The Count of Monte Cristo!",
+       "mood": "surprised",
+       "onScene": true,
+       "place": "chateau",
+       "after": 1
       }
      ],
      "fact": {
@@ -2720,15 +3040,43 @@
      "lines": [
       {
        "speaker": "gentleman",
+       "text": "You are new in Barcelona, señor. From Manila?",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "From Calamba, near Manila. Here, I see, people speak freely.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1,
+       "to": "gentleman"
+      },
+      {
+       "speaker": "gentleman",
        "text": "Here we say what we think, señor, even about Madrid.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       },
       {
        "speaker": "rizal",
        "text": "In Manila, words like those lead straight to prison.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "gentleman"
+      },
+      {
+       "speaker": "gentleman",
+       "text": "And our newspapers print it, every morning.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -2751,17 +3099,42 @@
      ],
      "lines": [
       {
+       "speaker": "gentleman",
+       "text": "An essay for Manila? And what name will you sign?",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "I will sign it Laong Laan: ever prepared.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "gentleman"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Everything I see here, I measure against home.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "paciano",
        "text": "Stay in Spain, José. Finish medicine in Madrid.",
        "mood": "serious",
        "onScene": false,
-       "kind": "letter"
+       "kind": "letter",
+       "after": 2
+      },
+      {
+       "speaker": "rizal",
+       "text": "Then Madrid it is, and the Universidad Central.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2
       }
      ],
      "fact": {
@@ -2770,7 +3143,7 @@
      }
     }
    ],
-   "wordCount": 668,
+   "wordCount": 744,
    "contentVersion": 3
   },
   {
@@ -3086,9 +3459,17 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Medicine, and philosophy and letters. Both at once.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "Medicine in the morning, letters in the afternoon, art and languages at night. There is time, if I waste none.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ]
     },
@@ -3109,7 +3490,15 @@
        "speaker": "rizal",
        "text": "Bread today, and one more book. The book will last longer.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "One lottery ticket: a small one, but every time.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -3134,7 +3523,8 @@
        "speaker": "rizal",
        "text": "If no one else will write it, I will write it myself.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -3162,11 +3552,20 @@
      ],
      "lines": [
       {
+       "speaker": "hidalgo",
+       "text": "Gold for Luna, silver for me. Two Filipinos among the best in Spain.",
+       "mood": "happy",
+       "onScene": false,
+       "place": "banquet",
+       "after": 0
+      },
+      {
        "speaker": "rizal",
        "text": "Genius has no country. It springs up everywhere, like light and air, the inheritance of all.",
        "mood": "happy",
        "onScene": true,
        "place": "banquet",
+       "after": 0,
        "recorded": {
         "sourceId": "zaide"
        }
@@ -3176,7 +3575,15 @@
        "text": "Then here's to the genius of the Filipino!",
        "mood": "happy",
        "onScene": false,
-       "place": "banquet"
+       "place": "banquet",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "A licentiate in medicine. Now I can practise.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -3185,7 +3592,7 @@
      }
     }
    ],
-   "wordCount": 686,
+   "wordCount": 724,
    "contentVersion": 3
   },
   {
@@ -3506,7 +3913,15 @@
        "speaker": "rizal",
        "text": "Every lesson here is for Inay's eyes. I cannot waste a single one.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Paris is beautiful, and every franc counts.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1
       }
      ]
     },
@@ -3526,15 +3941,35 @@
      "lines": [
       {
        "speaker": "de-wecker",
+       "text": "Look through the ophthalmoscope, Monsieur Rizal. What do you see?",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "The back of the eye, Doctor, through the pupil.",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 0,
+       "to": "de-wecker"
+      },
+      {
+       "speaker": "de-wecker",
        "text": "Steady hands, Monsieur Rizal. The eye forgives nothing.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
       },
       {
        "speaker": "rizal",
        "text": "Then I will practise until my hands forget how to shake.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 2,
+       "to": "de-wecker"
       }
      ],
      "fact": {
@@ -3563,17 +3998,27 @@
      "lines": [
       {
        "speaker": "luna",
+       "text": "You will be Sikatuna, José, in my Blood Compact.",
+       "mood": "happy",
+       "onScene": false,
+       "place": "studio",
+       "after": 1
+      },
+      {
+       "speaker": "luna",
        "text": "Hold still, José. A chieftain does not fidget.",
        "mood": "happy",
        "onScene": false,
-       "place": "studio"
+       "place": "studio",
+       "after": 1
       },
       {
        "speaker": "rizal",
        "text": "A chieftain also does not stand for three hours. Neither should a doctor.",
        "mood": "happy",
        "onScene": true,
-       "place": "studio"
+       "place": "studio",
+       "after": 1
       }
      ],
      "fact": {
@@ -3596,15 +4041,25 @@
      ],
      "lines": [
       {
+       "speaker": "de-wecker",
+       "text": "Germany, then. Go well, Monsieur Rizal.",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "Paris taught me the clinic. Germany will teach me the rest, more cheaply.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 2,
+       "to": "de-wecker"
       }
      ]
     }
    ],
-   "wordCount": 684,
+   "wordCount": 725,
    "contentVersion": 3
   },
   {
@@ -3637,7 +4092,13 @@
      "ward": {
       "image": "/assets/scenes/story_eyeclinic_1886.png",
       "label": "University Eye Hospital",
-      "alt": "Rizal in a ward of the University Eye Hospital in Heidelberg: iron beds with white sheets under tall windows on the wooded hills"
+      "alt": "Rizal in a ward of the University Eye Hospital in Heidelberg: iron beds with white sheets under tall windows on the wooded hills",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 34,
+        "y": 60
+       }
+      }
      }
     },
     "stage": {
@@ -3879,9 +4340,17 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "The oldest university in Germany: five hundred years old this summer.",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "My housemates signed me up for the chess club, as a law student!",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -3910,10 +4379,19 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Professor Becker lets me examine the patients myself.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "ward",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "Here, women study and work like everyone else. Why not at home?",
        "mood": "thinking",
        "onScene": false,
-       "kind": "letter"
+       "kind": "letter",
+       "after": 1
       }
      ]
     },
@@ -3937,9 +4415,17 @@
        "mood": "sad",
        "onScene": false,
        "kind": "poem",
+       "after": 0,
        "recorded": {
         "sourceId": "craig-1913"
        }
+      },
+      {
+       "speaker": "rizal",
+       "text": "The sun is rising over the Königstuhl. At home it is already noon.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -3965,12 +4451,13 @@
        "speaker": "rizal",
        "text": "Up in the hills: no cafés, no visitors, only forest. At last, time to write.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       }
      ]
     }
    ],
-   "wordCount": 615,
+   "wordCount": 647,
    "contentVersion": 3
   },
   {
@@ -4007,7 +4494,13 @@
      "study": {
       "image": "/assets/scenes/story_vicarage_1886.png",
       "label": "Writing in the vicarage",
-      "alt": "Rizal in shirtsleeves holds a page of the Noli beside his writing table in the timber-framed vicarage at Wilhelmsfeld, a bookcase on one side and spring hills and woods outside the window"
+      "alt": "Rizal in shirtsleeves holds a page of the Noli beside his writing table in the timber-framed vicarage at Wilhelmsfeld, a bookcase on one side and spring hills and woods outside the window",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 78,
+        "y": 57
+       }
+      }
      },
      "heidelberg": {
       "image": "/assets/scenes/heidelberg_1886.png",
@@ -4271,15 +4764,51 @@
      "lines": [
       {
        "speaker": "ullmer",
+       "text": "You are welcome in this house, Herr Rizal.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "In my country, Pastor, Catholics are taught to fear Protestants.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 0,
+       "to": "ullmer"
+      },
+      {
+       "speaker": "ullmer",
        "text": "We pray in different churches, Herr Rizal, but to the same God.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
       },
       {
        "speaker": "rizal",
        "text": "Then we have more in common than our churches would like to admit.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "ullmer"
+      },
+      {
+       "speaker": "ullmer",
+       "text": "Your German is better every week.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "From breakfast to bedtime, Pastor. I have no choice!",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "ullmer"
       }
      ],
      "fact": {
@@ -4308,9 +4837,35 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "The last chapters. The novel is nearly done.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "study",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "It is not faith I write against, but the men who use it to rule.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "ullmer"
+      },
+      {
+       "speaker": "ullmer",
+       "text": "Noli Me Tangere: touch me not. A strange title for a novel.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "My country has a sickness no one dares to touch. I will show it.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2,
+       "to": "ullmer"
       }
      ]
     },
@@ -4332,13 +4887,15 @@
        "speaker": "ullmer",
        "text": "Come back to us, Herr Rizal. There is always a room in this house.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "rizal",
        "text": "I will remember these hills whenever I need quiet.",
        "mood": "sad",
        "onScene": true,
+       "after": 0,
        "stage": {
         "rizal": {
          "x": 28
@@ -4371,7 +4928,8 @@
        "mood": "neutral",
        "onScene": false,
        "kind": "letter",
-       "place": "heidelberg"
+       "place": "heidelberg",
+       "after": 0
       },
       {
        "speaker": "blumentritt",
@@ -4379,7 +4937,8 @@
        "mood": "happy",
        "onScene": false,
        "kind": "letter",
-       "place": "heidelberg"
+       "place": "heidelberg",
+       "after": 1
       }
      ],
      "fact": {
@@ -4393,7 +4952,7 @@
      ]
     }
    ],
-   "wordCount": 705,
+   "wordCount": 772,
    "contentVersion": 3
   },
   {
@@ -4426,7 +4985,13 @@
      "dresden": {
       "image": "/assets/scenes/story_dresden_1886.png",
       "label": "Dresden",
-      "alt": "Rizal in an overcoat on the bank of the Elbe facing Dresden: the long stone Augustus Bridge, the tower of the Catholic court church, the great dome of the Frauenkirche and the old town"
+      "alt": "Rizal in an overcoat on the bank of the Elbe facing Dresden: the long stone Augustus Bridge, the tower of the Catholic court church, the great dome of the Frauenkirche and the old town",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 15,
+        "y": 60
+       }
+      }
      }
     },
     "stage": {
@@ -4687,7 +5252,15 @@
        "speaker": "rizal",
        "text": "So many books, and so many printers. A good city for someone who means to publish.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "History, language, surroundings: all of them shape a people.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1
       }
      ]
     },
@@ -4709,7 +5282,15 @@
        "speaker": "rizal",
        "text": "A people who read about freedom in their own language will not forget it.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Tell shoots the apple from his son's head, and then frees his people.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2
       }
      ],
      "fact": {
@@ -4742,7 +5323,16 @@
        "speaker": "rizal",
        "text": "For my nieces and nephews: a book in Tagalog, with pictures.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Study hard, children, and write to me. I will read every word.",
+       "mood": "neutral",
+       "onScene": false,
+       "kind": "letter",
+       "after": 1
       }
      ],
      "fact": {
@@ -4771,9 +5361,18 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Correcting proofs pays a little, and teaches me how books are made.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "Prometheus, chained for giving people fire. I know that story better than I would like.",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "place": "dresden",
+       "after": 1
       }
      ],
      "fact": {
@@ -4782,7 +5381,7 @@
      }
     }
    ],
-   "wordCount": 668,
+   "wordCount": 714,
    "contentVersion": 3
   },
   {
@@ -5097,9 +5696,17 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Jagor's book on my country: I read it as a student in Manila.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
        "text": "They study my country from books. I can show them it from the inside.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 2
       }
      ],
      "fact": {
@@ -5129,7 +5736,16 @@
        "text": "Bread again. At least the novel is nearly finished, if I can ever pay to print it.",
        "mood": "sad",
        "onScene": true,
-       "place": "room"
+       "place": "room",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "No. Not into the fire. Not after all this work.",
+       "mood": "sad",
+       "onScene": true,
+       "place": "room",
+       "after": 1
       }
      ]
     },
@@ -5148,26 +5764,61 @@
      "lines": [
       {
        "speaker": "viola",
+       "text": "José! I am touring Europe, and I find you like this?",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "A finished novel, Viola, and no money to print it.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0,
+       "to": "viola"
+      },
+      {
+       "speaker": "viola",
        "text": "How much would two thousand copies cost, José?",
        "mood": "neutral",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "rizal",
        "text": "Three hundred pesos. Money I do not have.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "viola",
        "text": "Then I will lend it to you. Print it.",
        "mood": "happy",
        "onScene": true,
+       "after": 0,
        "stage": {
         "viola": {
          "x": 34
         }
        }
+      },
+      {
+       "speaker": "rizal",
+       "text": "The first copy is yours, Viola. You were the first to read it.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "viola"
+      },
+      {
+       "speaker": "viola",
+       "text": "And the pen you wrote it with? I will keep it always.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -5198,7 +5849,24 @@
        "speaker": "rizal",
        "text": "Let them say it is a cancer. Only what is named can be cured.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "viola",
+       "text": "They say it is already banned in Manila.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "I wrote it in Spanish, so that Madrid can read it too.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2,
+       "to": "viola"
       }
      ],
      "fact": {
@@ -5207,7 +5875,7 @@
      }
     }
    ],
-   "wordCount": 672,
+   "wordCount": 761,
    "contentVersion": 3
   },
   {
@@ -5248,12 +5916,32 @@
      "home": {
       "image": "/assets/scenes/story_blumentritt_1887.png",
       "label": "The Blumentritts' home",
-      "alt": "Blumentritt welcomes Rizal and Máximo Viola in his family's dining room in Leitmeritz: a table laid with a white cloth, plates, bread and a jug under a hanging lamp, and a green tiled stove"
+      "alt": "Blumentritt welcomes Rizal and Máximo Viola in his family's dining room in Leitmeritz: a table laid with a white cloth, plates, bread and a jug under a hanging lamp, and a green tiled stove",
+      "speakerAnchors": {
+       "blumentritt": {
+        "x": 16,
+        "y": 57
+       },
+       "rizal": {
+        "x": 83,
+        "y": 57
+       },
+       "viola": {
+        "x": 93,
+        "y": 57
+       }
+      }
      },
      "rome": {
       "image": "/assets/scenes/story_rome_1887.png",
       "label": "Rome",
-      "alt": "Rizal before the Colosseum in Rome, its outer wall standing four storeys high on one side and broken away on the other, with umbrella pines around it"
+      "alt": "Rizal before the Colosseum in Rome, its outer wall standing four storeys high on one side and broken away on the other, with umbrella pines around it",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 66.5,
+        "y": 59
+       }
+      }
      }
     },
     "stage": {
@@ -5536,6 +6224,7 @@
        "text": "Herr Doktor Rizal! At last. You look just like your drawing.",
        "mood": "happy",
        "onScene": true,
+       "after": 1,
        "stage": {
         "blumentritt": {
          "x": 49
@@ -5546,7 +6235,16 @@
        "speaker": "rizal",
        "text": "Professor, after a year of letters, I feel I have known you all my life.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "viola",
+       "text": "And I am Máximo Viola, Professor. A doctor too.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "blumentritt"
       }
      ],
      "stage": {
@@ -5576,15 +6274,43 @@
      "lines": [
       {
        "speaker": "blumentritt",
+       "text": "Rosa has cooked for you both. Sit, please!",
+       "mood": "happy",
+       "onScene": true,
+       "place": "home",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Hold still a moment, Professor. One quick sketch.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "home",
+       "after": 0
+      },
+      {
+       "speaker": "blumentritt",
        "text": "Tell me about Calamba. I know it only as a dot on my maps.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Calamba lies between the lake and Mount Makiling.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "blumentritt"
       },
       {
        "speaker": "viola",
        "text": "Careful, Professor. Once José starts on Calamba, he does not stop.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "blumentritt"
       }
      ],
      "fact": {
@@ -5607,10 +6333,27 @@
      ],
      "lines": [
       {
+       "speaker": "blumentritt",
+       "text": "The tourist club would like to hear you, Herr Doktor. In German!",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "Your hills and river are beautiful. My country, too, has beauty that the world has not yet seen.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "viola",
+       "text": "Sign here, José, in the town's memorial book.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -5641,18 +6384,28 @@
        "speaker": "blumentritt",
        "text": "Write to me, wherever you are. Every week, if you can.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "rizal",
        "text": "Every week. You have my word.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Rome, at last. And after Rome, home.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "rome",
+       "after": 1
       }
      ]
     }
    ],
-   "wordCount": 686,
+   "wordCount": 746,
    "contentVersion": 3
   },
   {
@@ -5683,6 +6436,10 @@
      "rizal": {
       "x": 44,
       "y": 58
+     },
+     "taviel": {
+      "x": 60,
+      "y": 58
      }
     },
     "places": {
@@ -5694,7 +6451,17 @@
      "makiling": {
       "image": "/assets/scenes/makiling_1887.png",
       "label": "Mount Makiling",
-      "alt": "Rizal and his bodyguard, Lieutenant José Taviel de Andrade, on the forested summit of Mount Makiling above a sea of clouds, with Laguna de Bay far below"
+      "alt": "Rizal and his bodyguard, Lieutenant José Taviel de Andrade, on the forested summit of Mount Makiling above a sea of clouds, with Laguna de Bay far below",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 43.5,
+        "y": 57
+       },
+       "taviel": {
+        "x": 55.5,
+        "y": 57
+       }
+      }
      }
     },
     "stage": {
@@ -5738,6 +6505,21 @@
         "/assets/scenes/actors/calamba-1887_rizal_walk1.png",
         "/assets/scenes/actors/calamba-1887_rizal_walk2.png"
        ]
+      },
+      "taviel": {
+       "sprite": "/assets/scenes/actors/calamba-1887_taviel.png",
+       "walk": [
+        "/assets/scenes/actors/calamba-1887_taviel_walk1.png",
+        "/assets/scenes/actors/calamba-1887_taviel_walk2.png"
+       ],
+       "size": [
+        34,
+        78
+       ],
+       "x": 60,
+       "y": 97.22,
+       "faces": "left",
+       "hidden": true
       }
      }
     }
@@ -5962,13 +6744,15 @@
        "speaker": "teodora-older",
        "text": "My son, the doctor. Is it really you?",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "rizal",
        "text": "Sit by the window, Inay. Let me look at your eyes in the light.",
        "mood": "neutral",
        "onScene": true,
+       "after": 1,
        "stage": {
         "rizal": {
          "x": 42
@@ -6005,17 +6789,50 @@
      "lines": [
       {
        "speaker": "taviel",
+       "text": "Lieutenant José Taviel de Andrade, Doctor. The Governor-General sends me to guard you.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "taviel",
        "text": "My orders are to protect you, Doctor. I did not expect to enjoy it.",
        "mood": "happy",
-       "onScene": false
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
       },
       {
        "speaker": "rizal",
        "text": "Then let us climb Makiling. You can protect me from the clouds.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "taviel"
+      },
+      {
+       "speaker": "taviel",
+       "text": "The summit! Shall we plant a flag, as climbers do in Europe?",
+       "mood": "happy",
+       "onScene": false,
+       "place": "makiling",
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "Let us. Above the clouds, with the whole lake below.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "makiling",
+       "after": 1
       }
-     ]
+     ],
+     "stage": {
+      "taviel": {
+       "hidden": false
+      }
+     }
     },
     {
      "id": "c3",
@@ -6031,15 +6848,37 @@
      ],
      "lines": [
       {
+       "speaker": "teodora-older",
+       "text": "They say the friars call your book heretical, José.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Let them read it first, Inay.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora-older"
+      },
+      {
        "speaker": "rizal",
        "text": "It is a mirror. If you see yourself in it, mend what you see.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
       "text": "Craig records the cousin's complaint and Rizal's \"mirror\" reply.",
       "sourceId": "craig-1913"
+     },
+     "stage": {
+      "taviel": {
+       "hidden": true
+      }
      }
     },
     {
@@ -6057,21 +6896,39 @@
      ],
      "lines": [
       {
+       "speaker": "rizal",
+       "text": "We will write the town's report with careful, honest facts.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora-older"
+      },
+      {
+       "speaker": "teodora-older",
+       "text": "A gymnasium too? They will call that a plot as well.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
        "speaker": "teodora-older",
        "text": "Must you leave again so soon?",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 2
       },
       {
        "speaker": "rizal",
        "text": "If I stay, they will punish you for me. If I go, perhaps they will leave you in peace.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 2
       }
      ]
     }
    ],
-   "wordCount": 699,
+   "wordCount": 770,
    "contentVersion": 3
   },
   {
@@ -6108,7 +6965,13 @@
      "deck": {
       "image": "/assets/scenes/story_deck_1888.png",
       "label": "Aboard the Belgic",
-      "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open Pacific beyond"
+      "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open Pacific beyond",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 50.5,
+        "y": 58
+       }
+      }
      }
     },
     "stage": {
@@ -6137,7 +7000,8 @@
        ],
        "x": 54.95,
        "y": 97.22,
-       "faces": "left"
+       "faces": "left",
+       "hidden": true
       }
      }
     }
@@ -6380,6 +7244,7 @@
        "mood": "neutral",
        "onScene": false,
        "kind": "letter",
+       "after": 1,
        "recorded": {
         "sourceId": "own-story"
        }
@@ -6406,15 +7271,17 @@
      "lines": [
       {
        "speaker": "rizal",
-       "text": "A man pulling another man like a horse. I cannot get used to it.",
-       "mood": "sad",
-       "onScene": true
+       "text": "But how clean, how orderly, how honest these streets are.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0
       },
       {
        "speaker": "rizal",
-       "text": "But how clean, how orderly, how honest these streets are.",
-       "mood": "happy",
-       "onScene": true
+       "text": "A man pulling another man like a horse. I cannot get used to it.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 1
       }
      ]
     },
@@ -6434,20 +7301,43 @@
      "lines": [
       {
        "speaker": "seiko",
+       "text": "I will be your guide, Rizal-san, and your teacher of Japanese.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Then teach me well, O-Sei-san. I want to speak it properly.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "seiko"
+      },
+      {
+       "speaker": "seiko",
        "text": "Rizal-san, look. The cherry trees have opened while we were talking.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "rizal",
        "text": "Japan could be my home, O-Sei-san. But my country is waiting.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
       "text": "O-Sei-san is the polite Japanese way of saying Miss Sei.",
       "sourceId": "ocampo-japan"
+     },
+     "stage": {
+      "seiko": {
+       "hidden": false
+      }
      }
     },
     {
@@ -6471,14 +7361,39 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Richal? Yes, I know him. In fact, I am the author.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "deck",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "I will interpret for you, Suehiro-san, all the way to London.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "deck",
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
        "text": "Sayonara, Japan. I leave you with sadness.",
        "mood": "sad",
        "onScene": true,
+       "after": 2,
        "stage": {
         "rizal": {
          "x": 30
         }
        }
+      },
+      {
+       "speaker": "seiko",
+       "text": "Sayonara, Rizal-san.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -6487,7 +7402,7 @@
      }
     }
    ],
-   "wordCount": 675,
+   "wordCount": 721,
    "contentVersion": 3
   },
   {
@@ -6514,6 +7429,10 @@
      "rizal": {
       "x": 52,
       "y": 58
+     },
+     "suehiro": {
+      "x": 63,
+      "y": 58
      }
     },
     "places": {
@@ -6531,12 +7450,24 @@
      "falls": {
       "image": "/assets/scenes/story_niagara_1888.png",
       "label": "Niagara Falls",
-      "alt": "Rizal on the rocks of the gorge below the Horseshoe Falls at Niagara: green water breaking white as it falls, spray rising, trees above"
+      "alt": "Rizal on the rocks of the gorge below the Horseshoe Falls at Niagara: green water breaking white as it falls, spray rising, trees above",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 10,
+        "y": 59
+       }
+      }
      },
      "deck": {
       "image": "/assets/scenes/story_deck_1888.png",
       "label": "Aboard the City of Rome",
-      "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open Atlantic beyond"
+      "alt": "Rizal on the deck of a mail steamer at sea: the wooden rail, a lifeboat on its davits, a ventilator and the foot of a mast, with the open Atlantic beyond",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 50.5,
+        "y": 58
+       }
+      }
      }
     },
     "stage": {
@@ -6555,6 +7486,21 @@
         "/assets/scenes/actors/usa-1888_rizal_walk1.png",
         "/assets/scenes/actors/usa-1888_rizal_walk2.png"
        ]
+      },
+      "suehiro": {
+       "sprite": "/assets/scenes/actors/usa-1888_suehiro.png",
+       "walk": [
+        "/assets/scenes/actors/usa-1888_suehiro_walk1.png",
+        "/assets/scenes/actors/usa-1888_suehiro_walk2.png"
+       ],
+       "size": [
+        34,
+        78
+       ],
+       "x": 63,
+       "y": 97.22,
+       "faces": "left",
+       "hidden": true
       }
      }
     }
@@ -6784,7 +7730,8 @@
        "text": "The silk goes ashore at once. The passengers wait. What is the disease, really?",
        "mood": "thinking",
        "onScene": true,
-       "place": "bay"
+       "place": "bay",
+       "after": 1
       }
      ],
      "fact": {
@@ -6813,14 +7760,37 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Look, Suehiro-san: the Rocky Mountains.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "suehiro"
+      },
+      {
+       "speaker": "suehiro",
+       "text": "Magnificent. And we cross all of it in a week.",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
        "text": "Niagara is grand. But our falls in Laguna are more graceful, I think.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "place": "falls",
+       "after": 1
       }
      ],
      "fact": {
       "text": "His travel diary from this journey is kept in the Newberry Library in Chicago.",
       "sourceId": "craig-1913"
+     },
+     "stage": {
+      "suehiro": {
+       "hidden": false
+      }
      }
     },
     {
@@ -6838,10 +7808,28 @@
      ],
      "lines": [
       {
+       "speaker": "suehiro",
+       "text": "Such buildings, such industry. What do you make of it, Rizal-san?",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Magnificent ideals. A homeland for the poor who are willing to work.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "suehiro"
+      },
+      {
        "speaker": "rizal",
        "text": "A homeland for the poor who work, they say. But not for everyone, it seems.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "suehiro"
       }
      ]
     },
@@ -6864,14 +7852,24 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Gulliver's Travels again, in English this time.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "deck",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "One crosses a whole continent in a week. The world is getting smaller.",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "suehiro"
       }
      ]
     }
    ],
-   "wordCount": 658,
+   "wordCount": 703,
    "contentVersion": 3
   },
   {
@@ -6904,7 +7902,13 @@
      "crescent": {
       "image": "/assets/scenes/story_chalcot_1888.png",
       "label": "Chalcot Crescent",
-      "alt": "Rizal in an overcoat on Chalcot Crescent in Primrose Hill, London: a terrace of tall stucco houses with sash windows, chimney pots, iron railings and a gas lamp under a grey sky"
+      "alt": "Rizal in an overcoat on Chalcot Crescent in Primrose Hill, London: a terrace of tall stucco houses with sash windows, chimney pots, iron railings and a gas lamp under a grey sky",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 64,
+        "y": 56
+       }
+      }
      }
     },
     "stage": {
@@ -7169,7 +8173,17 @@
        "speaker": "rizal",
        "text": "A room with a desk, a kind family, and the British Museum a walk away. What more could I want?",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "place": "crescent",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Here the newspapers criticise the government, and the courts protect even the poor.",
+       "mood": "neutral",
+       "onScene": false,
+       "kind": "letter",
+       "after": 2
       }
      ],
      "fact": {
@@ -7192,9 +8206,17 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "With Dr. Rost's recommendation, the Reading Room is open to me.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "Morga saw the islands with his own eyes, so soon after the Spaniards came. This is the witness I need.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -7219,7 +8241,16 @@
        "speaker": "rizal",
        "text": "They say Spain brought us civilisation. Morga shows we already had our own.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "To understand all is to forgive all.",
+       "mood": "thinking",
+       "onScene": false,
+       "kind": "memory",
+       "after": 1
       }
      ]
     },
@@ -7240,7 +8271,16 @@
        "speaker": "rizal",
        "text": "To the women of Malolos: you have shown that Filipinas, too, can stand up for learning.",
        "mood": "happy",
-       "onScene": true
+       "onScene": false,
+       "kind": "letter",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Paris, then. For the Becketts, a clay medallion of the three sisters.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -7249,7 +8289,7 @@
      }
     }
    ],
-   "wordCount": 673,
+   "wordCount": 716,
    "contentVersion": 3
   },
   {
@@ -7287,7 +8327,21 @@
       "image": "/assets/scenes/story_luna_fencing_1889.png",
       "year": 1889,
       "label": "Fencing at Juan Luna's",
-      "alt": "Rizal and Nellie Boustead cross foils in Juan Luna's house in Paris, Luna looking on, with paintings on the walls and a rack of foils by the window"
+      "alt": "Rizal and Nellie Boustead cross foils in Juan Luna's house in Paris, Luna looking on, with paintings on the walls and a rack of foils by the window",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 38,
+        "y": 57
+       },
+       "nellie": {
+        "x": 60,
+        "y": 57
+       },
+       "luna": {
+        "x": 80,
+        "y": 57
+       }
+      }
      }
     },
     "stage": {
@@ -7539,10 +8593,36 @@
      ],
      "lines": [
       {
+       "speaker": "luna",
+       "text": "The Eiffel Tower, José! The tallest thing on Earth.",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "The whole world comes to Paris this year. Let the world see Filipinos too.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "luna"
+      },
+      {
+       "speaker": "rizal",
+       "text": "A congress of scholars of the Philippines, with Blumentritt as president.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "luna"
+      },
+      {
+       "speaker": "luna",
+       "text": "A grand plan, José.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -7564,16 +8644,26 @@
      ],
      "lines": [
       {
+       "speaker": "luna",
+       "text": "Kidlat: a flash of lightning, and gone when the fair is over.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "Indios, they call us. Fine. Then let us be the bravest indios in Paris.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "luna",
        "text": "Brave in the library and in the fencing hall. Let them try to call it an insult then.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ]
     },
@@ -7592,10 +8682,28 @@
      ],
      "lines": [
       {
+       "speaker": "luna",
+       "text": "Your Morga in print at last, and with Blumentritt's prologue.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "If this book awakens in you the knowledge of our past, my work will not be wasted.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "luna"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Blumentritt says I judge the past by the present. Perhaps he is right.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 1,
+       "to": "luna"
       }
      ],
      "fact": {
@@ -7624,12 +8732,29 @@
        "speaker": "rizal",
        "text": "A century from now, will we still be asking Spain for what is ours by right?",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "nellie",
+       "text": "En garde, José!",
+       "mood": "happy",
+       "onScene": false,
+       "place": "fencing",
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "Gently, Nellie. Brussels is waiting, and my second novel.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "fencing",
+       "after": 1
       }
      ]
     }
    ],
-   "wordCount": 693,
+   "wordCount": 764,
    "contentVersion": 3
   },
   {
@@ -7917,7 +9042,23 @@
        "speaker": "rizal",
        "text": "No fairs, no parties. Just a desk, a window and the second novel.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Shooting practice today, then fencing at the gymnasium.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "How is Calamba? Write to me of everything, however bad.",
+       "mood": "sad",
+       "onScene": false,
+       "kind": "letter",
+       "after": 2
       }
      ]
     },
@@ -7939,7 +9080,15 @@
        "speaker": "rizal",
        "text": "They call us lazy. I ask: who would work hard when the harvest is taken from him?",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "Morga himself saw Filipinos weaving, mining and building ships.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 2
       }
      ],
      "fact": {
@@ -7970,7 +9119,15 @@
        "speaker": "rizal",
        "text": "All because of a turkey. And now soldiers in my parents' house.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "Inay and Father, sheltering at Los Baños. At least they are together.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 2
       }
      ],
      "fact": {
@@ -7994,10 +9151,19 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Retana prints that my family did not pay the rent? Then I challenge him to a duel.",
+       "mood": "serious",
+       "onScene": true,
+       "place": "madrid",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "I did not come to Europe to fight Filipinos. I will step aside.",
        "mood": "sad",
        "onScene": true,
-       "place": "madrid"
+       "place": "madrid",
+       "after": 1
       }
      ],
      "fact": {
@@ -8010,7 +9176,7 @@
      ]
     }
    ],
-   "wordCount": 682,
+   "wordCount": 738,
    "contentVersion": 3
   },
   {
@@ -8047,7 +9213,13 @@
      "villa": {
       "image": "/assets/scenes/story_eliada_1891.png",
       "label": "The Villa Eliada",
-      "alt": "Rizal holds the last page of El Filibusterismo in a quiet room of the Villa Eliada, his manuscript and a lamp on the desk, the grey Atlantic breaking outside the tall window"
+      "alt": "Rizal holds the last page of El Filibusterismo in a quiet room of the Villa Eliada, his manuscript and a lamp on the desk, the grey Atlantic breaking outside the tall window",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 55.5,
+        "y": 57
+       }
+      }
      }
     },
     "stage": {
@@ -8283,10 +9455,20 @@
      ],
      "lines": [
       {
+       "speaker": "nellie",
+       "text": "Welcome to the Villa Eliada, José. Father has long admired you.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "The sea here is grey and cold. It is nothing like Manila Bay.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "nellie"
       }
      ],
      "fact": {
@@ -8309,15 +9491,33 @@
      "lines": [
       {
        "speaker": "nellie",
+       "text": "We fenced in Paris, remember? You still owe me a match.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "And you care about my country's cause, Nellie. Few people here do.",
+       "mood": "thinking",
+       "onScene": true,
+       "after": 0,
+       "to": "nellie"
+      },
+      {
+       "speaker": "nellie",
        "text": "You will always have a friend in me, José, whatever happens.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "rizal",
        "text": "And you in me, Nellie. Friendship, at least, needs no one's permission.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ]
     },
@@ -8344,7 +9544,25 @@
        "speaker": "rizal",
        "text": "I have finished my book!",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "place": "villa",
+       "after": 0
+      },
+      {
+       "speaker": "nellie",
+       "text": "Finished? Then you must write to Blumentritt today!",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "I already have.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "nellie"
       }
      ],
      "fact": {
@@ -8370,12 +9588,29 @@
        "speaker": "rizal",
        "text": "Ibarra hoped. Simoun hates. Which of them will my country listen to?",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "after": 1
+      },
+      {
+       "speaker": "nellie",
+       "text": "El Filibusterismo. A dangerous title, José.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "A patriot soon hanged, or a fool who thinks for himself. That is the word.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2,
+       "to": "nellie"
       }
      ]
     }
    ],
-   "wordCount": 654,
+   "wordCount": 720,
    "contentVersion": 3
   },
   {
@@ -8412,7 +9647,17 @@
      "graslei": {
       "image": "/assets/scenes/story_ghent_1891.png",
       "label": "Graslei, Ghent",
-      "alt": "Rizal and José Alejandrino on the quay facing the Graslei in Ghent, across the river Leie from the old guild houses with stepped gables, a barge moored and the towers of the old city behind"
+      "alt": "Rizal and José Alejandrino on the quay facing the Graslei in Ghent, across the river Leie from the old guild houses with stepped gables, a barge moored and the towers of the old city behind",
+      "speakerAnchors": {
+       "alejandrino": {
+        "x": 69.5,
+        "y": 60
+       },
+       "rizal": {
+        "x": 79.5,
+        "y": 60
+       }
+      }
      },
      "deck": {
       "image": "/assets/scenes/story_deck_1888.png",
@@ -8672,16 +9917,36 @@
      ],
      "lines": [
       {
+       "speaker": "alejandrino",
+       "text": "We will buy our own food and cook it ourselves, José. It is cheaper.",
+       "mood": "happy",
+       "onScene": false,
+       "place": "graslei",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
+       "text": "Agreed. Every franc we save goes to the printer.",
+       "mood": "serious",
+       "onScene": true,
+       "place": "graslei",
+       "after": 0
+      },
+      {
        "speaker": "printer",
        "text": "We print as you pay, Monsieur. When the money stops, the press stops.",
        "mood": "neutral",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       },
       {
        "speaker": "rizal",
        "text": "Then let us hope my friends write soon.",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "printer"
       }
      ]
     },
@@ -8700,10 +9965,36 @@
      ],
      "lines": [
       {
+       "speaker": "printer",
+       "text": "I am sorry, Monsieur. The press must stop.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "Half a book. Half a book, and not a peso left.",
        "mood": "sad",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "printer"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Money from Ventura! Start the press again.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "printer"
+      },
+      {
+       "speaker": "printer",
+       "text": "With pleasure, Monsieur.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -8726,10 +10017,27 @@
      ],
      "lines": [
       {
+       "speaker": "printer",
+       "text": "The first copies, Monsieur. Still warm from the press.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "To Hong Kong first, to Basa and our friends there.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "printer"
+      },
+      {
        "speaker": "rizal",
        "text": "To the memory of Gómez, Burgos and Zamora. This book is theirs.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -8757,10 +10065,19 @@
      ],
      "lines": [
       {
+       "speaker": "printer",
+       "text": "Hong Kong, then? Go well, Monsieur Rizal.",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
+      },
+      {
        "speaker": "rizal",
        "text": "Europe has given me all it can. My work now is closer to home.",
        "mood": "serious",
        "onScene": true,
+       "after": 2,
        "stage": {
         "rizal": {
          "x": 44
@@ -8770,7 +10087,7 @@
      ]
     }
    ],
-   "wordCount": 659,
+   "wordCount": 726,
    "contentVersion": 3
   },
   {
@@ -8808,7 +10125,13 @@
       "image": "/assets/scenes/story_sandakan_1892.png",
       "label": "Sandakan, Borneo",
       "alt": "Rizal in a light suit and straw hat on a plank jetty at Sandakan, British North Borneo: houses on stilts over the bay, white buildings on the slope and steep forested hills behind",
-      "year": 1892
+      "year": 1892,
+      "speakerAnchors": {
+       "rizal": {
+        "x": 22.5,
+        "y": 57
+       }
+      }
      }
     },
     "stage": {
@@ -9084,10 +10407,25 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Number 5 D'Aguilar Street. A clinic of my own.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "At last, a clinic of my own, and patients who pay. Paciano, you can stop sending money.",
        "mood": "happy",
        "onScene": false,
-       "kind": "letter"
+       "kind": "letter",
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "The Telegraph will print my articles on the Philippines.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 2
       }
      ],
      "fact": {
@@ -9110,15 +10448,33 @@
      "lines": [
       {
        "speaker": "teodora-older",
+       "text": "They made me walk to Calamba for trial, José, over a surname.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "It is over, Inay. Here we are all together at last.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora-older"
+      },
+      {
+       "speaker": "teodora-older",
        "text": "José, I can see your face clearly. After all these years.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       },
       {
        "speaker": "rizal",
        "text": "That is all I studied for, Inay. All of it.",
        "mood": "happy",
        "onScene": true,
+       "after": 1,
        "stage": {
         "rizal": {
          "x": 65
@@ -9159,7 +10515,25 @@
        "speaker": "rizal",
        "text": "A new Calamba, under a fairer flag. If Spain will not give them land, Borneo will.",
        "mood": "thinking",
-       "onScene": true
+       "onScene": true,
+       "place": "sandakan",
+       "after": 0
+      },
+      {
+       "speaker": "teodora-older",
+       "text": "And the Governor-General said no?",
+       "mood": "sad",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "He says the Philippines needs its own farmers at home.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 1,
+       "to": "teodora-older"
       }
      ]
     },
@@ -9177,11 +10551,28 @@
      ],
      "lines": [
       {
+       "speaker": "teodora-older",
+       "text": "Your friends beg you not to go, José.",
+       "mood": "sad",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "If I stay away, they will go on punishing our family.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "teodora-older"
+      },
+      {
        "speaker": "rizal",
        "text": "A man ought to die for duty and his principles.",
        "mood": "serious",
        "onScene": false,
        "kind": "letter",
+       "after": 1,
        "recorded": {
         "sourceId": "craig-1913"
        }
@@ -9192,6 +10583,7 @@
        "mood": "serious",
        "onScene": false,
        "kind": "letter",
+       "after": 1,
        "recorded": {
         "sourceId": "craig-1913"
        }
@@ -9199,7 +10591,7 @@
      ]
     }
    ],
-   "wordCount": 683,
+   "wordCount": 758,
    "contentVersion": 3
   },
   {
@@ -9558,7 +10950,32 @@
        "text": "The Governor-General will see me at seven.",
        "mood": "thinking",
        "onScene": true,
-       "place": "palace"
+       "place": "palace",
+       "after": 0
+      },
+      {
+       "speaker": "despujol",
+       "text": "Your father is pardoned, Doctor.",
+       "mood": "neutral",
+       "onScene": false,
+       "place": "palace",
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "Thank you, Excellency. And my relatives in exile?",
+       "mood": "thinking",
+       "onScene": true,
+       "place": "palace",
+       "after": 1
+      },
+      {
+       "speaker": "despujol",
+       "text": "Later, Doctor. We shall see.",
+       "mood": "serious",
+       "onScene": false,
+       "place": "palace",
+       "after": 1
       }
      ],
      "fact": {
@@ -9591,10 +11008,26 @@
      "lines": [
       {
        "speaker": "rizal",
+       "text": "Malolos, San Fernando, Tarlac, and Bacolor on the way back.",
+       "mood": "happy",
+       "onScene": true,
+       "place": "railway",
+       "after": 0
+      },
+      {
+       "speaker": "rizal",
        "text": "Every house I enter is searched after I leave. My friendship has become dangerous.",
        "mood": "sad",
        "onScene": true,
-       "place": "railway"
+       "place": "railway",
+       "after": 1
+      },
+      {
+       "speaker": "rizal",
+       "text": "I am Rizal, sir. Hide your papers before they come.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2
       }
      ]
     },
@@ -9614,15 +11047,43 @@
      "lines": [
       {
        "speaker": "member",
+       "text": "Welcome, Doctor. We are all here.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Then tonight we found La Liga Filipina.",
+       "mood": "serious",
+       "onScene": true,
+       "after": 0,
+       "to": "member"
+      },
+      {
+       "speaker": "member",
        "text": "One like all, Doctor. From Luzon to Mindanao.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "rizal"
       },
       {
        "speaker": "rizal",
        "text": "United, helping one another, and educated. Then no one can treat us as children.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1,
+       "to": "member"
+      },
+      {
+       "speaker": "member",
+       "text": "We have elected our officers, Doctor.",
+       "mood": "neutral",
+       "onScene": true,
+       "after": 2,
+       "to": "rizal"
       }
      ],
      "fact": {
@@ -9661,11 +11122,28 @@
      ],
      "lines": [
       {
+       "speaker": "despujol",
+       "text": "These handbills were found in your luggage, Doctor.",
+       "mood": "serious",
+       "onScene": false,
+       "place": "palace",
+       "after": 0
+      },
+      {
        "speaker": "rizal",
        "text": "The bedding belongs to my sister. Why would anyone pack such papers where they are sure to be found?",
        "mood": "serious",
        "onScene": true,
-       "place": "palace"
+       "place": "palace",
+       "after": 0
+      },
+      {
+       "speaker": "despujol",
+       "text": "It makes no difference. You will go to Fort Santiago.",
+       "mood": "serious",
+       "onScene": false,
+       "place": "palace",
+       "after": 0
       }
      ],
      "fact": {
@@ -9688,7 +11166,7 @@
      }
     }
    ],
-   "wordCount": 664,
+   "wordCount": 739,
    "contentVersion": 3
   },
   {
@@ -9731,7 +11209,17 @@
       "image": "/assets/scenes/story_dapitan_map.png",
       "label": "Dapitan town plaza",
       "alt": "Rizal and Father Sánchez beside the raised map of Mindanao they built in the town plaza of Dapitan",
-      "year": null
+      "year": null,
+      "speakerAnchors": {
+       "rizal-dapitan": {
+        "x": 10,
+        "y": 60
+       },
+       "sanchez": {
+        "x": 90.5,
+        "y": 60
+       }
+      }
      }
     },
     "stage": {
@@ -10021,7 +11509,8 @@
        "text": "A quiet town, a good climate. If only my family and my books were here.",
        "mood": "thinking",
        "onScene": false,
-       "kind": "letter"
+       "kind": "letter",
+       "after": 1
       }
      ]
     },
@@ -10046,7 +11535,15 @@
        "speaker": "rizal-dapitan",
        "text": "Twenty thousand pesos! Second prize, Carnicero!",
        "mood": "surprised",
-       "onScene": true
+       "onScene": true,
+       "after": 0
+      },
+      {
+       "speaker": "rizal-dapitan",
+       "text": "At Talisay: a house for me, one for the pupils, and a clinic.",
+       "mood": "happy",
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -10071,22 +11568,35 @@
        "speaker": "rizal-dapitan",
        "text": "Today is English day. A word of anything else, and on goes the rattan bracelet.",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "pupil"
       },
       {
        "speaker": "pupil",
        "text": "Yes, Doctor. Good afternoon, Doctor!",
        "mood": "happy",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "rizal-dapitan"
+      },
+      {
+       "speaker": "pupil",
+       "text": "Doctor! We found a lizard for the museum in Europe!",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 1,
+       "to": "rizal-dapitan"
       },
       {
        "speaker": "rizal-dapitan",
        "text": "I teach them to behave like men.",
        "mood": "serious",
+       "onScene": true,
+       "after": 1,
        "recorded": {
         "sourceId": "own-story"
-       },
-       "onScene": true
+       }
       }
      ],
      "fact": {
@@ -10123,10 +11633,27 @@
      ],
      "lines": [
       {
+       "speaker": "sanchez",
+       "text": "Our map of Mindanao, José. The children can learn geography from it.",
+       "mood": "happy",
+       "onScene": false,
+       "place": "map",
+       "after": 0
+      },
+      {
+       "speaker": "rizal-dapitan",
+       "text": "And with your help, Father, a dam and pipes for the town's water.",
+       "mood": "happy",
+       "onScene": false,
+       "place": "map",
+       "after": 0
+      },
+      {
        "speaker": "rizal-dapitan",
        "text": "Not yet. Without arms and without preparation, it will only bring suffering.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 1
       }
      ],
      "fact": {
@@ -10135,7 +11662,7 @@
      }
     }
    ],
-   "wordCount": 661,
+   "wordCount": 709,
    "contentVersion": 3
   },
   {
@@ -10161,6 +11688,10 @@
     "speakerAnchors": {
      "rizal": {
       "x": 46,
+      "y": 58
+     },
+     "luis-taviel": {
+      "x": 62,
       "y": 58
      }
     },
@@ -10199,6 +11730,21 @@
         "/assets/scenes/actors/fortsantiago-1896_rizal_walk2.png"
        ],
        "face": "right"
+      },
+      "luis-taviel": {
+       "sprite": "/assets/scenes/actors/fortsantiago-1896_luis-taviel.png",
+       "walk": [
+        "/assets/scenes/actors/fortsantiago-1896_luis-taviel_walk1.png",
+        "/assets/scenes/actors/fortsantiago-1896_luis-taviel_walk2.png"
+       ],
+       "size": [
+        34,
+        78
+       ],
+       "x": 62,
+       "y": 97.22,
+       "faces": "left",
+       "hidden": true
       }
      }
     }
@@ -10469,21 +12015,46 @@
      ],
      "lines": [
       {
-       "speaker": "rizal",
-       "text": "Where is the leader who gives no orders, is never consulted, and is disobeyed when he says no?",
+       "speaker": "luis-taviel",
+       "text": "Lieutenant Luis Taviel de Andrade, Doctor. I am your defender.",
        "mood": "serious",
-       "onScene": true
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Taviel? Your brother guarded me in Calamba.",
+       "mood": "surprised",
+       "onScene": true,
+       "after": 0,
+       "to": "luis-taviel"
       },
       {
        "speaker": "luis-taviel",
        "text": "I will defend you as well as the law allows, Doctor. It is not much, but it is honest.",
        "mood": "sad",
-       "onScene": false
+       "onScene": true,
+       "after": 0,
+       "to": "rizal"
+      },
+      {
+       "speaker": "rizal",
+       "text": "Where is the leader who gives no orders, is never consulted, and is disobeyed when he says no?",
+       "mood": "serious",
+       "onScene": true,
+       "after": 2,
+       "to": "luis-taviel"
       }
      ],
      "fact": {
       "text": "Rizal's statement on the rebellion, quoted by Craig, argues that his name had been used without his knowledge.",
       "sourceId": "craig-1913"
+     },
+     "stage": {
+      "luis-taviel": {
+       "hidden": false
+      }
      }
     },
     {
@@ -10529,10 +12100,15 @@
      "fact": {
       "text": "The English lines are from Charles Derbyshire's translation, printed in Craig (1913).",
       "sourceId": "craig-1913"
+     },
+     "stage": {
+      "luis-taviel": {
+       "hidden": true
+      }
      }
     }
    ],
-   "wordCount": 691,
+   "wordCount": 708,
    "contentVersion": 3
   },
   {
