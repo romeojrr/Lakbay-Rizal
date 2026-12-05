@@ -159,6 +159,11 @@ export const ScenePlaceSchema = z.strictObject({
    * Calamba 1861 stop); null when no single year is right, and the badge shows the label alone.
    */
   year: z.number().int().min(1800).max(1900).nullable().optional(),
+  /**
+   * Owner, 2026-12-05: who stands in this picture and where (kit2.place anchors, just above the
+   * head), so a line said here appears in a speech bubble over them, as in the living scenes.
+   */
+  speakerAnchors: z.record(z.string(), AnchorSchema).optional(),
 });
 const scenePlaces = z
   .record(z.string().regex(/^[a-z0-9-]+$/, 'use lowercase letters, digits and -'), ScenePlaceSchema)

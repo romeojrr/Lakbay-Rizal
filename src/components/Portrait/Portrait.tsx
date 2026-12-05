@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import type { Character } from '../../content/schemas';
+import { useEffect, useState } from 'react';
+import type { Character, Mood } from '../../content/schemas';
+import { MOODS } from '../../content/constants';
 import { asset } from '../../lib/asset';
 import styles from './Portrait.module.css';
 
@@ -48,11 +49,49 @@ function BookIcon() {
   );
 }
 
-/** The speaker's face in the dialogue box; the narrator gets a book. */
-export default function Portrait({ character }: { character: Character | undefined }) {
+/** How often the mouth moves while a line types out. */
+const TALK_MS = 140;
+
+interface PortraitProps {
+  character: Character | undefined;
+  /** The line's mood: which row of the close-up sheet (SRS §7.10). */
+  mood?: Mood;
+  /** The line is still typing: the mouth opens and closes. */
+  talking?: boolean;
+}
+
+/**
+ * The speaker's face in the dialogue box; the narrator gets a book. Owner, 2026-12-05: every
+ * speaker shows their own close-up (assets/portraits, 4 × 6 frames of 64 px), in the line's mood,
+ * talking while it types, so the box matches the person in the scene. Only someone with no
+ * close-up falls back to a crop of their scene sprite.
+ */
+export default function Portrait({ character, mood = 'neutral', talking = false }: PortraitProps) {
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  const [beat, setBeat] = useState(0);
+  useEffect(() => {
+    if (!talking) return;
+    const timer = window.setInterval(() => setBeat((b) => b + 1), TALK_MS);
+    return () => window.clearInterval(timer);
+  }, [talking]);
   const sprite = character?.sprite;
   const crop = character?.spriteCrop ?? (natural ? defaultCrop(natural.w, natural.h) : null);
+  const row = Math.max(0, MOODS.indexOf(mood));
+  const column = talking ? 2 + (beat % 2) : 0;
+
+  if (character?.portrait) {
+    return (
+      <div className={styles.box}>
+        <span
+          className={`pix ${styles.face}`}
+          style={{
+            backgroundImage: `url(${asset(character.portrait)})`,
+            backgroundPosition: `${-column * 64}px ${-row * 64}px`,
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={styles.box}>
@@ -65,13 +104,6 @@ export default function Portrait({ character }: { character: Character | undefin
             setNatural({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })
           }
           style={crop ?? { visibility: 'hidden' }}
-        />
-      ) : character?.portrait ? (
-        // Someone seen only in a story picture (no sprite): the first frame of their close-up
-        // sheet (64 × 64, neutral), at 1× in the 72 px box.
-        <span
-          className={`pix ${styles.face}`}
-          style={{ backgroundImage: `url(${asset(character.portrait)})` }}
         />
       ) : (
         <BookIcon />

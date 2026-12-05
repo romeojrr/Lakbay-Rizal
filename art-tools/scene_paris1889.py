@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_tiles
 from common import W, H, grade_fn, sky, cloud, canopy, trunk, shadow
 from kit2 import place
 import chars
+from cast import fig
 
 
 def tower(c, cx, base_y, top_y, rid):
@@ -117,7 +118,7 @@ def build():
         shadow(c, x0, 203, x1, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#3A3E4E', hat='straw', hat_col='#D8C08A', grade=g)
-    lu = chars.man(skin='morena2', hair='#1C1820', coat_col='#4A3A30', vest_col='#6A5A44', trousers='#3E3A3A', hat='bowler', beard=True, holding='cane', grade=g)
+    lu = fig('luna', g, holding='cane')
     anchors = {'rizal': place(img, rz, 150, flip=True), 'luna': place(img, lu, 188)}
     return img.convert('RGB'), anchors
 

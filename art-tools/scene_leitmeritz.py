@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_cobbles, tex_tiles
 from common import W, H, grade_fn, sky, cloud, canopy, shadow
 from kit2 import place, euro_window
 import chars
+from cast import fig
 
 
 def gable_house(c, x0, x1, y_top, col, roof, frame, glass, arcade_rid, kind=0, seed=0):
@@ -98,8 +99,8 @@ def build():
         shadow(c, x0, 203, x1, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#2E3346', hat='bowler', grade=g)
-    vi = chars.man(skin='viola', hair='#241C1A', coat_col='#5E4632', vest_col='#8A6A44', trousers='#4A3A30', hat='bowler', hat_col='#2E2420', tie='red', grade=g)
-    bl = chars.man(skin='pale', hair='#6A4E36', coat='frock', coat_col='#3A3430', vest_col='#5A4E44', trousers='#4A4440', beard=True, glasses=True, grade=g)
+    vi = fig('viola', g)
+    bl = fig('blumentritt', g)
     anchors = {'viola': place(img, vi, 96, flip=True), 'rizal': place(img, rz, 138, flip=True), 'blumentritt': place(img, bl, 180)}
     return img.convert('RGB'), anchors
 

@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_tiles
 from common import W, H, grade_fn, sky, cloud, ridge, canopy, trunk, shadow
 from kit2 import place, water, petals
 import chars
+from cast import fig
 
 
 def jroof(c, x0, x1, y, h, rid):
@@ -93,7 +94,7 @@ def build():
         shadow(c, x0, 203, x1, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#2E3346', hat='bowler', grade=g)
-    sei = chars.woman(skin='pale', dress='kimono', bodice='#4A5A8A', hair='#18141C', grade=g)
+    sei = fig('seiko', g)
     anchors = {'rizal': place(img, rz, 156, flip=True), 'seiko': place(img, sei, 194)}
     return img.convert('RGB'), anchors
 

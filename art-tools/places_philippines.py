@@ -18,6 +18,7 @@ from common import W, H, grade_fn, sky, cloud, ridge, canopy, trunk, palm, capiz
 from kit2 import water, reflect, table, chair
 from places_kit import stars, moon, steamer, room, contact, deck
 from places_cast import *
+from cast import fig
 from scene_manila import facade_bahay
 
 CLOUD = ['#8FA8C0', '#AFC3D4', '#CCDAE4', '#E2EAEF', '#F1F4F5', '#FAFBFA', '#FFFFFF']
@@ -109,7 +110,8 @@ def pasig_1868():
 
 
 # ---------------------------------------------------------------- Biñan by moonlight, 1869
-def binan_1869():
+def binan_1869(people='walk'):
+    """'walk': José and a cousin on his first night; 'arrival': José and Paciano reach the aunt's house."""
     g = grade_fn('#9AB0E0', 0.10, contrast=1.02)
     c = Canvas(W, H, grade=g)
     night = sky(c, '#0E1430', '#3A4A78', 150)
@@ -156,6 +158,8 @@ def binan_1869():
     c.fill(c.rect(0, 168, 176, 171), stone, 2)
     # moonlight on the open street
     c.dither_adjust(rm & c.ell(140, 176, 420, 240), 0.35)
+    if people == 'arrival':
+        return stage(c, [(fig('paciano', g), 104, 204, False), (jose_boy(g, barefoot=True), 140, 206, False)])
     return stage(c, [(cousin(g), 206, 208, False), (jose_boy(g, barefoot=True), 240, 208, False)])
 
 
@@ -473,6 +477,7 @@ def chapel_1896():
 SCENES = {
     'pasig_1868': pasig_1868,
     'binan_1869': binan_1869,
+    'binan_arrival_1869': lambda: binan_1869('arrival'),
     'laguna_1870': laguna_1870,
     'manilabay_1882': manilabay_1882,
     'railway_1892': railway_1892,

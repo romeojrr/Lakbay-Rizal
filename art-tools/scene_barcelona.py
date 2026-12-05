@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_blocks, tex_cobbles
 from common import W, H, grade_fn, sky, canopy, trunk, shadow
 from kit2 import place, euro_window
 import chars
+from cast import fig
 
 
 def facade(c, x0, x1, y_top, col, frame, glass, shut, iron, floors=5, seed=0):
@@ -92,7 +93,7 @@ def build():
     shadow(c, 148, 203, 180, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(hat='bowler', hat_col='#2A2228', coat_col='#3A3E4E', vest_col='#4A4A58', trousers='#4A4650', grade=g)
-    gent = chars.man(skin='fair', hair='#4A3A30', coat='frock', coat_col='#5A4A3A', trousers='#7A6E5E', hat='straw', hat_col='#D8C08A', holding='cane', grade=g)
+    gent = fig('gentleman', g)
     anchors = {'rizal': place(img, rz, 112, flip=True), 'gentleman': place(img, gent, 148)}
     return img.convert('RGB'), anchors
 

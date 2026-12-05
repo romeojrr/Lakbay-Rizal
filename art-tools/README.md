@@ -38,6 +38,9 @@ Each writes `out/scene_<name>.png` (ship it as `assets/scenes/story_<name>.png`)
 ```
 Each writes `out/scene_<name>.png` (ship this) and `out/prev_<name>.png` (3× preview to look at). The v2.1 scripts also print each speaker's anchor (`{'rizal': {'x': 43.5, 'y': 58}}`); copy it into the stop's `scene.speakerAnchors`. Shipped file names are listed in SRS §7.8 (for example `scene_binan.py` → `assets/scenes/binan_1869.png`).
 
+### The cast (2026-12-05)
+`cast.py` is the one table of every person: their scene figure (`fig('viola', g)` in the scene scripts) and their close-up (portraits.py spec). Change a person there, never inline in a scene. `python cast.py` checks that no two people look alike, then draws every close-up to `assets/portraits/`; `python cast.py --sheet` also writes `out/cast_sheet.png` (figure beside close-up). After a cast change, `python rebuild_all.py` redraws every scene and story picture and splits the living scenes again. People added to a scene after its picture (Paciano in Biñan) are drawn by `stage_cast.py`.
+
 ### Living scenes (v2.5)
 `python3 export_stage.py` (or `python3 export_stage.py ust-1877` for one stop) splits each stop's scene into a background plate and its people. It runs the scene script twice, once as usual and once with the people and their feet shadows left out. Then it checks that plate + people gives back the shipped picture pixel for pixel (except under those shadows), and that each figure draws again exactly from its `chars.*` call. Only then does it write:
 - `out/stage/<scene>_plate.png` (ship to `assets/scenes/`);

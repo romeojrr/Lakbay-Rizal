@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_planks_h, tex_planks_v
 from common import W, H, grade_fn, capiz_window, lamp_glow, shadow
 from kit2 import place, table, chair
 import chars
+from cast import fig
 
 
 def build():
@@ -66,10 +67,10 @@ def build():
     for x0 in (64, 108, 172, 252, 296):
         shadow(c, x0, 203, x0 + 32, 209, -1)
     img = c.render().convert('RGBA')
-    m1 = chars.man(skin='morena2', hair='#1E1A22', coat='shirt', shirt='#EAE2CE', trousers='#3A3A44', mustache=True, grade=g)
-    m2 = chars.man(skin='brown', hair='#1E1A22', coat_col='#3A3430', vest_col='#4A4038', trousers='#3A3430', mustache=False, grade=g)
-    m3 = chars.man(skin='tan', hair='#241C1A', coat='shirt', shirt='#DCD2BC', trousers='#4A4440', mustache=True, grade=g)
-    m4 = chars.man(skin='morena2', hair='#1E1A22', coat_col='#2E3346', trousers='#3A3A44', mustache=True, grade=g)
+    m1 = fig('liga-1', g)
+    m2 = fig('liga-2', g)
+    m3 = fig('member', g)
+    m4 = fig('liga-4', g)
     rz = chars.man(coat_col='#22242E', holding='sheet', grade=g)
     place(img, m1, 64, flip=True)
     place(img, m2, 108, flip=True)

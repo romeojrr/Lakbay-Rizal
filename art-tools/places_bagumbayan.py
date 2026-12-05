@@ -13,6 +13,7 @@ Run: python places_bagumbayan.py → out/scene_<name>.png, out/prev_<name>.png, 
 import numpy as np
 from PIL import Image
 import chars
+from cast import fig
 from artkit import Canvas, hx, tex_noise, tex_blocks
 from common import W, H, grade_fn, sky, cloud, ridge, canopy, palm
 from kit2 import water
@@ -23,8 +24,7 @@ GREY = ['#7A808A', '#8E949C', '#A2A8AE', '#B6BABE', '#C8CACC', '#D8DADA', '#E8E8
 
 
 def luis_taviel(g):  # Lt. Luis Taviel de Andrade, his defender: a dark uniform and cap
-    return chars.man(skin='fair', hair='#2A2420', coat='sack', coat_col='#2A3042', vest_col='#2A3042',
-                     trousers='#2A3042', tie='none', hat='cap', hat_col='#2A3042', grade=g)
+    return fig('luis-taviel', g)
 
 
 def walk_1896():

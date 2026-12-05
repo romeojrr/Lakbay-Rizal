@@ -22,6 +22,7 @@ from kit2 import table, chair, bookshelf, paper_stack, water
 from places_kit import room, contact
 from places_cast import *
 import chars
+from cast import fig
 
 CLOUD = ['#8FA8C0', '#AFC3D4', '#CCDAE4', '#E2EAEF', '#F1F4F5', '#FAFBFA', '#FFFFFF']
 GREY_CLOUD = ['#7A808A', '#8E949C', '#A2A8AE', '#B6BABE', '#C8CACC', '#D8DADA', '#E8E8E8']
@@ -73,8 +74,8 @@ def ateneo_class_1872():
         c.solid(c.rect(150 + k * 6, y, 384, y + 4), wood, 4, hl=1, sh=1)
         for lx in range(160 + k * 6, W, 60):
             c.fill(c.rect(lx, y + 4, lx + 2, y + 16), wood, 2)
-    pa = chars.child(scale='boy', skin='brown', shirt='#F0EADC', shorts='#2E3446', barefoot=False, grade=g)
-    pb = chars.child(scale='boy', skin='fair', shirt='#F0EADC', shorts='#2E3446', barefoot=False, grade=g)
+    pa = fig('ateneo-1', g)
+    pb = fig('ateneo-2', g)
     return stage(c, [(jesuit(g), 112, 206, False), (pa, 196, 208, False), (jose_boy(g, books=True), 232, 208, False),
                      (pb, 268, 208, False)])
 

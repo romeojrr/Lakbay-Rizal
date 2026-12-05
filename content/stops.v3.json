@@ -128,7 +128,7 @@
   },
   "guevarra": {
    "name": "José Guevarra",
-   "sprite": "/assets/scenes/actors/binan-1869_extra-2.png",
+   "sprite": "/assets/scenes/actors/binan-1869_guevarra.png",
    "portrait": "/assets/portraits/guevarra.png"
   },
   "cousin": {
@@ -900,13 +900,49 @@
      "night": {
       "image": "/assets/scenes/story_binan_1869.png",
       "label": "Biñan by moonlight",
-      "alt": "José walks Biñan's moonlit street with a cousin on his first night: a bahay na bato with one lit capiz window, nipa houses and a mango tree"
+      "alt": "José walks Biñan's moonlit street with a cousin on his first night: a bahay na bato with one lit capiz window, nipa houses and a mango tree",
+      "speakerAnchors": {
+       "cousin": {
+        "x": 57.5,
+        "y": 65
+       },
+       "jose-boy": {
+        "x": 66.5,
+        "y": 65
+       }
+      }
      },
      "lake": {
       "image": "/assets/scenes/story_laguna_1870.png",
       "label": "Laguna de Bay",
       "alt": "José at the steamer's rail beside Arturo Camps, his father's friend, as Calamba's shore and Mount Makiling come into view across Laguna de Bay, a boat rowing out to meet them",
-      "year": 1870
+      "year": 1870,
+      "speakerAnchors": {
+       "camps": {
+        "x": 35.5,
+        "y": 59
+       },
+       "jose-boy": {
+        "x": 45.5,
+        "y": 66
+       }
+      }
+     },
+     "arrival": {
+      "image": "/assets/scenes/story_binan_arrival_1869.png",
+      "label": "Biñan, at nightfall",
+      "year": 1869,
+      "alt": "José and his brother Paciano reach their aunt's stone house in Biñan at nightfall, a lamp lit behind one capiz window, nipa houses and a mango tree across the moonlit street",
+      "speakerAnchors": {
+       "paciano": {
+        "x": 31.5,
+        "y": 56
+       },
+       "jose-boy": {
+        "x": 40.5,
+        "y": 64
+       }
+      }
      }
     },
     "stage": {
@@ -928,7 +964,7 @@
        "face": "right"
       },
       "guevarra": {
-       "sprite": "/assets/scenes/actors/binan-1869_extra-2.png",
+       "sprite": "/assets/scenes/actors/binan-1869_guevarra.png",
        "size": [
         30,
         64
@@ -937,8 +973,8 @@
        "y": 97.22,
        "faces": "left",
        "walk": [
-        "/assets/scenes/actors/binan-1869_extra-2_walk1.png",
-        "/assets/scenes/actors/binan-1869_extra-2_walk2.png"
+        "/assets/scenes/actors/binan-1869_guevarra_walk1.png",
+        "/assets/scenes/actors/binan-1869_guevarra_walk2.png"
        ]
       },
       "jose-boy": {
@@ -1230,7 +1266,7 @@
      ],
      "narrationScenes": [
       null,
-      "night",
+      "arrival",
       "night"
      ],
      "lines": [
@@ -1239,7 +1275,7 @@
        "text": "This is our aunt's house. You will live here, and tomorrow I will take you to your teacher.",
        "mood": "neutral",
        "onScene": false,
-       "place": "night",
+       "place": "arrival",
        "after": 1
       },
       {
@@ -1247,16 +1283,24 @@
        "text": "I did not cry when we left, Paciano. Not once.",
        "mood": "serious",
        "onScene": false,
-       "place": "night",
+       "place": "arrival",
        "after": 1
       },
       {
        "speaker": "cousin",
-       "text": "Come, José. I will show you the town before you sleep.",
+       "text": "Biñan is bigger than Calamba, José. Come, I will show you the town.",
        "mood": "happy",
        "onScene": false,
        "place": "night",
-       "after": 1
+       "after": 2
+      },
+      {
+       "speaker": "jose-boy",
+       "text": "It is big. But it is not very cheerful.",
+       "mood": "thinking",
+       "onScene": false,
+       "place": "night",
+       "after": 2
       }
      ]
     },
@@ -1463,7 +1507,7 @@
      }
     }
    ],
-   "wordCount": 780,
+   "wordCount": 791,
    "contentVersion": 3
   },
   {
@@ -2322,12 +2366,24 @@
      "bay": {
       "image": "/assets/scenes/story_manilabay_1882.png",
       "label": "Manila Bay",
-      "alt": "Rizal at the rail of the steamer in Manila Bay before dawn, the low city and its church towers dark against the first light"
+      "alt": "Rizal at the rail of the steamer in Manila Bay before dawn, the low city and its church towers dark against the first light",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 64.5,
+        "y": 59
+       }
+      }
      },
      "suez": {
       "image": "/assets/scenes/story_suez_1882.png",
       "label": "Suez Canal",
-      "alt": "Rizal at the ship's rail with his sketchbook as it passes through the Suez Canal, between sand banks, palms and a white house at a canal station"
+      "alt": "Rizal at the ship's rail with his sketchbook as it passes through the Suez Canal, between sand banks, palms and a white house at a canal station",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 53,
+        "y": 58
+       }
+      }
      },
      "chateau": {
       "image": "/assets/scenes/story_chateaudif_1882.png",
@@ -2748,7 +2804,21 @@
       "image": "/assets/scenes/story_madrid_banquet_1884.png",
       "year": 1884,
       "label": "The banquet for Luna and Hidalgo",
-      "alt": "Rizal, a page in his hand, gives the main speech at the banquet for the painters Juan Luna and Félix Resurrección Hidalgo, in a red dining room with gilt mirrors, a chandelier and a long table laid with glasses and candelabra"
+      "alt": "Rizal, a page in his hand, gives the main speech at the banquet for the painters Juan Luna and Félix Resurrección Hidalgo, in a red dining room with gilt mirrors, a chandelier and a long table laid with glasses and candelabra",
+      "speakerAnchors": {
+       "luna": {
+        "x": 35.5,
+        "y": 59
+       },
+       "rizal": {
+        "x": 50.5,
+        "y": 60
+       },
+       "hidalgo": {
+        "x": 65,
+        "y": 59
+       }
+      }
      }
     },
     "stage": {
@@ -3152,7 +3222,17 @@
      "studio": {
       "image": "/assets/scenes/story_lunastudio_1885.png",
       "label": "Juan Luna's studio",
-      "alt": "Juan Luna stands by his great canvas while Rizal poses for him on the model's platform, in Luna's Paris studio with its slanted north window and fencing foils and masks on the wall"
+      "alt": "Juan Luna stands by his great canvas while Rizal poses for him on the model's platform, in Luna's Paris studio with its slanted north window and fencing foils and masks on the wall",
+      "speakerAnchors": {
+       "luna": {
+        "x": 5.5,
+        "y": 58
+       },
+       "rizal": {
+        "x": 55,
+        "y": 47
+       }
+      }
      }
     },
     "stage": {
@@ -4740,7 +4820,13 @@
       "image": "/assets/scenes/story_berlinroom_1886.png",
       "label": "His Berlin room",
       "alt": "Rizal in shirtsleeves with a page of his manuscript in his cheap Berlin room in winter: a tall tiled stove, a small table with piles of manuscript, an inkwell and a candle stub, a narrow iron bed, and snow on the roofs outside",
-      "year": null
+      "year": null,
+      "speakerAnchors": {
+       "rizal": {
+        "x": 60,
+        "y": 56
+       }
+      }
      }
     },
     "stage": {
@@ -6434,7 +6520,13 @@
      "bay": {
       "image": "/assets/scenes/story_sfbay_1888.png",
       "label": "San Francisco Bay",
-      "alt": "Rizal at the rail of the Belgic, held at anchor in San Francisco Bay: the city's hills covered with low wooden houses and church spires, wharves, sailing ships and fog"
+      "alt": "Rizal at the rail of the Belgic, held at anchor in San Francisco Bay: the city's hills covered with low wooden houses and church spires, wharves, sailing ships and fog",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 19,
+        "y": 61
+       }
+      }
      },
      "falls": {
       "image": "/assets/scenes/story_niagara_1888.png",
@@ -7577,7 +7669,13 @@
       "image": "/assets/scenes/madrid_1882.png",
       "year": 1890,
       "label": "Madrid",
-      "alt": "Rizal outside the Universidad Central on Calle San Bernardo at dusk"
+      "alt": "Rizal outside the Universidad Central on Calle San Bernardo at dusk",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 52,
+        "y": 58
+       }
+      }
      }
     },
     "stage": {
@@ -9138,12 +9236,24 @@
      "railway": {
       "image": "/assets/scenes/story_railway_1892.png",
       "label": "The railway north",
-      "alt": "Rizal on a station platform as a small steam engine and three wooden coaches stand on the new railway through the rice fields of Central Luzon, with Mount Arayat beyond"
+      "alt": "Rizal on a station platform as a small steam engine and three wooden coaches stand on the new railway through the rice fields of Central Luzon, with Mount Arayat beyond",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 82.5,
+        "y": 59
+       }
+      }
      },
      "palace": {
       "image": "/assets/scenes/malacanang_1887.png",
       "label": "Malacañang Palace",
-      "alt": "Rizal in front of Malacañang Palace, the Governor-General's residence on the bank of the Pasig River: a long two-storey house with a stone arcade below, capiz windows above, a tiled roof and the Spanish flag"
+      "alt": "Rizal in front of Malacañang Palace, the Governor-General's residence on the bank of the Pasig River: a long two-storey house with a stone arcade below, capiz windows above, a tiled roof and the Spanish flag",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 30,
+        "y": 40
+       }
+      }
      }
     },
     "stage": {
@@ -9934,10 +10044,9 @@
      "lines": [
       {
        "speaker": "rizal-dapitan",
-       "text": "Twenty thousand pesos! Carnicero, put away the band.",
+       "text": "Twenty thousand pesos! Second prize, Carnicero!",
        "mood": "surprised",
-       "onScene": true,
-       "place": "steamer"
+       "onScene": true
       }
      ],
      "fact": {
@@ -10026,7 +10135,7 @@
      }
     }
    ],
-   "wordCount": 663,
+   "wordCount": 661,
    "contentVersion": 3
   },
   {
@@ -10064,7 +10173,13 @@
      "chapel": {
       "image": "/assets/scenes/story_chapel_1896.png",
       "label": "The prison chapel",
-      "alt": "Rizal in the chapel of Fort Santiago on his last night: a stone room lit by two candles on the altar under a crucifix, a barred window on the night, and a small table with papers and a little cooking stove"
+      "alt": "Rizal in the chapel of Fort Santiago on his last night: a stone room lit by two candles on the altar under a crucifix, a barred window on the night, and a small table with papers and a little cooking stove",
+      "speakerAnchors": {
+       "rizal": {
+        "x": 68,
+        "y": 57
+       }
+      }
      }
     },
     "stage": {

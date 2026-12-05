@@ -7,6 +7,7 @@ from PIL import Image
 from artkit import Canvas, tex_noise, tex_planks_v, tex_planks_h, tex_bricks, hx
 from common import W, H, grade_fn, lamp_glow, shadow
 import chars
+from cast import fig
 
 
 def ring(c, cx, cy, r0, r1):
@@ -157,8 +158,8 @@ def build():
     shadow(c, 226, 198, 254, 203, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(holding='sheet', grade=g)
-    vi = chars.man(skin='viola', hair='#241C1A', coat_col='#5E4632', vest_col='#8A6A44', trousers='#4A3A30', hat='bowler', hat_col='#2E2420', tie='red', holding='envelope', grade=g).transpose(Image.FLIP_LEFT_RIGHT)
-    pm = chars.man(skin='pale', hair='#5A4030', coat='shirt', shirt='#E4DCCB', trousers='#3E3A40', apron='#C9BC9C', hat='cap', hat_col='#3A3A44', grade=g)
+    vi = fig('viola', g, holding='envelope').transpose(Image.FLIP_LEFT_RIGHT)
+    pm = fig('pressman', g)
     img.alpha_composite(pm, (224, 201 - 75))
     img.alpha_composite(rz, (86, 207 - 75))
     img.alpha_composite(vi, (124, 207 - 75))

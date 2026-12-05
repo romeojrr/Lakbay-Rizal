@@ -7,6 +7,7 @@ from PIL import Image
 from artkit import Canvas, tex_noise, tex_planks_v, tex_thatch, hx
 from common import W, H, grade_fn, cloud, ridge, canopy, palm, shadow, lamp_glow
 import chars
+from cast import fig
 
 
 def stilts(c, x0, x1, y0, y1, rid, step=12):
@@ -146,9 +147,9 @@ def build():
 
     img = c.render().convert('RGBA')
     rz = chars.man(coat='shirt', shirt='#EEE8DA', trousers='#CFC4AE', hat='straw', hat_col='#D8B878', holding='book', grade=g).transpose(Image.FLIP_LEFT_RIGHT)
-    b1 = chars.child(scale='boy', skin='brown', shirt='#E8DCC2', shorts='#6A5A4A', grade=g)
-    b2 = chars.child(scale='boy', skin='rizal', shirt='#DCE4E8', shorts='#4A4A5A', grade=g)
-    b3 = chars.child(scale='boy', skin='fair', shirt='#E6D2B0', shorts='#5A4A3A', grade=g, holding='books')
+    b1 = fig('dapitan-1', g)
+    b2 = fig('pupil', g)
+    b3 = fig('dapitan-3', g)
     img.alpha_composite(rz, (104, 207 - 75))
     img.alpha_composite(b1, (160, 207 - 60))
     img.alpha_composite(b2, (186, 207 - 60))

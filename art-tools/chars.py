@@ -22,12 +22,16 @@ def skin_ramp(c, skin):
     return c.R('skin', colors=[hx(h) for h in SKIN_RAMPS[key]])
 
 
-def _face(c, sk, hr, x, y, mustache=False, female=False, beard=False):
-    """features for a 3/4 face looking toward viewer-left. (x,y) = left eye position"""
+def _face(c, sk, hr, x, y, mustache=False, female=False, beard=False, brows='normal'):
+    """features for a 3/4 face looking toward viewer-left. (x,y) = left eye position.
+    mustache: True, False or 'handlebar'; beard: False, True ('full'), 'goatee', 'chin' (a fringe
+    along the jaw, no moustache) or 'short'; brows: 'normal' or 'thick'."""
     eye = c.R('eye', colors=[(24, 18, 30)] * 3 + [(60, 46, 50)] * 4)
     # brows
     c.fill(c.rect(x - 1, y - 2, x + 1, y - 2), hr, 1 if not female else 2)
     c.fill(c.rect(x + 4, y - 2, x + 6, y - 2), hr, 1 if not female else 2)
+    if brows == 'thick':
+        c.fill(c.rect(x - 1, y - 3, x + 1, y - 3) | c.rect(x + 4, y - 3, x + 6, y - 3), hr, 1)
     # eyes (2px tall, glint on near eye)
     c.fill(c.rect(x, y, x, y + 1), eye, 0)
     c.fill(c.rect(x + 5, y, x + 5, y + 1), eye, 0)
@@ -37,14 +41,25 @@ def _face(c, sk, hr, x, y, mustache=False, female=False, beard=False):
     c.fill(c.rect(x + 3, y + 2, x + 3, y + 3), sk, 1)
     c.fill(c.rect(x + 2, y + 3, x + 2, y + 3), sk, 3)
     # mouth
-    if mustache:
+    if mustache == 'handlebar':
+        c.fill(c.rect(x - 1, y + 5, x + 6, y + 5), hr, 1)
+        c.fill(c.rect(x - 2, y + 4, x - 2, y + 4) | c.rect(x + 7, y + 4, x + 7, y + 4), hr, 2)
+        c.fill(c.rect(x + 1, y + 6, x + 4, y + 6), sk, 2)
+    elif mustache:
         c.fill(c.rect(x, y + 5, x + 1, y + 5) | c.rect(x + 3, y + 5, x + 5, y + 5), hr, 2)
         c.fill(c.rect(x + 2, y + 5, x + 2, y + 5), hr, 1)
         c.fill(c.rect(x + 1, y + 6, x + 4, y + 6), sk, 2)
     else:
         lip = c.R('lip', '#A8564E') if female else sk
         c.fill(c.rect(x + 1, y + 5, x + 4, y + 5), lip, 2 if female else 1)
-    if beard:
+    if beard == 'goatee':
+        c.fill(c.rect(x + 1, y + 6, x + 3, y + 8), hr, 2)
+    elif beard == 'chin':
+        c.fill(c.rect(x - 1, y + 7, x + 5, y + 8) | c.rect(x - 2, y + 3, x - 2, y + 6) | c.rect(x + 6, y + 3, x + 6, y + 6), hr, 2)
+    elif beard == 'short':
+        c.fill(c.rect(x - 1, y + 6, x + 5, y + 7), hr, 3)
+        c.fill(c.rect(x, y + 8, x + 4, y + 8), hr, 2)
+    elif beard:
         c.fill(c.rect(x - 1, y + 6, x + 5, y + 8), hr, 2)
     # cheekbone catch-light on the lit side
     c.fill(c.rect(x - 1, y + 2, x - 1, y + 3), sk, 4)
@@ -53,8 +68,10 @@ def _face(c, sk, hr, x, y, mustache=False, female=False, beard=False):
 def man(skin='rizal', hair='#1E1A22', hair_style='side', mustache=True, coat='sack', coat_col='#2E3346',
         vest_col='#3B3E50', trousers='#3A3A44', shirt='#ECE6D8', tie='bow', hat=None, hat_col='#2A2228',
         apron=None, holding=None, shoes='#241C1C', beard=False, grade=None, cassock=False, cape=None, glasses=False,
-        stride=0):
-    """v2.5: stride 1 / 2 = the two walking frames (one leg forward, then the legs passing)."""
+        stride=0, sideburns=False, brows='normal'):
+    """v2.5: stride 1 / 2 = the two walking frames (one leg forward, then the legs passing).
+    Cast (2026-11-28): hair_style 'side', 'cropped', 'wavy', 'parted', 'slick', 'curly', 'receding'
+    or 'bald'; hat 'bowler', 'top', 'straw', 'boater', 'clergy', 'salakot' or 'cap'."""
     W, H, oy = 34, 78, 8
     c = Canvas(W, H, grade=grade)
     y = lambda v: v + oy
@@ -219,7 +236,34 @@ def man(skin='rizal', hair='#1E1A22', hair_style='side', mustache=True, coat='sa
     elif hair_style == 'cropped':
         hm = c.ell(10, y(1), 22, y(9)) & ~c.poly([(12, y(6)), (20, y(5)), (21, y(12)), (11.5, y(12))])
         c.solid(hm, hr, 2, hl=1, sh=1)
-    _face(c, sk, hr, 13, y(9), mustache=mustache, beard=beard)
+    elif hair_style == 'parted':  # parted in the middle, flat on both sides
+        hm = (c.ell(10, y(1), 22, y(10)) & ~c.poly([(12, y(6)), (20, y(5)), (21, y(12)), (11.5, y(12))])) | c.rect(11, y(5), 12, y(9))
+        c.solid(hm, hr, 2, hl=1, sh=1)
+        c.fill(c.rect(15, y(1), 15, y(3)), sk, 4)
+        c.fill(c.line([(12, y(3)), (14, y(2))]) | c.line([(17, y(2)), (20, y(4))]), hr, 4)
+    elif hair_style == 'slick':  # combed straight back, shiny
+        hm = c.ell(10, y(2), 22, y(9)) & ~c.poly([(12, y(6)), (20, y(5)), (21, y(12)), (11.5, y(12))])
+        hm |= c.rect(18, y(4), 21, y(8))
+        c.solid(hm, hr, 2, hl=1, sh=1)
+        c.fill(c.line([(12, y(4)), (19, y(3))]), hr, 5)
+    elif hair_style == 'curly':
+        hm = c.ell(9, y(0), 23, y(10)) & ~c.poly([(12, y(7)), (19.5, y(6)), (21, y(13)), (11.5, y(13))])
+        for xx in (10, 13, 16, 19):
+            hm |= c.ell(xx, y(-1), xx + 3, y(2))
+        c.solid(hm, hr, 2, hl=1, sh=1)
+        for xx in (11, 14, 17, 20):
+            c.fill(c.rect(xx, y(0), xx, y(0)), hr, 4)
+    elif hair_style == 'receding':  # a high forehead, hair from the crown back
+        hm = c.ell(10, y(1), 22, y(9)) & ~c.poly([(12, y(6)), (20, y(5)), (21, y(12)), (11.5, y(12))])
+        hm &= ~c.ell(10, y(3), 18, y(7))
+        c.solid(hm, hr, 2, hl=1, sh=1)
+    elif hair_style == 'bald':  # bald on top, a fringe round the sides
+        hm = c.rect(19, y(4), 21, y(9)) | c.rect(11, y(6), 12, y(9))
+        c.solid(hm, hr, 2, hl=1, sh=1)
+        c.fill(c.rect(13, y(2), 15, y(2)), sk, 5)
+    if sideburns:
+        c.fill(c.rect(18, y(8), 19, y(12)), hr, 2)
+    _face(c, sk, hr, 13, y(9), mustache=mustache, beard=beard, brows=brows)
     if glasses:
         gl = c.R('glasses', '#C9B07A')
         c.fill(c.rect(12, y(8), 14, y(8)) | c.rect(17, y(8), 19, y(8)) | c.rect(12, y(11), 14, y(11)) | c.rect(17, y(11), 19, y(11)), gl, 3)
@@ -242,6 +286,11 @@ def man(skin='rizal', hair='#1E1A22', hair_style='side', mustache=True, coat='sa
             c.fill(c.rect(10, y(4), 22, y(4)), c.R('band', '#5A3A2A'), 2)
             for xx in range(5, 28, 3):
                 c.fill(c.rect(xx, y(7), xx, y(7)), ht, 2)
+        elif hat == 'boater':  # a flat straw boater with a dark band
+            c.solid(c.ell(6, y(4), 26, y(7)), ht, 4, hl=1, sh=1)
+            c.solid(c.rect(11, y(0), 21, y(5)), ht, 4, hl=1, sh=1)
+            c.fill(c.rect(11, y(3), 21, y(4)), c.R('band', '#2A2A3A'), 1)
+            c.fill(c.rect(11, y(0), 21, y(0)), ht, 5)
         elif hat == 'clergy':
             c.solid(c.ell(2, y(4), 30, y(9)), ht, 2, hl=1, sh=1)
             c.solid(c.ell(10, y(-1), 22, y(6)), ht, 2, hl=1, sh=1)
@@ -368,7 +417,7 @@ def woman(skin='teodora', hair='#1C1820', dress='filipina', saya='#7A2E3A', tapi
 
 
 def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade=None, barefoot=True, scale='small', holding=None,
-          stride=0, back=False):
+          stride=0, back=False, hair_style='child', shirt_style='plain'):
     """scale 'small' ~ 3-4 years old; 'boy' ~ 10-12 years old.
     v2.5 (scale 'small' only): stride 1 / 2 = the two walking frames (legs apart, legs passing);
     back=True = seen from behind (the head all hair, no face), for a child turning away."""
@@ -450,8 +499,14 @@ def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade
         c.solid(c.poly([(15, y(36)), (20, y(36)), (20, y(44)), (15, y(44))]), so, 2)
         c.solid(c.rect(10, y(44), 13, y(54)), sk, 3, hl=1); c.solid(c.rect(16, y(44), 19, y(54)), sk, 2)
         c.fill(c.rect(8, y(54), 13, y(55)), sk, 2); c.fill(c.rect(16, y(54), 20, y(55)), sk, 1)
-    c.solid(c.poly([(8, y(19)), (11, y(17)), (18, y(17)), (21, y(19)), (21, y(37)), (8, y(37))]), sh, 4, hl=1, sh=1)
+    torso = c.poly([(8, y(19)), (11, y(17)), (18, y(17)), (21, y(19)), (21, y(37)), (8, y(37))])
+    c.solid(torso, sh, 4, hl=1, sh=1)
     c.fill(c.line([(14.5, y(18)), (14.5, y(36))]), sh, 3)
+    if shirt_style == 'striped':  # thin darker stripes across the shirt
+        c.fill(torso & ((c.yy - oy) % 3 == 0) & (c.yy > y(18)), sh, 2)
+    elif shirt_style == 'vest':  # a dark open vest over the shirt
+        vs = c.R('vest', '#3A3430')
+        c.solid(torso & ~c.poly([(12, y(17)), (17, y(17)), (16, y(37)), (13, y(37))]), vs, 3, hl=1, sh=1)
     c.solid(c.poly([(5, y(19)), (9, y(18)), (9, y(32)), (5, y(32))]), sh, 5)
     c.solid(c.poly([(20, y(18)), (24, y(19)), (24, y(32)), (20, y(32))]), sh, 3)
     c.solid(c.ell(5, y(31), 9, y(35)), sk, 3); c.solid(c.ell(20, y(31), 24, y(35)), sk, 2)
@@ -459,9 +514,24 @@ def child(skin='rizal', hair='#1E1A22', shirt='#F0EADC', shorts='#5A5068', grade
     head = c.ell(8, y(1), 20, y(14)) | c.poly([(9, y(10)), (19, y(10)), (17, y(15)), (14, y(16)), (10, y(14))])
     c.solid(head, sk, 3, hl=1, sh=1, sh2=1)
     c.solid(c.ell(18, y(6), 21, y(10)), sk, 2, hl=0)
-    hm = (c.ell(7, y(0), 21, y(10)) & ~c.poly([(9, y(6)), (18.5, y(5)), (20, y(12)), (9, y(12))])) | c.rect(8, y(5), 9, y(9))
+    # Cast (2026-11-28): hair_style 'child', 'cropped', 'parted', 'spiky', 'fringe' or 'long'.
+    face_cut = c.poly([(9, y(6)), (18.5, y(5)), (20, y(12)), (9, y(12))])
+    if hair_style == 'cropped':
+        hm = c.ell(8, y(1), 20, y(8)) & ~face_cut
+    elif hair_style == 'long':
+        hm = (c.ell(6, y(0), 22, y(11)) & ~face_cut) | c.rect(7, y(5), 9, y(12)) | c.rect(19, y(4), 21, y(11))
+    else:
+        hm = (c.ell(7, y(0), 21, y(10)) & ~face_cut) | c.rect(8, y(5), 9, y(9))
+    if hair_style == 'spiky':
+        for xx in (9, 12, 15, 18):
+            hm |= c.poly([(xx, y(1)), (xx + 1.5, y(-2)), (xx + 3, y(1))])
+    if hair_style == 'fringe':
+        hm |= c.rect(10, y(5), 17, y(5))
     c.solid(hm, hr, 2, hl=1, sh=1)
-    c.fill(c.line([(10, y(1)), (13, y(3))]), hr, 4)
+    if hair_style == 'parted':
+        c.fill(c.rect(13, y(0), 13, y(2)), sk, 4)
+    elif hair_style != 'cropped':
+        c.fill(c.line([(10, y(1)), (13, y(3))]), hr, 4)
     eye = c.R('eye', colors=[(24, 18, 30)] * 7)
     c.fill(c.rect(11, y(7), 11, y(8)) | c.rect(16, y(7), 16, y(8)), eye, 0)
     c.fill(c.rect(10, y(5), 12, y(5)) | c.rect(15, y(5), 17, y(5)), hr, 1)

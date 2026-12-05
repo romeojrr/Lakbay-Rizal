@@ -21,9 +21,7 @@ PORTRAITS = os.path.join(os.path.dirname(__file__), '..', 'assets', 'portraits')
 # moustache), so the close-up and the figure match.
 BINAN = grade_fn('#9FB0B8', 0.10, contrast=1.02)
 CAST = {
-    'binan-1869_paciano': (chars.man, dict(skin='rizal', hair='#1E1A22', hair_style='cropped', mustache=True,
-                                           coat='sack', coat_col='#2C2A30', vest_col='#3A3640', tie='none',
-                                           grade=BINAN)),
+    'binan-1869_paciano': (chars.man, {**__import__('cast').F['paciano'][1], 'grade': BINAN}),
 }
 
 # New speakers' close-ups (64 × 64, 4 × 6 frames), matching how their figures look.

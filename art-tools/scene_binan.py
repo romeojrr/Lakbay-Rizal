@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_thatch, BAYER
 from common import W, H, grade_fn, sky, shadow, canopy
 from kit2 import place, rain, table
 import chars
+from cast import fig
 
 
 def build():
@@ -115,11 +116,10 @@ def build():
     for x0, x1 in ((50, 90), (98, 128), (136, 164), (176, 204)):
         shadow(c, x0, 203, x1, 209, -1)
     img = c.render().convert('RGBA')
-    teacher = chars.man(skin='brown', hair='#4A4448', hair_style='cropped', mustache=False, coat='shirt', shirt='#D9CCA8',
-                        trousers='#3E3A3A', holding='cane', shoes='#3A2A22', grade=g)
-    pupil_a = chars.child(scale='boy', skin='brown', shirt='#E8DCC2', shorts='#6A5A4A', grade=g)
+    teacher = fig('justiniano', g)
+    pupil_a = fig('binan-pupil', g)
     jose = chars.child(scale='boy', barefoot=True, shirt='#F0EADC', shorts='#3A3E52', holding='books', grade=g)
-    pupil_b = chars.child(scale='boy', skin='morena2', shirt='#DCD2BC', shorts='#4E4A3E', grade=g)
+    pupil_b = fig('guevarra', g)  # José Guevarra, his fellow "class painter"
     anchors = {}
     anchors['justiniano'] = place(img, teacher, 52, flip=True)
     place(img, pupil_b, 100)

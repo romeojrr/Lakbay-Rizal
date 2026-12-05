@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_planks_h
 from common import W, H, grade_fn, lamp_glow, shadow
 from kit2 import place, euro_window, table, chair, oil_lamp
 import chars
+from cast import fig
 
 
 def build():
@@ -138,7 +139,7 @@ def build():
     shadow(c, 160, 203, 192, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#2A2E3C', grade=g)
-    dw = chars.man(skin='fair', hair='#9A9490', hair_style='cropped', coat='frock', coat_col='#1E1E26', trousers='#3A3A44', beard=True, glasses=True, grade=g)
+    dw = fig('de-wecker', g)
     anchors = {'rizal': place(img, rz, 126, flip=True), 'de-wecker': place(img, dw, 162)}
     return img.convert('RGB'), anchors
 

@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_tiles, tex_blocks
 from common import W, H, grade_fn, sky, cloud, palm, shadow
 from kit2 import place, water, euro_window
 import chars
+from cast import fig
 
 
 def build():
@@ -78,7 +79,7 @@ def build():
         shadow(c, x0, 203, x1, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#3A3E4E', vest_col='#C8BCA0', trousers='#5A5650', grade=g)
-    ne = chars.woman(skin='fair', dress='euro', bodice='#5A6A8A', hair='#3A2A22', hat_col='#E8E0D0', grade=g)
+    ne = fig('nellie', g)
     anchors = {'rizal': place(img, rz, 128, flip=True), 'nellie': place(img, ne, 166)}
     return img.convert('RGB'), anchors
 

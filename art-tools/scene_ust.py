@@ -8,6 +8,7 @@ from artkit import Canvas, tex_noise, tex_blocks, tex_tiles, tex_cobbles
 from common import W, H, grade_fn, sky, cloud, canopy, trunk, shadow
 from kit2 import place
 import chars
+from cast import fig
 
 
 def arcade(c, y0, y1, x0, x1, span, stone, dark, pier=8, arch_h=None):
@@ -108,7 +109,7 @@ def build():
         shadow(c, x0, 203, x1, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(mustache=False, coat='sack', coat_col='#2A2E3C', vest_col='#3A3E4E', holding='sheet', grade=g)
-    dom = chars.man(skin='fair', hair='#3A3030', hair_style='cropped', cassock=True, coat_col='#ECE6D8', cape='#1E1C22', mustache=False, grade=g)
+    dom = fig('dominican', g)
     anchors = {'rizal': place(img, rz, 150, flip=True), 'dominican': place(img, dom, 198)}
     return img.convert('RGB'), anchors
 

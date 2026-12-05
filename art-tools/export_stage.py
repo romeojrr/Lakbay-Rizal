@@ -205,7 +205,9 @@ def export(stop, stops_json):
             actor['face'] = 'right'
         actors[speaker] = actor
         files[speaker] = frames
-    missing = [sid for sid in anchors if sid not in used]
+    # People added on the stage later (stage_cast.py, e.g. Paciano in Biñan) are not in the picture.
+    added = set((stop_data['scene'].get('stage') or {}).get('actors', {})) - set(f'extra-{i + 1}' for i in range(len(people)))
+    missing = [sid for sid in anchors if sid not in used and sid not in added]
     if missing:
         raise SystemExit(f'{stop}: no figure found for speaker(s) {missing}')
 

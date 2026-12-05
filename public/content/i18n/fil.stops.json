@@ -139,7 +139,8 @@
           "lines": [
             "Ito ang bahay ng ating tiyahin. Dito ka titira, at bukas ihahatid kita sa iyong guro.",
             "Hindi ako umiyak nang umalis tayo, Paciano. Kahit minsan.",
-            "Halika, José. Ililibot kita sa bayan bago ka matulog."
+            "Mas malaki ang Biñan kaysa Calamba, José. Halika, ililibot kita sa bayan.",
+            "Malaki nga. Pero hindi gaanong masaya."
           ]
         },
         {
@@ -259,6 +260,10 @@
           "lake": {
             "label": "Lawa ng Laguna",
             "alt": "Si José sa rehas ng bapor katabi ni Arturo Camps, kaibigan ng kaniyang ama, habang natatanaw ang pampang ng Calamba at ang Bundok Makiling sa kabila ng Lawa ng Laguna, at may bangkang sumasalubong sa kanila"
+          },
+          "arrival": {
+            "label": "Biñan, pagsapit ng dilim",
+            "alt": "Dumating si José at ang kapatid niyang si Paciano sa bahay na bato ng kanilang tiyahin sa Biñan pagsapit ng dilim, may ilaw sa likod ng isang bintanang kapis, at mga bahay-nipa at punong mangga sa kabila ng kalyeng naliliwanagan ng buwan"
           }
         }
       },
@@ -2826,7 +2831,7 @@
             "Noong Setyembre 1892, dumating ang bapor-koreo na may mga bandilang nakawagayway, at nagmadali si Carnicero sa dalampasigan kasama ang isang banda, inaakalang may mahalagang opisyal na dumating. Sa halip, balita ang dala ng bapor: nanalo ng ikalawang gantimpala, dalawampung libong piso, ang isang tiket ng loterya na binili ni Rizal kasama si Carnicero at isang Espanyol na nakatira sa malapit. Mga anim na libo ang bahagi ni Rizal.",
             "Ipinadala niya ang bahagi sa kaniyang ama at bahagi sa kaibigan niyang si Basa sa Hong Kong, at ginamit ang natitira upang bumili ng lupa sa Talisay, isang maliit na look mga isang kilometro mula sa bayan. Doon siya nagtayo ng maliit na pamayanan ng mga bahay na kawayan, kahoy at nipa: isa para sa kaniya, isa para sa kaniyang mga mag-aaral, isang klinika at iba pa. Nagtanim siya ng abaka, niyog, punong-prutas, kakaw at kape, nagdala ng mga modernong kagamitan sa pagsasaka, at nakipagnegosyo sa mga lokal na mangangalakal sa pangingisda at abaka."
           ],
-          "lines": ["Dalawampung libong piso! Carnicero, itabi mo na ang banda."],
+          "lines": ["Dalawampung libong piso! Ikalawang gantimpala, Carnicero!"],
           "fact": "Inilarawan ni Carnicero ang balita tungkol sa loterya sa isang opisyal na ulat sa Gobernador-Heneral."
         },
         {

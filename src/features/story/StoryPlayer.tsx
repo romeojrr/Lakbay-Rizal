@@ -8,7 +8,7 @@ import { useReducedMotion } from '../../lib/useReducedMotion';
 import { useUi } from '../../store/ui';
 import { asset } from '../../lib/asset';
 import SpeechBubble from './SpeechBubble';
-import { bubblePlace, headOf, stageAt, walkMs } from './stage';
+import { bubblePlace, headOf, placeBubble, stageAt, walkMs } from './stage';
 import { buildSteps, placeOf, stepText, types } from './steps';
 import StoryControls from './StoryControls';
 import StoryPanel from './StoryPanel';
@@ -113,7 +113,12 @@ export default function StoryPlayer(props: StoryPlayerProps) {
   const speakerActor = line?.onScene && stage ? stage.actors[line.speaker] : undefined;
   const speakerState = line && stageState ? stageState[line.speaker] : undefined;
   const speakerHead = speakerActor && speakerState ? headOf(speakerActor, speakerState) : undefined;
-  const inBubble = Boolean(framed && speakerHead && !quiet);
+  // Owner, 2026-12-05: a line said in a story picture gets a bubble too, over the speaker there.
+  const placeSpeech =
+    place?.speakerAnchors && line && !line.kind && !quiet
+      ? placeBubble(place.speakerAnchors, line.speaker)
+      : undefined;
+  const inBubble = Boolean(framed && (speakerHead || placeSpeech) && !quiet);
   // The bubble waits while the speaker walks over to where they say their line.
   const walkedFrom =
     stage && line && index > 0
@@ -177,7 +182,18 @@ export default function StoryPlayer(props: StoryPlayerProps) {
         back={{ to: `/region/${story.region}`, label: t('map.backToMap') }}
         actors={stage && stageState ? { stage, state: stageState } : undefined}
         speech={
-          inBubble && speakerHead ? (
+          inBubble && placeSpeech ? (
+            <SpeechBubble
+              key={stepKey}
+              at={placeSpeech.at}
+              opensLeft={placeSpeech.opensLeft}
+              bottom={placeSpeech.bottom}
+              text={text}
+              shown={typer.shown}
+              delayMs={0}
+              still={still}
+            />
+          ) : inBubble && speakerHead ? (
             <SpeechBubble
               key={stepKey}
               at={speakerHead}

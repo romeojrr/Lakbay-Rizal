@@ -82,7 +82,11 @@ export default function StoryPanel(props: StoryPanelProps) {
     const isNarrator = line?.speaker === 'narrator';
     body = (
       <div className={styles.line}>
-        <Portrait character={character} />
+        <Portrait
+          character={character}
+          mood={line?.mood}
+          talking={props.typing && !still && !isNarrator}
+        />
         <div className={styles.lineBody}>
           <p className={styles.speaker}>{character?.name ?? line?.speaker}</p>
           {!inBubble && (

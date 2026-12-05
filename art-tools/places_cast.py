@@ -8,6 +8,7 @@ he was there (the Dapitan steamer: Carnicero's run to the beach) or he was a pri
 import numpy as np
 from PIL import Image
 import chars
+from cast import fig
 from common import shadow
 from kit2 import place
 
@@ -46,40 +47,37 @@ def francisco(g):   # his father, Francisco Mercado, 1868: a farmer's camisa and
                      mustache=False, hat='salakot', hat_col='#C9A86A', grade=g)
 
 def cousin(g):      # a cousin in Biñan, a little older
-    return chars.child(scale='boy', skin='brown', shirt='#E8DCC2', shorts='#5A4A3A', grade=g)
+    return fig('cousin', g)
 
 def camps(g):       # Arturo Camps, a Frenchman, a friend of his father
-    return chars.man(skin='fair', hair='#5A4030', coat='frock', coat_col='#3A3430', trousers='#5A5048',
-                     hat='straw', hat_col='#D8C08A', grade=g)
+    return fig('camps', g)
 
 def taviel(g):      # Lt. José Taviel de Andrade: a plain white tropical uniform and a cap
-    return chars.man(skin='fair', hair='#3A2A22', coat='sack', coat_col='#E6E0D0', vest_col='#E6E0D0',
-                     trousers='#E6E0D0', tie='none', hat='cap', hat_col='#E6E0D0', grade=g)
+    return fig('taviel', g)
 
 def luna(g):        # Juan Luna, indoors (no hat, no cane)
-    return chars.man(skin='morena2', hair='#1C1820', coat_col='#4A3A30', vest_col='#6A5A44', trousers='#3E3A3A', beard=True, grade=g)
+    return fig('luna', g)
 
 def hidalgo(g):     # Félix Resurrección Hidalgo
-    return chars.man(skin='morena2', hair='#241C1A', coat_col='#22222A', vest_col='#3A3A44', trousers='#2A2A32', grade=g)
+    return fig('hidalgo', g)
 
 def blumentritt(g):
-    return chars.man(skin='pale', hair='#6A4E36', coat='frock', coat_col='#3A3430', vest_col='#5A4E44', trousers='#4A4440', beard=True, glasses=True, grade=g)
+    return fig('blumentritt', g)
 
 def viola(g):
-    return chars.man(skin='viola', hair='#241C1A', coat_col='#5E4632', vest_col='#8A6A44', trousers='#4A3A30', tie='red', grade=g)
+    return fig('viola', g, hat=None)  # indoors, his bowler off
 
 def jesuit(g, hat=False):  # a Jesuit in his black cassock (Father Bech; Father Sánchez)
-    return chars.man(skin='fair', hair='#2A2420', cassock=True, coat_col='#1C1A22', mustache=False,
-                     hat='clergy' if hat else None, hat_col='#18161C', hair_style='cropped', grade=g)
+    return fig('jesuit', g, hat='clergy' if hat else None)
 
 def sanchez(g):     # Father Francisco de Paula Sánchez, older, in Dapitan
     return chars.man(skin='fair', hair='#9A9490', cassock=True, coat_col='#1C1A22', mustache=False, hair_style='cropped', grade=g)
 
 def nellie(g):
-    return chars.woman(skin='fair', dress='euro', bodice='#5A6A8A', hair='#3A2A22', hat_col='#E8E0D0', grade=g)
+    return fig('nellie', g)
 
 def alejandrino(g):  # José Alejandrino, a young engineering student
-    return chars.man(skin='tan', hair='#1E1A22', mustache=False, coat_col='#3A3A44', vest_col='#4A4A54', trousers='#3A3A44', grade=g)
+    return fig('alejandrino', g)
 
 
 def stage(c, cast):
@@ -88,9 +86,15 @@ def stage(c, cast):
     for sprite, x, feet, flip in cast:
         shadow(c, int(x) + 4, feet - 2, int(x) + sprite.width - 4, feet + 3, -1)
     img = c.render().convert('RGBA')
+    ANCHORS.clear()
     for sprite, x, feet, flip in cast:
-        place(img, sprite, x, feet=feet, flip=flip)
+        ANCHORS.append(place(img, sprite, x, feet=feet, flip=flip))
     return img.convert('RGB')
+
+
+# Where each person in the last staged picture has their head (kit2.place anchors, in cast
+# order), for speech bubbles in story pictures (scene.places[].speakerAnchors).
+ANCHORS = []
 
 
 def foil(img, x0, y0, x1, y1, col=(200, 206, 214)):

@@ -6,6 +6,7 @@ from PIL import Image
 from artkit import Canvas, tex_noise, tex_planks_v, tex_tiles, tex_blocks, tex_cobbles, text_mask, text_width, hx
 from common import W, H, grade_fn, sky, cloud, canopy, capiz_window, shadow
 import chars
+from cast import fig
 
 
 def facade_bahay(c, x0, x1, base, lower_top, upper_top, stone, wood, dk, capiz, inter, tile, iron, n_win, open_idx=()):
@@ -134,7 +135,7 @@ def build():
     shadow(c, 160, 204, 184, 209, -1)
     shadow(c, 260, 186, 276, 189, -1)
     img = c.render().convert('RGBA')
-    pr = chars.man(skin='fair', hair='#2A2420', cassock=True, coat_col='#1C1A22', mustache=False, hat='clergy', hat_col='#18161C', hair_style='cropped', grade=g)
+    pr = fig('jesuit', g)
     jo = chars.child(scale='boy', barefoot=False, shirt='#F0EADC', shorts='#2E3446', holding='books', grade=g)
     img.alpha_composite(pr, (126, 207 - 75))
     img.alpha_composite(jo, (160, 207 - 60))

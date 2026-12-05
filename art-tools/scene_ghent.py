@@ -9,6 +9,7 @@ from artkit import Canvas, tex_noise, tex_planks_h, tex_bricks
 from common import W, H, grade_fn, sky, shadow
 from kit2 import place, water, table
 import chars
+from cast import fig
 
 
 def build():
@@ -107,7 +108,7 @@ def build():
     shadow(c, 234, 203, 266, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#2E3346', holding='sheet', grade=g)
-    pm = chars.man(skin='pale', hair='#7A5A3A', coat='shirt', shirt='#E4DCCB', trousers='#3E3A40', apron='#B8AC90', mustache=True, grade=g)
+    pm = fig('printer', g)
     anchors = {'rizal': place(img, rz, 196, flip=True), 'printer': place(img, pm, 234)}
     return img.convert('RGB'), anchors
 

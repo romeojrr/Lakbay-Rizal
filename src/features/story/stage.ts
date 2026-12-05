@@ -113,6 +113,36 @@ export function headOf(actor: Actor, state: ActorState): { x: number; y: number 
   return { x: state.x, y: actor.y - (actor.size[1] / SCENE_H) * 100 };
 }
 
+/** A place anchor sits 7 px (3.2 %) above the head; the bubble's lower edge, 1.5 % above it. */
+const ANCHOR_ABOVE_HEAD = (7 / 216) * 100;
+
+/**
+ * A speech bubble in a story picture (owner, 2026-12-05): over the speaker's head, opening away
+ * from the nearest other person if there is room, and above anyone taller on that side.
+ */
+export function placeBubble(
+  anchors: Record<string, { x: number; y: number }>,
+  speaker: string,
+): { at: { x: number; y: number }; opensLeft: boolean; bottom: number } | undefined {
+  const me = anchors[speaker];
+  if (!me) return undefined;
+  const head = { x: me.x, y: me.y + ANCHOR_ABOVE_HEAD };
+  const others = Object.entries(anchors)
+    .filter(([id]) => id !== speaker)
+    .map(([, a]) => ({ x: a.x, y: a.y + ANCHOR_ABOVE_HEAD }));
+  const nearest = others.reduce<(typeof others)[number] | undefined>(
+    (best, o) => (!best || Math.abs(o.x - head.x) < Math.abs(best.x - head.x) ? o : best),
+    undefined,
+  );
+  const away = nearest ? nearest.x > head.x : head.x > 55;
+  const fits = (left: boolean) => (left ? head.x >= 22 : head.x <= 78);
+  const opensLeft = fits(away) ? away : !away;
+  const from = opensLeft ? head.x + BUBBLE_NIB - BUBBLE_SPAN : head.x - BUBBLE_NIB;
+  const taller = others.filter((o) => o.x > from && o.x < from + BUBBLE_SPAN && o.y < head.y - GAP);
+  const bottom = Math.min(head.y, ...taller.map((o) => o.y)) - GAP;
+  return { at: head, opensLeft, bottom };
+}
+
 /** About how wide a bubble is, and how far its tail sits from its edge, in % of the scene. */
 const BUBBLE_SPAN = 24;
 const BUBBLE_NIB = 1.7;

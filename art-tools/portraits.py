@@ -139,7 +139,10 @@ class Pic:
 # ─────────────────────────────── character specs ───────────────────────────────
 DEF = dict(skin='morena', hair='#1E1A22', hair_style='side', facial=None, glasses=False, age=0,
            outfit='suit', coat='#2E3346', vest='#3B3E50', shirt='#ECE6D8', tie='bow', tie_col='#1C1820',
-           child=0, female=False, long_neck=False, sharp_nose=False, extra=None)
+           child=0, female=False, long_neck=False, sharp_nose=False, extra=None,
+           # Cast (2026-11-28): every person gets their own face, not only their own clothes.
+           face='oval', eyes='normal', brows='normal', nose='normal', mouth='normal', sideburns=False,
+           hat=None, hat_col='#2A2228', mark=None)
 
 SPECS = {
     'rizal': dict(facial='mustache_thin'),
@@ -190,6 +193,11 @@ def draw(cid, mood='neutral', frame=0):
     if child == 1: rx, ry = 14, 15
     if child == 2: rx, ry, cy = 15, 15, 28
     if sp['long_neck']: cy -= 3
+    shape = sp['face']
+    if shape == 'round': rx, ry = rx + 1, ry - 1
+    if shape == 'long': ry, cy = ry + 2, cy - 1
+    if shape == 'narrow': rx -= 2
+    if shape == 'square': rx += 1
     neck_top = cy + ry - 5
     neck_len = 9 if sp['long_neck'] else 6
     ytop = neck_top + neck_len
@@ -211,6 +219,19 @@ def draw(cid, mood='neutral', frame=0):
     if fem:
         jaw = P.poly([(cx - rx + 1, cy + 1), (cx + rx, cy), (cx + rx - 3, cy + 9), (cx + 3, cy + ry),
                       (cx - 3, cy + ry + 1), (cx - 8, cy + ry - 4), (cx - rx + 2, cy + 7)])
+    if not child and not fem:
+        if shape == 'square':
+            jaw = P.poly([(cx - rx + 1, cy + 1), (cx + rx, cy), (cx + rx - 1, cy + 11), (cx + 6, cy + ry),
+                          (cx - 7, cy + ry), (cx - rx + 1, cy + 10)])
+        elif shape == 'round':
+            jaw = P.ell(cx, cy + 2, rx, ry - 1)
+        elif shape == 'heart':
+            jaw = P.poly([(cx - rx + 1, cy + 1), (cx + rx, cy), (cx + rx - 4, cy + 9), (cx + 1, cy + ry + 1),
+                          (cx - 4, cy + ry + 1), (cx - rx + 3, cy + 8)])
+    elif child and shape == 'round':
+        jaw = P.ell(cx, cy + 3, rx, ry - 2)
+    elif child and shape == 'narrow':
+        jaw = P.ell(cx, cy + 4, rx - 2, ry - 1)
     face = head | jaw
     ear = P.ell(cx + rx - 1, cy + 3, 3, 4.5)
     P.shade(ear, skin, base=3, hl=1, sh=1)
@@ -238,6 +259,19 @@ def draw(cid, mood='neutral', frame=0):
     elif fh == 'beard_goatee':
         bd = P.poly([(cx - 8, cy + 12), (cx + 3, cy + 12), (cx + 1, cy + ry + 5), (cx - 4, cy + ry + 6), (cx - 7, cy + ry + 2)])
         P.shade(bd, hair, base=2, hl=1, sh=1)
+    elif fh in ('chin', 'short'):
+        # 'chin': a fringe along the jaw, no moustache; 'short': a close-trimmed beard
+        bd = P.poly([(cx - rx + 2, cy + 4), (cx + rx, cy + 2), (cx + rx - 1, cy + 10), (cx + 6, cy + ry + 2),
+                     (cx - 2, cy + ry + 3), (cx - 9, cy + ry), (cx - rx + 2, cy + 9)])
+        bd &= ~P.ell(cx - 5, cy + 7, 7, 5 if fh == 'chin' else 4)
+        if fh == 'chin':  # only along the jaw line and up in front of the ear
+            bd &= (P.yy >= cy + ry - 4) | ((P.xx >= cx + rx - 6) & (P.xx <= cx + rx - 3))
+        P.shade(bd, hair, base=2 if fh == 'chin' else 3, hl=1, sh=1)
+    elif fh == 'stubble':
+        st = P.poly([(cx - rx + 3, cy + 6), (cx + rx - 2, cy + 4), (cx + 4, cy + ry), (cx - 7, cy + ry - 1)])
+        P.put(st & face & ((P.xx + P.yy) % 2 == 0), skin[2])
+    if sp['sideburns']:
+        P.shade(P.rect(cx + rx - 6, cy - 3, cx + rx - 4, cy + 7), hair, base=2, hl=0, sh=1)
 
     front_hair(P, sp, hair, cx, cy, rx, ry)
     features(P, sp, skin, hair, cx, cy, mood, frame)
@@ -248,8 +282,47 @@ def draw(cid, mood='neutral', frame=0):
                              [(x0 - 1, ey), (x0 - 1, ey + 1), (x0 - 1, ey + 2), (x0 + w, ey), (x0 + w, ey + 1), (x0 + w, ey + 2)]
         P.px(ring(cx - 10, 6) + ring(cx, 5) + [(cx - 3, ey), (cx - 2, ey), (cx - 1, ey), (cx + 6, ey), (cx + 7, ey), (cx + 8, ey + 1), (cx + 9, ey + 1), (cx + 10, ey + 2)], g)
         P.px([(cx - 9, ey), (cx + 1, ey)], (240, 238, 232))
+    if sp['mark'] == 'mole':
+        P.px([(cx - 8, cy + 9)], skin[0])
+    elif sp['mark'] == 'freckles':
+        P.px([(cx - 9, cy + 6), (cx - 7, cy + 7), (cx - 5, cy + 6), (cx - 1, cy + 6), (cx + 1, cy + 7)], skin[3])
+    hat(P, sp, cx, cy, rx, ry)
     P.outline()
     return P.image()
+
+
+def hat(P, sp, cx, cy, rx, ry):
+    h = sp['hat']
+    if not h:
+        return
+    ht = ramp_from(sp['hat_col'], 0.07)
+    band = ramp_from('#2A2430', 0.05)
+    top = cy - ry  # the top of the head
+    if h == 'bowler':
+        P.shade(P.ell(cx + 1, top + 4, rx - 1, 8) & (P.yy <= top + 7), ht, base=3, hl=2, sh=1)
+        P.shade(P.rect(cx - rx + 3, top + 5, cx + rx - 1, top + 6), band, base=2, hl=0, sh=0)
+        P.shade(P.ell(cx + 1, top + 8, rx + 4, 2.4), ht, base=2, hl=1, sh=1)
+    elif h == 'top':
+        P.shade(P.rect(cx - rx + 3, max(0, top - 13), cx + rx - 1, top + 6), ht, base=2, hl=1, sh=1)
+        P.shade(P.rect(cx - rx + 3, top + 3, cx + rx - 1, top + 5), band, base=2, hl=0, sh=0)
+        P.shade(P.ell(cx + 1, top + 7, rx + 4, 2.2), ht, base=2, hl=1, sh=1)
+    elif h == 'straw':  # a wide planter's straw hat
+        P.shade(P.ell(cx + 1, top + 1, rx - 2, 7) & (P.yy <= top + 5), ht, base=4, hl=1, sh=1)
+        P.shade(P.rect(cx - rx + 4, top + 3, cx + rx - 2, top + 5), band, base=2, hl=0, sh=0)
+        P.shade(P.ell(cx + 1, top + 7, rx + 13, 3), ht, base=4, hl=1, sh=1)
+        P.px([(x, top + 8) for x in range(cx - rx - 10, cx + rx + 12, 3)], ht[2])
+    elif h == 'boater':  # flat-topped straw boater with a dark band
+        P.shade(P.rect(cx - rx + 2, top - 3, cx + rx, top + 6), ht, base=4, hl=1, sh=1)
+        P.shade(P.rect(cx - rx + 2, top + 2, cx + rx, top + 5), band, base=2, hl=0, sh=0)
+        P.shade(P.ell(cx + 1, top + 7, rx + 7, 2.2), ht, base=4, hl=1, sh=1)
+    elif h == 'cap':  # a military cap with a visor (toward the viewer's left, where the face looks)
+        P.shade(P.rect(cx - rx + 2, top - 2, cx + rx, top + 7), ht, base=3, hl=1, sh=1)
+        P.shade(P.rect(cx - rx + 2, top + 4, cx + rx, top + 6), band, base=2, hl=0, sh=0)
+        P.shade(P.poly([(cx - rx - 5, top + 9), (cx - 2, top + 7), (cx - 2, top + 9), (cx - rx - 4, top + 10)]), band, base=1, hl=1, sh=0)
+        P.px([(cx - 4, top + 1), (cx - 3, top + 1), (cx - 4, top + 2), (cx - 3, top + 2)], (214, 182, 92))
+    elif h == 'clergy':  # a broad, low, flat-brimmed black hat
+        P.shade(P.ell(cx + 1, top + 3, rx - 3, 5) & (P.yy <= top + 6), ht, base=2, hl=1, sh=1)
+        P.shade(P.ell(cx + 1, top + 7, rx + 11, 2.6), ht, base=2, hl=1, sh=1)
 
 
 def body(P, sp, ytop):
@@ -380,6 +453,62 @@ def front_hair(P, sp, hair, cx, cy, rx, ry):
         if st == 'tonsure':
             sk = [hx(c) for c in SKIN_RAMPS[sp['skin']]]
             P.shade(P.ell(cx + 1, cy - 14, 8, 3.5), sk, base=4, hl=1, sh=1)
+    elif st == 'parted':  # parted in the middle, smooth on both sides
+        m = P.ell(cx + 1, cy - 6, rx + 2, ry - 4) & (P.yy <= cy - 5)
+        m |= P.poly([(cx + rx - 4, cy - 8), (cx + rx + 1, cy - 5), (cx + rx + 1, cy + 2), (cx + rx - 3, cy)])
+        m |= P.poly([(cx - rx - 1, cy - 7), (cx - rx + 3, cy - 7), (cx - rx + 2, cy + 1), (cx - rx, cy)])
+        P.shade(m, hair, base=2, hl=2, sh=1)
+        sk = [hx(c) for c in SKIN_RAMPS[sp['skin']]]
+        P.px([(cx - 2, cy - 17 + i) for i in range(5)], sk[4])
+        P.px([(cx - 4 - i, cy - 13 + i // 2) for i in range(7)] + [(cx + i, cy - 13 + i // 3) for i in range(10)], hair[4])
+    elif st == 'slick':  # combed flat and straight back, shiny
+        m = P.ell(cx + 2, cy - 4, rx + 1, ry - 5) & (P.yy <= cy - 6)
+        m |= P.poly([(cx + rx - 4, cy - 8), (cx + rx + 1, cy - 4), (cx + rx + 1, cy + 2), (cx + rx - 3, cy)])
+        P.shade(m, hair, base=2, hl=1, sh=1)
+        P.px([(cx - 8 + i, cy - 12 - (i // 4)) for i in range(0, 16)], hair[5])
+        P.px([(cx - 6 + i, cy - 9 - (i // 4)) for i in range(0, 14, 2)], hair[4])
+    elif st == 'wavy':  # full and wavy
+        m = P.ell(cx + 1, cy - 8, rx + 3, 12) & (P.yy <= cy - 4)
+        m |= P.poly([(cx + rx - 4, cy - 8), (cx + rx + 2, cy - 5), (cx + rx + 2, cy + 4), (cx + rx - 3, cy + 1)])
+        m |= P.poly([(cx - rx - 2, cy - 7), (cx - rx + 3, cy - 7), (cx - rx + 2, cy + 2), (cx - rx - 1, cy + 1)])
+        P.shade(m, hair, base=2, hl=2, sh=1)
+        for row, y0 in enumerate((cy - 16, cy - 12, cy - 8)):
+            P.px([(x, y0 + (1 if (x // 2 + row) % 2 else 0)) for x in range(cx - 11, cx + 12)], hair[4 - row])
+    elif st == 'curly':  # tight curls, a little higher
+        m = P.ell(cx + 1, cy - 7, rx + 2, 11) & (P.yy <= cy - 4)
+        for x0 in range(cx - 11, cx + 13, 5):
+            m |= P.ell(x0, cy - 16, 3.5, 3.5)
+        m |= P.poly([(cx + rx - 4, cy - 8), (cx + rx + 2, cy - 5), (cx + rx + 1, cy + 2), (cx + rx - 3, cy)])
+        P.shade(m, hair, base=2, hl=2, sh=1)
+        P.px([(x, y) for x in range(cx - 12, cx + 14, 3) for y in range(cy - 18, cy - 5, 3) if m[y, x] and (x + y) % 2 == 0], hair[4])
+    elif st == 'receding':  # a high forehead, the hair from the crown back
+        m = P.ell(cx + 3, cy - 4, rx, ry - 4) & (P.yy <= cy - 5)
+        m &= ~P.ell(cx - 6, cy - 9, 9, 6)
+        m |= P.poly([(cx + rx - 4, cy - 8), (cx + rx + 1, cy - 5), (cx + rx + 1, cy + 2), (cx + rx - 3, cy)])
+        P.shade(m, hair, base=2, hl=1, sh=1)
+    elif st == 'bald':  # bald crown, a fringe of hair at the back and sides
+        m = P.poly([(cx + rx - 5, cy - 9), (cx + rx + 1, cy - 5), (cx + rx + 1, cy + 3), (cx + rx - 3, cy + 1)])
+        m |= P.poly([(cx - rx, cy - 3), (cx - rx + 2, cy - 4), (cx - rx + 2, cy + 1), (cx - rx, cy)])
+        P.shade(m, hair, base=2, hl=1, sh=1)
+        sk = [hx(c) for c in SKIN_RAMPS[sp['skin']]]
+        P.put(P.ell(cx - 3, cy - 12, 4, 2), sk[6])
+    elif st in ('spiky', 'fringe', 'buzz'):  # boys
+        if st == 'buzz':
+            m = P.ell(cx + 1, cy - 4, rx + 1, ry - 5) & (P.yy <= cy - 4)
+            m |= P.poly([(cx + rx - 4, cy - 6), (cx + rx + 1, cy - 4), (cx + rx, cy + 2), (cx + rx - 3, cy)])
+        else:
+            m = P.ell(cx + 1, cy - 5, rx + 2, ry - 3) & (P.yy <= cy - 3)
+            m |= P.poly([(cx + rx - 4, cy - 6), (cx + rx + 2, cy - 4), (cx + rx + 1, cy + 3), (cx + rx - 3, cy + 1)])
+        if st == 'spiky':
+            for x0 in range(cx - 10, cx + 12, 5):
+                m |= P.poly([(x0 - 2, cy - 15), (x0 + 1, cy - 21), (x0 + 3, cy - 15)])
+        if st == 'fringe':
+            m |= P.rect(cx - 12, cy - 6, cx + 6, cy - 4) & P.ell(cx, cy - 4, rx + 1, 6)
+        P.shade(m, hair, base=2, hl=2, sh=1)
+        if st == 'buzz':
+            P.px([(x, y) for x in range(cx - 12, cx + 14, 2) for y in range(cy - 18, cy - 4, 2) if m[y, x]], hair[4])
+        if st == 'fringe':
+            P.px([(x, cy - 5) for x in range(cx - 11, cx + 6, 3)], hair[1])
     elif st == 'child':
         m = P.ell(cx + 1, cy - 5, rx + 2, ry - 3) & (P.yy <= cy - 3)
         m |= P.poly([(cx - rx - 1, cy - 5), (cx - 2, cy - 7), (cx - rx + 2, cy + 1)])
@@ -412,6 +541,11 @@ def features(P, sp, skin, hair, cx, cy, mood, frame):
     ey = cy + 2
     exn, exf = cx - 9, cx + 1
     wn, wf = 4, 4
+    eyes = sp['eyes']
+    if eyes == 'wide':
+        exn, wn, wf = exn - 1, 5, 5
+    elif eyes == 'small':
+        exn, wn, wf = exn + 1, 3, 3
     white = (238, 232, 224)
     light_eyes = sp['skin'] in ('pale', 'fair') and sp['hair'] in ('#6A4E36', '#5A3A26', '#7A5A3A', '#4A3A30')
     iris = (68, 86, 112) if light_eyes else (44, 30, 30)
@@ -420,7 +554,7 @@ def features(P, sp, skin, hair, cx, cy, mood, frame):
         brow = hair[2]
 
     lift = {'neutral': 0, 'happy': -1, 'sad': 0, 'serious': 1, 'surprised': -2, 'thinking': 0}[mood]
-    by = ey - 3 + lift
+    by = ey - 3 + lift + (1 if sp['brows'] == 'low' else 0) - (1 if eyes == 'heavy' else 0)
     if mood == 'sad':
         near = [(exn - 1, by + 1), (exn, by + 1), (exn + 1, by), (exn + 2, by), (exn + 3, by - 1)]
         far = [(exf - 1, by - 1), (exf, by), (exf + 1, by), (exf + 2, by + 1), (exf + 3, by + 1)]
@@ -433,8 +567,16 @@ def features(P, sp, skin, hair, cx, cy, mood, frame):
     else:
         near = [(exn - 1, by + 1), (exn, by), (exn + 1, by), (exn + 2, by), (exn + 3, by)]
         far = [(exf - 1, by), (exf, by), (exf + 1, by), (exf + 2, by), (exf + 3, by + 1)]
+    if sp['brows'] == 'arched':
+        near = [(x, y - (1 if 0 < i < 4 else 0)) for i, (x, y) in enumerate(near)]
+        far = [(x, y - (1 if 0 < i < 4 else 0)) for i, (x, y) in enumerate(far)]
+    if sp['brows'] == 'thin':
+        near, far = near[1:4], far[1:4]
+        brow = hair[2]
     P.px(near, brow)
     P.px(far, brow)
+    if sp['brows'] == 'thick':
+        P.px([(x, y - 1) for (x, y) in near] + [(x, y - 1) for (x, y) in far], hair[0])
     if not fem and not child:
         P.px([(x, y - 1) for (x, y) in near[1:4]], hair[2])
 
@@ -446,29 +588,44 @@ def features(P, sp, skin, hair, cx, cy, mood, frame):
             P.px([(ex - 1 + i, ey + 1) for i in range(w + 1)], skin[0])
             P.px([(ex + i, ey) for i in range(w)], skin[3])
             continue
-        h = 3 if (big or child) else 2
+        h = 3 if (big or child or eyes == 'round') else (1 if eyes == 'narrow' else 2)
         P.px([(ex + i, ey + j) for i in range(w) for j in range(h)], white)
         ix = ex + (1 if mood == 'thinking' else 0) + (0 if ex == exn else 0)
         iy = ey + (-0 if mood != 'thinking' else 0)
         P.px([(ix + i, iy + j) for i in range(2) for j in range(min(h, 3))], iris)
         P.px([(ix, iy)], (252, 250, 246))
         P.px([(ex + i, ey + h) for i in range(w)], skin[3] if mood != 'happy' else skin[2])
+        if eyes == 'heavy':  # a heavy upper lid
+            P.px([(ex - 1 + i, ey - 1) for i in range(w + 1)], skin[0])
         if fem:
             P.px([(ex - 2, ey - 1), (ex - 1, ey - 2)], (34, 24, 30))
     # nose, pointing left (3/4 view)
     nx = cx - 4
     ln = 6 if sp['sharp_nose'] else 5
+    if sp['nose'] == 'button':
+        ln = 4
     P.px([(nx + 1, ey + 1 + i) for i in range(ln - 1)], skin[5])
     P.px([(nx + 2, ey + 2 + i) for i in range(ln - 1)], skin[3])
     tip = [(nx - 1, ey + ln), (nx, ey + ln), (nx + 1, ey + ln)]
     if sp['sharp_nose']:
         tip += [(nx - 2, ey + ln)]
+    if sp['nose'] == 'broad':
+        tip = [(nx - 2, ey + ln), (nx - 1, ey + ln), (nx, ey + ln), (nx + 1, ey + ln), (nx + 2, ey + ln)]
+        P.px([(nx - 1, ey + ln + 1)], skin[1])
+    if sp['nose'] == 'hooked':
+        P.px([(nx, ey + 2), (nx, ey + 3)], skin[5])
+        tip += [(nx - 1, ey + ln + 1)]
     P.px(tip, skin[2])
     P.px([(nx + 2, ey + ln + 1), (nx + 3, ey + ln + 1), (nx + 3, ey + ln)], skin[1])
     P.px([(nx, ey + ln - 1)], skin[6])
 
     my = ey + ln + 3
     fh = sp['facial']
+    if fh == 'handlebar':
+        sp = dict(sp, handlebar=True)
+        fh = 'mustache'
+    if fh == 'short':
+        fh = 'mustache'
     if fh in ('mustache_thin', 'mustache', 'beard_full', 'beard_goatee'):
         if fh == 'mustache_thin':
             P.px([(cx - 9 + i, my - 1 - (1 if i in (0, 9) else 0) + (1 if i in (0, 9) else 0)) for i in range(10)], hair[1])
@@ -476,10 +633,16 @@ def features(P, sp, skin, hair, cx, cy, mood, frame):
         else:
             P.px([(cx - 10 + i, my - 1) for i in range(12)] + [(cx - 9 + i, my - 2) for i in range(10)], hair[1])
             P.px([(cx - 11, my), (cx + 2, my)], hair[1])
+            if sp.get('handlebar'):
+                P.px([(cx - 12, my - 1), (cx - 13, my - 2), (cx + 3, my - 1), (cx + 4, my - 2)], hair[1])
             P.px([(cx - 8 + i, my - 2) for i in range(0, 8, 2)], hair[3])
         my += 1
 
     mx, mw = cx - 9, 8
+    if sp['mouth'] == 'wide':
+        mx, mw = cx - 10, 10
+    elif sp['mouth'] == 'small':
+        mx, mw = cx - 8, 6
     lip = (156, 78, 72) if fem else skin[1]
     lipl = (186, 104, 96) if fem else skin[3]
     dark = (60, 26, 32)

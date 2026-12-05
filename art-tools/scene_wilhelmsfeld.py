@@ -7,6 +7,7 @@ from artkit import Canvas, tex_noise, tex_tiles
 from common import W, H, grade_fn, sky, cloud, ridge, canopy, trunk, shadow
 from kit2 import place, euro_window
 import chars
+from cast import fig
 
 
 def timber_house(c, x0, x1, y0, ground, plaster, beam, roof, glass, frame, seed=0):
@@ -114,7 +115,7 @@ def build():
     shadow(c, 180, 203, 212, 209, -1)
     img = c.render().convert('RGBA')
     rz = chars.man(coat_col='#5A4E40', vest_col='#7A6A50', trousers='#4E4840', hat='straw', hat_col='#D8C08A', grade=g)
-    ul = chars.man(skin='fair', hair='#7A6A58', hair_style='cropped', coat='frock', coat_col='#1C1C22', vest_col='#1C1C22', trousers='#24242C', tie='bow', shirt='#F2F0EA', beard=True, holding='book', grade=g)
+    ul = fig('ullmer', g)
     anchors = {'rizal': place(img, rz, 140, flip=True), 'ullmer': place(img, ul, 180)}
     return img.convert('RGB'), anchors
 
